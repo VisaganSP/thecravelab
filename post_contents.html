@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Crave Lab — Instagram Content Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1A1A18;
+    --coral: #C8490A;
+    --peach: #F0997B;
+    --cream: #FFF8F0;
+    --warm-gray: #F2EDE6;
+    --muted: #888780;
+    --border: #E2DDD6;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: var(--sans);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--ink);
+    z-index: 100;
+    padding: 12px 24px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  nav a {
+    color: var(--peach);
+    text-decoration: none;
+    font-size: 12px;
+    font-family: var(--mono);
+    padding: 4px 10px;
+    border: 0.5px solid #333;
+    border-radius: 20px;
+    transition: background 0.15s;
+  }
+  nav a:hover { background: #2a2a28; }
+  .nav-brand {
+    font-family: var(--serif);
+    color: var(--cream);
+    font-size: 14px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 64px 24px 56px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--coral);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 6vw, 60px);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--coral); font-style: italic; }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 420px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    background: #2a2a28;
+    color: var(--peach);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: var(--mono);
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--coral);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+  .section h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 32px;
+  }
+
+  /* BACKSTORY SERIES */
+  .story-arc {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 28px 28px 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-arc::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--coral);
+  }
+  .arc-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--coral);
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+  .arc-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--cream);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .arc-body {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.75;
+  }
+  .arc-twist {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #2a1a0a;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--peach);
+    font-family: var(--mono);
+  }
+
+  /* CONTENT BOX — copy-paste ready */
+  .content-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .cb-header {
+    background: var(--warm-gray);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cb-post-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .cb-type {
+    font-size: 11px;
+    color: var(--muted);
+    background: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border);
+  }
+  .cb-hook {
+    padding: 16px 18px 4px;
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .cb-caption {
+    padding: 12px 18px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #2a2a28;
+    white-space: pre-line;
+  }
+  .cb-caption strong { font-weight: 500; }
+  .cb-tags {
+    padding: 0 18px 14px;
+    font-size: 12px;
+    color: #4a90d9;
+    line-height: 2;
+  }
+  .cb-footer {
+    padding: 12px 18px;
+    background: var(--warm-gray);
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .p-coral { background: #FAECE7; color: #993C1D; }
+  .p-teal  { background: #E1F5EE; color: #0F6E56; }
+  .p-purple{ background: #EEEDFE; color: #3C3489; }
+  .p-amber { background: #FAEEDA; color: #854F0B; }
+  .p-pink  { background: #FBEAF0; color: #993556; }
+
+  .copy-btn {
+    margin-left: auto;
+    font-size: 11px;
+    font-family: var(--mono);
+    background: var(--coral);
+    color: white;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { opacity: 0.85; }
+  .copy-btn.copied { background: #0F6E56; }
+
+  /* VISUAL SHOT GUIDE */
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .shot-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .shot-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .shot-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .shot-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* BIO BOX */
+  .bio-box {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 24px 24px 20px;
+    margin-bottom: 16px;
+  }
+  .bio-platform {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--coral);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .bio-text {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--cream);
+    white-space: pre-line;
+  }
+  .bio-text .emoji { color: var(--peach); }
+  .bio-copy {
+    margin-top: 16px;
+    background: #2a2a28;
+    color: var(--peach);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: var(--mono);
+    cursor: pointer;
+  }
+
+  /* HIGHLIGHTS */
+  .highlight-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-top: 8px;
+  }
+  .highlight-item {
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .highlight-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 6px;
+    border: 2px solid var(--border);
+  }
+  .highlight-name {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* CALENDAR */
+  .cal-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .cal-day {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    min-height: 80px;
+  }
+  .cal-day-name {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: var(--mono);
+    margin-bottom: 6px;
+  }
+  .cal-content {
+    font-size: 10px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .cal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin: 4px auto 3px;
+  }
+  .cd-coral { background: var(--coral); }
+  .cd-teal  { background: #1D9E75; }
+  .cd-muted { background: var(--muted); }
+  .cal-empty { color: var(--muted); font-size: 9px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #555;
+    line-height: 2;
+  }
+  footer span { color: var(--coral); }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">The Crave Lab</span>
+  <a href="#backstory">Backstory</a>
+  <a href="#bio">Bio</a>
+  <a href="#posts">Posts</a>
+  <a href="#highlights">Highlights</a>
+  <a href="#calendar">Calendar</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Instagram Content Kit · Season 01</div>
+  <h1>The Crave <span>Lab</span></h1>
+  <p class="hero-sub">Your complete copy-paste kit — bios, post captions, hashtags, shot guides, highlight names, and a 4-week content calendar. Built for Chennai's beaches, colleges, and IT parks.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">@thecravelab</span>
+    <span class="hero-tag">homemade · no preservatives</span>
+    <span class="hero-tag">Chennai-made</span>
+  </div>
+</div>
+
+<!-- BACKSTORY UNIVERSE -->
+<div class="section" id="backstory">
+  <div class="section-label">The Lore — read this first</div>
+  <h2>The Crave Lab Cinematic Universe</h2>
+  <p class="section-desc">Every post is a chapter. Every batch is an episode. This is the story arc your audience will follow — like a food series with a plot twist every week.</p>
+
+  <div class="story-arc">
+    <div class="arc-num">Chapter 00 — The Origin</div>
+    <div class="arc-title">"The Lab Was Never Supposed to Exist"</div>
+    <div class="arc-body">It started with a 12AM craving and an empty cookie tin. No bakery was open. No Zomato could fix this. So the founder — let's call her/him The Chief Scientist — opened the fridge, pulled out butter that was slightly too old, and made a batch that was frankly a disaster. But batch number two? Batch number two changed everything. A friend tried one and said four words that started it all: "you should sell these." The lab was born in a Chennai kitchen, not a factory. No machines. No preservatives. Just obsession.</div>
+    <div class="arc-twist">★ The twist: The first batch was actually burnt. Post the burnt cookies photo on Day 1.</div>
+  </div>
+
+  <div class="story-arc">
+    <div class="arc-num">Chapter 01 — The First Experiment</div>
+    <div class="arc-title">"Batch 01: The Cookie That Started the Chaos"</div>
+    <div class="arc-body">The classic choco chip. Sounds simple. But the lab spent 6 batches getting it exactly right — not too crispy, not too soft, choco chips distributed with mathematical precision (approximately). The Chief Scientist's amma thought it was "too sweet." The neighbor thought it was "not sweet enough." A college friend ate five in one sitting and said nothing. The lab took that as five-star feedback.</div>
+    <div class="arc-twist">★ The twist: Name the cookie "Experiment 001 — Classic Chaos." Every future item gets an experiment number.</div>
+  </div>
+
+  <div class="story-arc">
+    <div class="arc-num">Chapter 02 — The Field Tests</div>
+    <div class="arc-title">"We Took It to the Streets. Literally."</div>
+    <div class="arc-body">Marina Beach, 6PM. A basket, a chalkboard price tag, and a lot of nervous energy. The first person to buy one was a 60-year-old uncle who thought it was a vadai (it was not). He took a bite. Looked at it. Took another bite. Said "konjam different" (a little different) and walked away. He came back 10 minutes later and bought three more. The lab counts that as its first five-star review.</div>
+    <div class="arc-twist">★ The twist: Post "Uncle Rating System" — all future customer reviews rated in uncles (1 uncle = ok, 5 uncles = legendary).</div>
+  </div>
+
+  <div class="story-arc">
+    <div class="arc-num">Chapter 03 — The Lab Expands</div>
+    <div class="arc-title">"New Experiments Are Coming. The Kitchen Can't Handle This."</div>
+    <div class="arc-body">After Experiment 001 sold out three weekends in a row, the lab started getting requests. "Can you do brownies?" "Bro what about cookies with chai flavour?" "Make something with dates for my diabetic dad." The Chief Scientist looked at the kitchen. The kitchen looked back. The lab officially needed to level up. New experiment codes were assigned. The whiteboard in the kitchen grew crowded. Something was brewing — and it wasn't just butter.</div>
+    <div class="arc-twist">★ The twist: Post a blurred "Lab Whiteboard" photo teasing the next item. Never reveal it fully — always cliffhanger.</div>
+  </div>
+
+  <div class="story-arc">
+    <div class="arc-num">Ongoing arc — The Scientists</div>
+    <div class="arc-title">"Meet the Lab Team" (even if it's just you and your mom)</div>
+    <div class="arc-body">Every lab needs scientists. The Chief Scientist handles R&D (baking). Head of Quality Control (friend who eats everything and gives opinions). The Packaging Specialist (you, wrapping kraft bags at 11PM). The Distribution Director (the two-wheeler that goes to the beach every weekend). Brand them. Give them funny titles. People will fall in love with the characters, not just the cookies.</div>
+    <div class="arc-twist">★ The twist: Introduce "Lab Members" one by one. Even your mom becomes "Chief Taste Validator, 30+ years of experience."</div>
+  </div>
+</div>
+
+<!-- INSTAGRAM BIO -->
+<div class="section" id="bio">
+  <div class="section-label">Profile Bios — copy & paste ready</div>
+  <h2>Bios & Handles</h2>
+  <p class="section-desc">Three versions — pick the one that fits your current stage. Update as you grow.</p>
+
+  <div class="bio-box">
+    <div class="bio-platform">Instagram Bio — Launch Version</div>
+    <div class="bio-text" id="ig-bio">🧪 homemade. no preservatives. Chennai-made.
+cookies that hit different every batch.
+the lab is always open for new experiments.
+📍 Beach · College · IT park
+📦 DM to order · Bulk &amp; gifting available
+👇 New batch? Click below</div>
+    <button class="bio-copy" onclick="copyText('ig-bio', this)">copy instagram bio</button>
+  </div>
+
+  <div class="bio-box">
+    <div class="bio-platform">WhatsApp Business Bio</div>
+    <div class="bio-text" id="wa-bio">The Crave Lab — Homemade Bakes, Chennai 🧪
+
+Fresh-baked cookies, brownies &amp; more — made from scratch, no preservatives, delivered with love.
+
+Available at:
+📍 Marina Beach (weekends)
+📍 College &amp; IT park gates (weekday mornings)
+📦 Custom orders for parties, gifting &amp; bulk
+
+New experiment drops every week.
+DM or WhatsApp to order — we respond fast!</div>
+    <button class="bio-copy" onclick="copyText('wa-bio', this)">copy whatsapp bio</button>
+  </div>
+
+  <div class="bio-box">
+    <div class="bio-platform">Instagram Bio — Growth Version (after 500 followers)</div>
+    <div class="bio-text" id="ig-bio-v2">🧪 The Crave Lab · Chennai
+experiment-driven homemade bakes
+Exp 001: choco chip · Exp 002: ???? 👀
+no preservatives. real butter. real obsession.
+📦 order via link below ↓</div>
+    <button class="bio-copy" onclick="copyText('ig-bio-v2', this)">copy growth bio</button>
+  </div>
+</div>
+
+<!-- STORY HIGHLIGHTS -->
+<div class="section" id="highlights">
+  <div class="section-label">Story Highlights — names & what to put inside</div>
+  <h2>Highlight Covers</h2>
+  <p class="section-desc">Use a dark circle with the lab flask icon for all highlights — consistent, aesthetic, instantly recognisable.</p>
+
+  <div class="highlight-row">
+    <div class="highlight-item">
+      <div class="highlight-circle" style="background:#2a1a0a; border-color: #C8490A;">🧪</div>
+      <div class="highlight-name">The Lab</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-circle" style="background:#1a1a18; border-color: #444;">🍪</div>
+      <div class="highlight-name">Batches</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-circle" style="background:#1a1a18; border-color: #444;">💬</div>
+      <div class="highlight-name">Reviews</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-circle" style="background:#1a1a18; border-color: #444;">📦</div>
+      <div class="highlight-name">Order</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-circle" style="background:#1a1a18; border-color: #444;">🌊</div>
+      <div class="highlight-name">Beach Days</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-circle" style="background:#1a1a18; border-color: #444;">🔬</div>
+      <div class="highlight-name">Next Drop</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-circle" style="background:#1a1a18; border-color: #444;">📖</div>
+      <div class="highlight-name">Our Story</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
+    <div class="shot-card">
+      <div class="shot-title">🧪 The Lab</div>
+      <div class="shot-desc">Behind-the-scenes kitchen stories. Packing sessions. Ingredient hauls. The messy reality of running a lab from home.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-title">🍪 Batches</div>
+      <div class="shot-desc">Every experiment drop. Swipe to see Exp 001, 002, 003... Each batch gets its own highlight story arc.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-title">💬 Reviews</div>
+      <div class="shot-desc">Customer reaction screenshots, DMs, "uncle ratings." Real people = real trust. Screenshot and repost everything.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-title">📦 Order</div>
+      <div class="shot-desc">How to order, price list, packaging photos, delivery area. Keep this updated — new followers check here first.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-title">🌊 Beach Days</div>
+      <div class="shot-desc">Reels and photos from Marina setup. The basket, the crowd, the sunset. Pure Chennai energy. Very shareable.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-title">🔬 Next Drop</div>
+      <div class="shot-desc">Teaser stories only — blurred photos, cryptic ingredient hints, countdowns. Build hype before every new batch.</div>
+    </div>
+  </div>
+</div>
+
+<!-- POSTS -->
+<div class="section" id="posts">
+  <div class="section-label">First 7 Posts — full captions, hashtags, shot guide</div>
+  <h2>Content Posts</h2>
+  <p class="section-desc">Copy the caption, paste to Instagram. Each post is a chapter in the story. Post in order — it reads like a series.</p>
+
+  <!-- POST 1 -->
+  <div class="content-box">
+    <div class="cb-header">
+      <span class="cb-post-num">Chapter 00 · Post 01</span>
+      <span class="cb-type">Reel / Carousel</span>
+    </div>
+    <div class="cb-hook">"The lab was never supposed to exist."</div>
+    <div class="cb-caption" id="cap1">it was 12AM. i had a craving. no bakery was open. zomato had nothing.
+
+so i opened the fridge and made my first batch of cookies from scratch.
+
+they were burnt. slightly.
+
+batch 2 was better. batch 3 was dangerous. batch 6? my friend ate four before i could stop him and said "you should sell these."
+
+that was the beginning of The Crave Lab.
+
+homemade. no preservatives. Chennai-made. and born purely because i couldn't find a decent cookie at midnight.
+
+experiment 001 drops this weekend. follow to be first. 🧪</div>
+    <div class="cb-tags">#thecravelab #chennaifood #homemadecookies #chennaibaker #originStory #StartupLife #cookiesofinstagram #chennaieats #homemadebakes #genzfood</div>
+    <div class="cb-footer">
+      <span class="pill p-purple">origin story — high saves</span>
+      <span class="pill p-teal">post burnt cookie photo</span>
+      <span class="pill p-coral">emotional hook</span>
+      <button class="copy-btn" onclick="copyCaption('cap1', this)">Copy caption</button>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="content-box">
+    <div class="cb-header">
+      <span class="cb-post-num">Chapter 01 · Post 02</span>
+      <span class="cb-type">Carousel — 5 slides</span>
+    </div>
+    <div class="cb-hook">"Experiment 001: Classic Chaos. The choco chip that started it all."</div>
+    <div class="cb-caption" id="cap2">six batches. approximately 47 taste tests. one very patient family.
+
+Experiment 001 from The Crave Lab is officially here.
+
+Classic Choco Chip Cookie.
+— real butter (not dalda, ever)
+— semi-sweet chocolate chips
+— no preservatives
+— baked fresh, packed same day
+
+₹50 for 4 cookies · ₹80 for 6 cookies
+available this weekend · Marina Beach area · or DM to order anywhere in Chennai
+
+the lab doesn't cut corners. only cookies. 🍪🧪
+
+[swipe to see the full experiment log →]</div>
+    <div class="cb-tags">#experiment001 #thecravelab #chocolatechipcookies #chennaifood #freshbaked #homemadecookies #nopreservatives #chennaieats #cookiedrop #realbutter</div>
+    <div class="cb-footer">
+      <span class="pill p-coral">product launch</span>
+      <span class="pill p-amber">price + CTA visible</span>
+      <span class="pill p-teal">carousel gets saves</span>
+      <button class="copy-btn" onclick="copyCaption('cap2', this)">Copy caption</button>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="content-box">
+    <div class="cb-header">
+      <span class="cb-post-num">Chapter 01 · Post 03</span>
+      <span class="cb-type">Flat lay photo</span>
+    </div>
+    <div class="cb-hook">"People always ask what's in it. Here's the honest answer."</div>
+    <div class="cb-caption" id="cap3">real butter. not the cheap kind.
+real chocolate chips. not compound.
+real eggs. flour. vanilla. a pinch of salt.
+and approximately zero artificial anything.
+
+the lab has a strict rule: if your grandmother wouldn't recognise it as a food ingredient, it doesn't go in.
+
+no essence. no colour. no shelf-life chemicals.
+
+just the stuff that makes a kitchen smell like a hug. 🧪
+
+(yes this is why they taste different. this is the whole point.)</div>
+    <div class="cb-tags">#ingredientcheck #noadditives #cleanlabel #homemadecookies #thecravelab #realbutter #nopreservatives #chennaibaker #whatsinit #honestfood</div>
+    <div class="cb-footer">
+      <span class="pill p-purple">trust builder</span>
+      <span class="pill p-teal">highest save rate post type</span>
+      <span class="pill p-pink">flat lay: ingredients on cream cloth</span>
+      <button class="copy-btn" onclick="copyCaption('cap3', this)">Copy caption</button>
+    </div>
+  </div>
+
+  <!-- POST 4 -->
+  <div class="content-box">
+    <div class="cb-header">
+      <span class="cb-post-num">Chapter 02 · Post 04</span>
+      <span class="cb-type">Reel — 15 to 30 sec</span>
+    </div>
+    <div class="cb-hook">"First field test: Marina Beach. One uncle. Zero warning."</div>
+    <div class="cb-caption" id="cap4">took experiment 001 to Marina Beach last weekend for field testing.
+
+the first person to try one was a 60-year-old uncle who thought it was a vadai.
+
+he took one bite. looked at it. took another bite. said "konjam different" (a little different). and walked away.
+
+he came back 10 minutes later and bought three more.
+
+the lab is calling that a 3-uncle rating. which is very good.
+
+we're back this weekend. same spot, same basket, fresh batch. 🌊🧪
+
+[the uncle system: 1 uncle = ok · 3 uncles = very good · 5 uncles = legendary]</div>
+    <div class="cb-tags">#marinabeach #chennaieats #thecravelab #fieldtest #unclerating #streetfood #chennaifood #homemadecookies #beachvibes #chennaibaker</div>
+    <div class="cb-footer">
+      <span class="pill p-pink">very shareable — funny</span>
+      <span class="pill p-coral">builds the uncle lore</span>
+      <span class="pill p-teal">shoot at beach, golden hour</span>
+      <button class="copy-btn" onclick="copyCaption('cap4', this)">Copy caption</button>
+    </div>
+  </div>
+
+  <!-- POST 5 -->
+  <div class="content-box">
+    <div class="cb-header">
+      <span class="cb-post-num">Chapter 02 · Post 05</span>
+      <span class="cb-type">Screenshot / reaction post</span>
+    </div>
+    <div class="cb-hook">"First customer DM. I was not ready for this."</div>
+    <div class="cb-caption" id="cap5">[post screenshot of first genuine customer message / reaction]
+
+when someone DMs you "bro these are actually insane" at 11PM, you screenshot it immediately, frame it, and then go bake another batch at midnight.
+
+the lab's first real customer. the lab's first five-star review.
+
+experiment 001 is nearly sold out. if you want the next batch, DM now — we're already planning experiment 002 and it's going to be different. 👀🧪
+
+(p.s. if you've tried the lab, DM us your honest review. every one gets featured. 5-uncle reviews especially welcome.)</div>
+    <div class="cb-tags">#customerlove #firstorder #thecravelab #chennaifoodie #homemadecookies #reelsviral #chennaieats #cookiesofinstagram #5stars #freshbaked</div>
+    <div class="cb-footer">
+      <span class="pill p-purple">social proof</span>
+      <span class="pill p-coral">drives more DMs</span>
+      <span class="pill p-amber">builds community loop</span>
+      <button class="copy-btn" onclick="copyCaption('cap5', this)">Copy caption</button>
+    </div>
+  </div>
+
+  <!-- POST 6 -->
+  <div class="content-box">
+    <div class="cb-header">
+      <span class="cb-post-num">Chapter 03 · Post 06</span>
+      <span class="cb-type">Teaser / Mystery post</span>
+    </div>
+    <div class="cb-hook">"The lab whiteboard has been updated. We can't say more."</div>
+    <div class="cb-caption" id="cap6">[post a blurred / partially covered photo of a whiteboard with "EXP 002" visible]
+
+experiment 001 sold out.
+
+the lab whiteboard has been updated.
+
+experiment 002 is in development. we've run 3 test batches. two of us cried (happy tears). one batch was accidentally perfect.
+
+we're not announcing what it is yet.
+
+but here's a hint: it involves chocolate. and something unexpected. and your opinions in the comments will decide which version we launch first.
+
+comment: A (classic version) or B (the chaotic version)?
+
+🧪 results drop friday.</div>
+    <div class="cb-tags">#experiment002 #thecravelab #newdrop #hint #chennaifood #homemadebakes #nextbatch #whatscoming #chennaieats #cookieseason</div>
+    <div class="cb-footer">
+      <span class="pill p-purple">max comments</span>
+      <span class="pill p-pink">builds hype</span>
+      <span class="pill p-coral">cliffhanger — they'll come back</span>
+      <button class="copy-btn" onclick="copyCaption('cap6', this)">Copy caption</button>
+    </div>
+  </div>
+
+  <!-- POST 7 -->
+  <div class="content-box">
+    <div class="cb-header">
+      <span class="cb-post-num">Chapter 03 · Post 07</span>
+      <span class="cb-type">Poll / Community post</span>
+    </div>
+    <div class="cb-hook">"You voted. The lab listened. Experiment 002 is decided."</div>
+    <div class="cb-caption" id="cap7">results are in. you chose B. the chaotic version wins.
+
+(honestly? we were hoping you'd pick B too. it's better.)
+
+experiment 002 drops this weekend.
+
+the lab is packing, labelling, and trying very hard not to eat the entire test batch.
+
+to order: DM us · or find us at Marina Beach Saturday 5PM / College gates near [your area] Monday morning.
+
+experiment 002: coming soon. the lab is not ready. the lab is also extremely ready. 🧪
+
+follow + turn on notifications so you don't miss the drop. batch is limited.</div>
+    <div class="cb-tags">#experiment002 #thecravelab #newdrop #chennaifood #homemadebakes #limitedBatch #chennaieats #freshbaked #cookiedrop #supportlocal</div>
+    <div class="cb-footer">
+      <span class="pill p-teal">closes the loop on post 6</span>
+      <span class="pill p-coral">drives orders</span>
+      <span class="pill p-amber">FOMO — limited batch</span>
+      <button class="copy-btn" onclick="copyCaption('cap7', this)">Copy caption</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHOT GUIDE -->
+<div class="section">
+  <div class="section-label">Photography Guide — shoot like this</div>
+  <h2>What to shoot for each post</h2>
+  <p class="section-desc">No DSLR needed. iPhone + natural light + kraft paper background = aesthetic every time.</p>
+  <div class="shot-grid">
+    <div class="shot-card">
+      <div class="shot-icon">🌅</div>
+      <div class="shot-title">Natural light always</div>
+      <div class="shot-desc">Near a window, morning or late afternoon. Never flash. Shadows are your friend — they add depth.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-icon">📄</div>
+      <div class="shot-title">Kraft paper background</div>
+      <div class="shot-desc">Lay cookies on kraft paper or parchment. Instantly looks artisan and on-brand. Buy a roll — ₹40.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-icon">🔍</div>
+      <div class="shot-title">Extreme close-ups</div>
+      <div class="shot-desc">Get 2–3cm from the cookie. Show the chocolate chips, the cracks, the texture. Food porn sells.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-icon">🖐️</div>
+      <div class="shot-title">Hand-hold shots</div>
+      <div class="shot-desc">One hand holding a cookie. Human element = warmth. Makes it feel personal, not product photo.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-icon">🧺</div>
+      <div class="shot-title">The basket setup</div>
+      <div class="shot-desc">Wicker basket, sticker label visible, beach or college gate in background. Location authenticity.</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-icon">🎬</div>
+      <div class="shot-title">Reel = packing timelapse</div>
+      <div class="shot-desc">Film yourself packing 10 bags in 30 seconds. Set to a trending audio. Will always get views.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT CALENDAR -->
+<div class="section" id="calendar">
+  <div class="section-label">4-Week Content Calendar</div>
+  <h2>Weekly posting plan</h2>
+  <p class="section-desc">Post 3x/week minimum. Stories daily. Reels on Wednesday and Saturday for maximum reach.</p>
+
+  <div style="font-size: 12px; color: var(--muted); margin-bottom: 20px; display: flex; gap: 16px; flex-wrap: wrap;">
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:4px;vertical-align:middle;"></span>Feed post</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1D9E75;margin-right:4px;vertical-align:middle;"></span>Story / Reel</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--muted);margin-right:4px;vertical-align:middle;"></span>Rest / engage</span>
+  </div>
+
+  <p style="font-size: 13px; font-weight: 500; margin-bottom: 8px; color: var(--ink);">Week 1 — Launch Week</p>
+  <div class="cal-week">
+    <div class="cal-day"><div class="cal-day-name">Mon</div><div class="cal-dot cd-coral"></div><div class="cal-content">Post 01<br/>Origin story</div></div>
+    <div class="cal-day"><div class="cal-day-name">Tue</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: kitchen BTS</div></div>
+    <div class="cal-day"><div class="cal-day-name">Wed</div><div class="cal-dot cd-coral"></div><div class="cal-content">Post 02<br/>Exp 001 drop</div></div>
+    <div class="cal-day"><div class="cal-day-name">Thu</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: packaging day</div></div>
+    <div class="cal-day"><div class="cal-day-name">Fri</div><div class="cal-dot cd-coral"></div><div class="cal-content">Post 03<br/>Ingredients</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sat</div><div class="cal-dot cd-teal"></div><div class="cal-content">Reel: Beach day setup</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sun</div><div class="cal-dot cd-muted"></div><div class="cal-content">Engage replies &amp; DMs</div></div>
+  </div>
+
+  <p style="font-size: 13px; font-weight: 500; margin: 20px 0 8px; color: var(--ink);">Week 2 — Social Proof Week</p>
+  <div class="cal-week">
+    <div class="cal-day"><div class="cal-day-name">Mon</div><div class="cal-dot cd-coral"></div><div class="cal-content">Post 04<br/>Uncle story</div></div>
+    <div class="cal-day"><div class="cal-day-name">Tue</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: first order DM</div></div>
+    <div class="cal-day"><div class="cal-day-name">Wed</div><div class="cal-dot cd-coral"></div><div class="cal-content">Post 05<br/>Customer reaction</div></div>
+    <div class="cal-day"><div class="cal-day-name">Thu</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: college gate reel</div></div>
+    <div class="cal-day"><div class="cal-day-name">Fri</div><div class="cal-dot cd-muted"></div><div class="cal-content">Engage comments</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sat</div><div class="cal-dot cd-coral"></div><div class="cal-content">Restock story + poll</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sun</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: this week recap</div></div>
+  </div>
+
+  <p style="font-size: 13px; font-weight: 500; margin: 20px 0 8px; color: var(--ink);">Week 3 — Hype & Tease Week</p>
+  <div class="cal-week">
+    <div class="cal-day"><div class="cal-day-name">Mon</div><div class="cal-dot cd-coral"></div><div class="cal-content">Post 06<br/>Exp 002 tease</div></div>
+    <div class="cal-day"><div class="cal-day-name">Tue</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: blurred<br/>whiteboard</div></div>
+    <div class="cal-day"><div class="cal-day-name">Wed</div><div class="cal-dot cd-teal"></div><div class="cal-content">Reel: ingredient hint, no reveal</div></div>
+    <div class="cal-day"><div class="cal-day-name">Thu</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: countdown to drop</div></div>
+    <div class="cal-day"><div class="cal-day-name">Fri</div><div class="cal-dot cd-coral"></div><div class="cal-content">Post 07<br/>Reveal + order CTA</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sat</div><div class="cal-dot cd-teal"></div><div class="cal-content">Reel: Exp 002 packing</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sun</div><div class="cal-dot cd-muted"></div><div class="cal-content">Rest + reply DMs</div></div>
+  </div>
+
+  <p style="font-size: 13px; font-weight: 500; margin: 20px 0 8px; color: var(--ink);">Week 4 — Community Week</p>
+  <div class="cal-week">
+    <div class="cal-day"><div class="cal-day-name">Mon</div><div class="cal-dot cd-coral"></div><div class="cal-content">Meet the lab team post</div></div>
+    <div class="cal-day"><div class="cal-day-name">Tue</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: mom as "Chief Taste Validator"</div></div>
+    <div class="cal-day"><div class="cal-day-name">Wed</div><div class="cal-dot cd-teal"></div><div class="cal-content">Reel: "A day in the lab"</div></div>
+    <div class="cal-day"><div class="cal-day-name">Thu</div><div class="cal-dot cd-coral"></div><div class="cal-content">Customer feature post</div></div>
+    <div class="cal-day"><div class="cal-day-name">Fri</div><div class="cal-dot cd-teal"></div><div class="cal-content">Story: vote for Exp 003</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sat</div><div class="cal-dot cd-coral"></div><div class="cal-content">Month 1 recap + thank you</div></div>
+    <div class="cal-day"><div class="cal-day-name">Sun</div><div class="cal-dot cd-muted"></div><div class="cal-content">Plan month 2</div></div>
+  </div>
+</div>
+
+<footer>
+  <p>The Crave Lab · Instagram Content Kit · Season 01</p>
+  <p>built for <span>@thecravelab</span> · Chennai · homemade · no preservatives</p>
+  <p style="margin-top: 8px; font-size: 10px;">copy any caption → paste to instagram → post → repeat 🧪</p>
+</footer>
+
+<script>
+  function copyCaption(id, btn) {
+    const el = document.getElementById(id);
+    const text = el ? el.innerText : '';
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy caption'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+  function copyText(id, btn) {
+    const el = document.getElementById(id);
+    const text = el ? el.innerText : '';
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'copied!';
+      setTimeout(() => { btn.textContent = btn.textContent.includes('growth') ? 'copy growth bio' : btn.textContent.includes('whatsapp') ? 'copy whatsapp bio' : 'copy instagram bio'; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>

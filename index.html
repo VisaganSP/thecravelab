@@ -1,1229 +1,3254 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>The Crave Lab — Homemade Bakes · Chennai</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
-<style>
-/* ─── RESET & ROOT ─────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --black:   #0D0D0B;
-  --surface: #141412;
-  --card:    #1A1A17;
-  --coral:   #C8490A;
-  --peach:   #F0997B;
-  --amber:   #FAC775;
-  --cream:   #FFF8F0;
-  --muted:   #5A5A55;
-  --border:  #262620;
-  --serif:   'Playfair Display', Georgia, serif;
-  --sans:    'DM Sans', system-ui, sans-serif;
-  --mono:    'DM Mono', monospace;
-}
-html { scroll-behavior: smooth; }
-body {
-  background: var(--black);
-  color: var(--cream);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-::selection { background: var(--coral); color: var(--cream); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Crave Lab — Homemade Bakes That Haunt Your Taste Buds · Chennai</title>
+  <meta name="description"
+    content="Experiment-driven homemade cookies from a Chennai kitchen. Real butter. Zero preservatives. Dangerously addictive chocolate chip cookies, brownies, and bakes that make you crave at 2AM." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── RESET & ROOT ─────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ─── NAV ───────────────────────────────────────────────── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 40px;
-  background: transparent;
-  transition: background 0.4s, border-bottom 0.4s;
-}
-nav.scrolled {
-  background: rgba(13,13,11,0.92);
-  border-bottom: 0.5px solid var(--border);
-  backdrop-filter: blur(12px);
-}
-.nav-logo {
-  font-family: var(--serif);
-  font-size: 20px;
-  color: var(--cream);
-  text-decoration: none;
-  display: flex; align-items: center; gap: 10px;
-}
-.nav-logo .flask-dot { color: var(--coral); }
-.nav-links { display: flex; gap: 28px; }
-.nav-links a {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  text-decoration: none;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--peach); }
-.nav-order {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--cream);
-  background: var(--coral);
-  padding: 8px 18px;
-  border-radius: 40px;
-  text-decoration: none;
-  letter-spacing: 0.08em;
-  transition: opacity 0.2s;
-}
-.nav-order:hover { opacity: 0.85; }
+    :root {
+      --black: #0D0D0B;
+      --surface: #141412;
+      --card: #1A1A17;
+      --coral: #C8490A;
+      --coral-bright: #E55A14;
+      --peach: #F0997B;
+      --amber: #FAC775;
+      --cream: #FFF8F0;
+      --muted: #5A5A55;
+      --border: #262620;
+      --warm-glow: rgba(200, 73, 10, 0.12);
+      --choco: #3B1F0B;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
 
-/* ─── HERO ──────────────────────────────────────────────── */
-#hero {
-  min-height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center;
-  padding: 120px 24px 80px;
-  position: relative;
-  overflow: hidden;
-}
-.hero-bg-grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 48px 48px;
-  opacity: 0.35;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-}
-.hero-particles {
-  position: absolute; inset: 0; pointer-events: none;
-}
-.particle {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--coral);
-  opacity: 0;
-  animation: float-particle linear infinite;
-}
-@keyframes float-particle {
-  0%   { transform: translateY(0) scale(1);   opacity: 0; }
-  10%  { opacity: 0.4; }
-  90%  { opacity: 0.15; }
-  100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
-}
-.hero-inner { position: relative; z-index: 2; max-width: 820px; }
-.hero-eyebrow {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--coral);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-  opacity: 0;
-  animation: fade-up 0.8s 0.2s forwards;
-}
-.hero-h1 {
-  font-family: var(--serif);
-  font-size: clamp(52px, 9vw, 96px);
-  line-height: 1.0;
-  font-weight: 900;
-  margin-bottom: 20px;
-  opacity: 0;
-  animation: fade-up 0.9s 0.4s forwards;
-}
-.hero-h1 em {
-  font-style: italic;
-  color: var(--coral);
-}
-.hero-sub {
-  font-size: clamp(15px, 2vw, 18px);
-  color: var(--muted);
-  max-width: 480px;
-  margin: 0 auto 40px;
-  line-height: 1.75;
-  opacity: 0;
-  animation: fade-up 0.9s 0.6s forwards;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* ─── FLASK ANIMATION ───────────────────────────────────── */
-.flask-wrap {
-  display: flex; justify-content: center;
-  margin: 40px 0 48px;
-  opacity: 0;
-  animation: fade-up 1s 0.3s forwards;
-}
-.flask-svg { width: 120px; height: 160px; }
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-/* liquid fill animation */
-.flask-liquid { animation: fill-up 3s 1s ease-out forwards; }
-@keyframes fill-up {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0%); }
-}
-.bubble {
-  animation: bubble-rise 2.5s ease-in infinite;
-  opacity: 0;
-}
-.bubble:nth-child(1) { animation-delay: 1.5s; }
-.bubble:nth-child(2) { animation-delay: 2.2s; }
-.bubble:nth-child(3) { animation-delay: 3.0s; }
-@keyframes bubble-rise {
-  0%   { transform: translateY(0);    opacity: 0; }
-  20%  { opacity: 0.8; }
-  100% { transform: translateY(-38px); opacity: 0; }
-}
-.flask-glow {
-  filter: drop-shadow(0 0 18px rgba(200,73,10,0.35));
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-@keyframes pulse-glow {
-  0%, 100% { filter: drop-shadow(0 0 14px rgba(200,73,10,0.3)); }
-  50%       { filter: drop-shadow(0 0 28px rgba(200,73,10,0.55)); }
-}
-/* chip dots floating inside flask */
-.chip-dot { animation: chip-float 4s ease-in-out infinite alternate; }
-.chip-dot:nth-child(1) { animation-delay: 0s;    animation-duration: 3.8s; }
-.chip-dot:nth-child(2) { animation-delay: 0.6s;  animation-duration: 4.2s; }
-.chip-dot:nth-child(3) { animation-delay: 1.1s;  animation-duration: 3.5s; }
-@keyframes chip-float {
-  0%   { transform: translateY(0) rotate(0deg); }
-  100% { transform: translateY(-4px) rotate(12deg); }
-}
+    ::selection {
+      background: var(--coral);
+      color: var(--cream);
+    }
 
-.hero-cta-row {
-  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-  opacity: 0;
-  animation: fade-up 0.9s 0.8s forwards;
-}
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--coral);
-  color: var(--cream);
-  padding: 14px 28px;
-  border-radius: 40px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: transform 0.2s, opacity 0.2s;
-}
-.btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
-.btn-ghost {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: transparent;
-  color: var(--cream);
-  padding: 14px 28px;
-  border-radius: 40px;
-  text-decoration: none;
-  font-size: 14px;
-  border: 0.5px solid var(--border);
-  transition: border-color 0.2s, color 0.2s;
-}
-.btn-ghost:hover { border-color: var(--peach); color: var(--peach); }
+    /* ─── CUSTOM CURSOR TRAIL ──────────────────────────────── */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 73, 10, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+      mix-blend-mode: screen;
+    }
 
-/* ─── TICKER ─────────────────────────────────────────────── */
-.ticker-wrap {
-  overflow: hidden;
-  border-top: 0.5px solid var(--border);
-  border-bottom: 0.5px solid var(--border);
-  padding: 14px 0;
-  background: var(--surface);
-}
-.ticker-track {
-  display: flex; gap: 0;
-  width: max-content;
-  animation: ticker 22s linear infinite;
-}
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-.ticker-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 0 28px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.ticker-dot { color: var(--coral); font-size: 16px; line-height: 1; }
+    /* ─── NAV ───────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: transparent;
+      transition: background 0.4s, border-bottom 0.4s, box-shadow 0.4s;
+    }
 
-/* ─── SECTIONS SHARED ───────────────────────────────────── */
-section { padding: 100px 24px; }
-.container { max-width: 1040px; margin: 0 auto; }
-.section-eyebrow {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--coral);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  display: flex; align-items: center; gap: 12px;
-}
-.section-eyebrow::before {
-  content: '';
-  width: 24px; height: 0.5px;
-  background: var(--coral);
-}
-.section-h2 {
-  font-family: var(--serif);
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 1.12;
-  margin-bottom: 16px;
-}
-.section-h2 em { font-style: italic; color: var(--coral); }
+    nav.scrolled {
+      background: rgba(13, 13, 11, 0.92);
+      border-bottom: 0.5px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
 
-/* ─── REVEAL ANIMATIONS ─────────────────────────────────── */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--cream);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+    .nav-logo .flask-dot {
+      color: var(--coral);
+    }
 
-/* ─── EXPERIMENT LOG (MENU) ─────────────────────────────── */
-#experiments { background: var(--surface); }
-.exp-header-row {
-  display: flex; justify-content: space-between; align-items: flex-end;
-  margin-bottom: 56px; flex-wrap: wrap; gap: 20px;
-}
-.exp-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.exp-card {
-  background: var(--card);
-  padding: 32px 28px;
-  position: relative;
-  overflow: hidden;
-  transition: background 0.25s;
-  cursor: default;
-}
-.exp-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--coral);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-.exp-card:hover { background: #1E1E1B; }
-.exp-card:hover::before { transform: scaleX(1); }
-.exp-code {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--coral);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  display: flex; align-items: center; gap: 8px;
-}
-.exp-status {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--mono);
-  font-size: 9px;
-  padding: 2px 8px;
-  border-radius: 20px;
-  letter-spacing: 0.08em;
-}
-.status-active   { background: rgba(200,73,10,0.15); color: var(--coral); }
-.status-sold     { background: rgba(90,90,85,0.2);   color: var(--muted); }
-.status-soon     { background: rgba(250,199,117,0.12); color: var(--amber); }
-.status-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: currentColor;
-  animation: blink 1.4s ease-in-out infinite;
-}
-.status-active .status-dot { background: var(--coral); }
-.status-soon   .status-dot { background: var(--amber); }
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.3; }
-}
-.exp-name {
-  font-family: var(--serif);
-  font-size: 22px;
-  margin-bottom: 8px;
-  line-height: 1.25;
-}
-.exp-desc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-bottom: 16px;
-}
-.exp-price {
-  font-family: var(--mono);
-  font-size: 15px;
-  color: var(--peach);
-}
-.exp-price span {
-  font-size: 11px;
-  color: var(--muted);
-  margin-left: 4px;
-}
-.exp-badge {
-  position: absolute;
-  top: 20px; right: 20px;
-  font-family: var(--mono);
-  font-size: 9px;
-  background: rgba(200,73,10,0.12);
-  color: var(--coral);
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 0.5px solid rgba(200,73,10,0.3);
-  letter-spacing: 0.1em;
-}
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
 
-/* ─── ORIGIN STORY ──────────────────────────────────────── */
-#story { background: var(--black); }
-.story-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-@media (max-width: 700px) {
-  .story-layout { grid-template-columns: 1fr; gap: 40px; }
-  nav { padding: 16px 20px; }
-  .nav-links { display: none; }
-}
-.story-left { }
-.story-p {
-  font-size: 15px;
-  color: #aaa;
-  line-height: 1.85;
-  margin-bottom: 20px;
-}
-.story-p strong { color: var(--cream); font-weight: 500; }
-.story-callout {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-style: italic;
-  color: var(--cream);
-  line-height: 1.45;
-  border-left: 2px solid var(--coral);
-  padding-left: 20px;
-  margin: 32px 0;
-}
-.lab-notebook {
-  background: var(--card);
-  border: 0.5px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.nb-top {
-  background: var(--surface);
-  padding: 14px 20px;
-  border-bottom: 0.5px solid var(--border);
-  display: flex; align-items: center; gap: 8px;
-}
-.nb-dot { width: 10px; height: 10px; border-radius: 50%; }
-.nb-dot-r { background: #FF5F57; }
-.nb-dot-y { background: #FEBC2E; }
-.nb-dot-g { background: #28C840; }
-.nb-title-bar {
-  flex: 1;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-}
-.nb-body { padding: 24px 20px; }
-.nb-line {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 2.2;
-  border-bottom: 0.5px solid var(--border);
-  padding-bottom: 2px;
-  margin-bottom: 4px;
-  display: flex; gap: 12px;
-}
-.nb-line .key { color: var(--coral); min-width: 130px; }
-.nb-line .val { color: var(--cream); }
-.nb-line .val.typing {
-  border-right: 2px solid var(--peach);
-  animation: cursor-blink 1s step-end infinite;
-}
-@keyframes cursor-blink {
-  0%, 100% { border-color: var(--peach); }
-  50%       { border-color: transparent; }
-}
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
 
-/* ─── WHY THE LAB ───────────────────────────────────────── */
-#why { background: var(--surface); }
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 24px;
-  margin-top: 52px;
-}
-.why-card {
-  padding: 28px 24px;
-  border: 0.5px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
-  transition: border-color 0.2s, transform 0.2s;
-}
-.why-card:hover {
-  border-color: rgba(200,73,10,0.4);
-  transform: translateY(-4px);
-}
-.why-icon {
-  font-size: 28px;
-  margin-bottom: 16px;
-  display: block;
-}
-.why-title {
-  font-family: var(--serif);
-  font-size: 18px;
-  margin-bottom: 8px;
-}
-.why-desc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.7;
-}
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--coral);
+      transition: width 0.3s;
+    }
 
-/* ─── PROCESS / HOW IT'S MADE ──────────────────────────── */
-#process { background: var(--black); }
-.process-steps {
-  margin-top: 52px;
-  position: relative;
-}
-.process-steps::before {
-  content: '';
-  position: absolute;
-  left: 20px; top: 0; bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, var(--coral) 20%, var(--coral) 80%, transparent);
-}
-.step {
-  display: flex; gap: 32px;
-  margin-bottom: 48px;
-  padding-left: 0;
-  align-items: flex-start;
-}
-.step-bubble {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: var(--black);
-  border: 1px solid var(--coral);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--coral);
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-.step-content { padding-top: 8px; }
-.step-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.step-title {
-  font-family: var(--serif);
-  font-size: 20px;
-  margin-bottom: 6px;
-}
-.step-desc {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.75;
-}
+    .nav-links a:hover {
+      color: var(--peach);
+    }
 
-/* ─── REVIEWS ───────────────────────────────────────────── */
-#reviews { background: var(--surface); }
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  margin-top: 52px;
-}
-.review-card {
-  background: var(--card);
-  border: 0.5px solid var(--border);
-  border-radius: 14px;
-  padding: 24px 22px;
-  position: relative;
-}
-.review-quote {
-  font-family: var(--serif);
-  font-size: 36px;
-  color: var(--coral);
-  line-height: 1;
-  margin-bottom: 4px;
-  opacity: 0.5;
-}
-.review-text {
-  font-size: 14px;
-  color: var(--cream);
-  line-height: 1.75;
-  margin-bottom: 16px;
-}
-.review-author {
-  display: flex; align-items: center; gap: 10px;
-}
-.review-avatar {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px;
-}
-.review-name { font-size: 13px; font-weight: 500; }
-.review-role { font-size: 11px; color: var(--muted); font-family: var(--mono); }
-.uncle-rating {
-  position: absolute; top: 18px; right: 18px;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--amber);
-  background: rgba(250,199,117,0.1);
-  padding: 3px 8px;
-  border-radius: 20px;
-}
+    .nav-links a:hover::after {
+      width: 100%;
+    }
 
-/* ─── ORDER CTA ─────────────────────────────────────────── */
-#order {
-  background: var(--black);
-  text-align: center;
-}
-.order-inner {
-  max-width: 640px;
-  margin: 0 auto;
-}
-.order-title {
-  font-family: var(--serif);
-  font-size: clamp(36px, 6vw, 60px);
-  line-height: 1.1;
-  margin-bottom: 16px;
-}
-.order-title em { font-style: italic; color: var(--coral); }
-.order-sub {
-  color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 40px;
-  line-height: 1.7;
-}
-.order-options {
-  display: flex; gap: 12px; justify-content: center;
-  flex-wrap: wrap; margin-bottom: 40px;
-}
-.order-chip {
-  padding: 10px 20px;
-  border: 0.5px solid var(--border);
-  border-radius: 40px;
-  font-size: 13px;
-  color: var(--muted);
-  display: flex; align-items: center; gap: 8px;
-  transition: border-color 0.2s, color 0.2s;
-}
-.order-chip:hover { border-color: var(--coral); color: var(--cream); }
-.order-wa {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: #25D366;
-  color: white;
-  padding: 16px 36px;
-  border-radius: 50px;
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  letter-spacing: 0.03em;
-  transition: transform 0.2s, opacity 0.2s;
-  box-shadow: 0 0 40px rgba(37,211,102,0.25);
-}
-.order-wa:hover { transform: translateY(-3px); opacity: 0.92; }
-.order-wa svg { width: 22px; height: 22px; }
-.order-note {
-  margin-top: 20px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-}
+    .nav-order {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cream);
+      background: var(--coral);
+      padding: 8px 18px;
+      border-radius: 40px;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
 
-/* ─── FOOTER ────────────────────────────────────────────── */
-footer {
-  background: var(--surface);
-  border-top: 0.5px solid var(--border);
-  padding: 40px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.footer-brand {
-  font-family: var(--serif);
-  font-size: 18px;
-  color: var(--cream);
-}
-.footer-links {
-  display: flex; gap: 24px; flex-wrap: wrap;
-}
-.footer-links a {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--muted);
-  text-decoration: none;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--peach); }
-.footer-cr {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--muted);
-}
+    .nav-order::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transition: left 0.5s;
+    }
 
-/* ─── SCROLL PROGRESS ───────────────────────────────────── */
-.progress-bar {
-  position: fixed;
-  top: 0; left: 0;
-  height: 2px;
-  background: var(--coral);
-  z-index: 9999;
-  transition: width 0.1s;
-}
+    .nav-order:hover::before {
+      left: 100%;
+    }
 
-/* ─── REDUCED MOTION ─────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-</style>
+    .nav-order:hover {
+      box-shadow: 0 0 20px rgba(200, 73, 10, 0.5);
+      transform: scale(1.05);
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* Warm ambient glow behind hero */
+    .hero-warm-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 73, 10, 0.15) 0%, rgba(200, 73, 10, 0.05) 40%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: warm-breathe 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes warm-breathe {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 1;
+      }
+    }
+
+    /* Aroma wisps - simulating smell coming from cookies */
+    .aroma-container {
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 200px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .aroma-wisp {
+      position: absolute;
+      bottom: 0;
+      width: 2px;
+      height: 60px;
+      background: linear-gradient(to top, rgba(240, 153, 123, 0.3), transparent);
+      border-radius: 50%;
+      filter: blur(3px);
+      animation: wisp-rise linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes wisp-rise {
+      0% {
+        transform: translateY(0) scaleX(1) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: translateY(-80px) scaleX(2) rotate(10deg);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: translateY(-160px) scaleX(3) rotate(-5deg);
+        opacity: 0;
+      }
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--coral);
+      opacity: 0;
+      animation: float-particle linear infinite;
+    }
+
+    @keyframes float-particle {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.4;
+      }
+
+      90% {
+        opacity: 0.15;
+      }
+
+      100% {
+        transform: translateY(-100vh) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--coral);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fade-up 0.8s 0.2s forwards;
+    }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(52px, 9vw, 100px);
+      line-height: 1.0;
+      font-weight: 900;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fade-up 0.9s 0.4s forwards;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--coral), var(--peach));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Sensory tagline beneath hero */
+    .hero-sensory {
+      font-family: var(--serif);
+      font-size: clamp(18px, 3vw, 26px);
+      font-style: italic;
+      color: var(--peach);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fade-up 0.9s 0.55s forwards;
+      line-height: 1.4;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+      opacity: 0;
+      animation: fade-up 0.9s 0.6s forwards;
+    }
+
+    /* ─── FLASK ANIMATION ───────────────────────────────── */
+    .flask-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0 48px;
+      opacity: 0;
+      animation: fade-up 1s 0.3s forwards;
+      position: relative;
+    }
+
+    .flask-svg {
+      width: 140px;
+      height: 180px;
+    }
+
+    /* liquid fill animation */
+    .flask-liquid {
+      animation: fill-up 3s 1s ease-out forwards;
+    }
+
+    @keyframes fill-up {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0%);
+      }
+    }
+
+    .bubble {
+      animation: bubble-rise 2.5s ease-in infinite;
+      opacity: 0;
+    }
+
+    .bubble:nth-child(1) {
+      animation-delay: 1.5s;
+    }
+
+    .bubble:nth-child(2) {
+      animation-delay: 2.2s;
+    }
+
+    .bubble:nth-child(3) {
+      animation-delay: 3.0s;
+    }
+
+    .bubble:nth-child(4) {
+      animation-delay: 3.8s;
+    }
+
+    .bubble:nth-child(5) {
+      animation-delay: 4.5s;
+    }
+
+    @keyframes bubble-rise {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-45px);
+        opacity: 0;
+      }
+    }
+
+    .flask-glow {
+      filter: drop-shadow(0 0 18px rgba(200, 73, 10, 0.35));
+      animation: pulse-glow 3s ease-in-out infinite, flask-gentle-rock 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 14px rgba(200, 73, 10, 0.3));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 28px rgba(200, 73, 10, 0.55));
+      }
+    }
+
+    @keyframes flask-gentle-rock {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(1.5deg); }
+      75% { transform: rotate(-1.5deg); }
+    }
+
+    /* chip dots floating inside flask */
+    .chip-dot {
+      animation: chip-float 4s ease-in-out infinite alternate;
+    }
+
+    .chip-dot:nth-child(1) {
+      animation-delay: 0s;
+      animation-duration: 3.8s;
+    }
+
+    .chip-dot:nth-child(2) {
+      animation-delay: 0.6s;
+      animation-duration: 4.2s;
+    }
+
+    .chip-dot:nth-child(3) {
+      animation-delay: 1.1s;
+      animation-duration: 3.5s;
+    }
+
+    .chip-dot:nth-child(4) {
+      animation-delay: 1.6s;
+      animation-duration: 4.5s;
+    }
+
+    .chip-dot:nth-child(5) {
+      animation-delay: 0.3s;
+      animation-duration: 3.2s;
+    }
+
+    .chip-dot:nth-child(6) {
+      animation-delay: 2.0s;
+      animation-duration: 4.8s;
+    }
+
+    @keyframes chip-float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(8deg);
+      }
+      100% {
+        transform: translateY(-2px) rotate(-6deg);
+      }
+    }
+
+    /* Steam wisps rising from flask */
+    .flask-steam {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 80px;
+      pointer-events: none;
+    }
+
+    .steam-wisp {
+      position: absolute;
+      width: 3px;
+      height: 30px;
+      background: linear-gradient(to top, rgba(200, 160, 100, 0.25), transparent);
+      border-radius: 50%;
+      filter: blur(3px);
+      opacity: 0;
+      animation: steam-rise 3s ease-out infinite;
+    }
+
+    .steam-wisp:nth-child(1) { left: 20%; animation-delay: 0s; }
+    .steam-wisp:nth-child(2) { left: 45%; animation-delay: 0.8s; }
+    .steam-wisp:nth-child(3) { left: 70%; animation-delay: 1.6s; }
+    .steam-wisp:nth-child(4) { left: 35%; animation-delay: 2.4s; }
+    .steam-wisp:nth-child(5) { left: 60%; animation-delay: 0.4s; }
+
+    @keyframes steam-rise {
+      0% {
+        transform: translateY(0) scaleX(1) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      60% {
+        transform: translateY(-40px) scaleX(2.5) rotate(8deg);
+        opacity: 0.2;
+      }
+      100% {
+        transform: translateY(-70px) scaleX(4) rotate(-5deg);
+        opacity: 0;
+      }
+    }
+
+    /* ─── FLOATING BAKERY DECORATIONS ──────────────────────── */
+    .bakery-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-size: 24px;
+      opacity: 0;
+      animation: bakery-drift linear infinite;
+    }
+
+    @keyframes bakery-drift {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      5% {
+        opacity: 0.15;
+      }
+      90% {
+        opacity: 0.1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ─── COOKIE CRUMB TRAIL (on hover sections) ─────────── */
+    .crumb-trail {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .crumb {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 40% 50% 45% 55%;
+      background: rgba(180, 120, 60, 0.3);
+      animation: crumb-fall linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes crumb-fall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(100%) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ─── WHISK SPINNER (decorative) ──────────────────────── */
+    .whisk-spinner {
+      position: absolute;
+      font-size: 32px;
+      animation: whisk-spin 4s linear infinite;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    @keyframes whisk-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ─── DOUGH PULSE (bakery section bg effect) ──────────── */
+    .dough-pulse-bg {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(180, 130, 60, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      animation: dough-breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes dough-breathe {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.4;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+      }
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fade-up 0.9s 0.8s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: var(--cream);
+      padding: 16px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 25px rgba(200, 73, 10, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 35px rgba(200, 73, 10, 0.5);
+    }
+
+    /* Pulsing urgency ring on primary CTA */
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 2px solid var(--coral);
+      border-radius: 44px;
+      animation: pulse-ring 2s ease-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--cream);
+      padding: 16px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 15px;
+      border: 0.5px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--peach);
+      color: var(--peach);
+      transform: translateY(-2px);
+    }
+
+    /* ─── CRAVING COUNTER (social proof) ───────────────────── */
+    .craving-counter {
+      margin-top: 32px;
+      opacity: 0;
+      animation: fade-up 0.9s 1s forwards;
+    }
+
+    .craving-counter-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(26, 26, 23, 0.7);
+      border: 0.5px solid var(--border);
+      border-radius: 40px;
+      backdrop-filter: blur(8px);
+    }
+
+    .counter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #28C840;
+      animation: live-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes live-pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(40, 200, 64, 0.5);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(40, 200, 64, 0);
+      }
+    }
+
+    .counter-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .counter-text strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* Warm transition line */
+    .section-warm-transition {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(200, 73, 10, 0.3), rgba(250, 199, 117, 0.2), rgba(200, 73, 10, 0.3), transparent);
+      animation: warm-line-shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes warm-line-shimmer {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ─── TICKER ─────────────────────────────────────────────── */
+    .ticker-wrap {
+      overflow: hidden;
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      padding: 14px 0;
+      background: var(--surface);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: ticker 22s linear infinite;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 28px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-dot {
+      color: var(--coral);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* ─── SENSORY INTERLUDE (The Bite) ────────────────────── */
+    .sensory-interlude {
+      padding: 100px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .sensory-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(200, 73, 10, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .sensory-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .sensory-big {
+      font-family: var(--serif);
+      font-size: clamp(36px, 7vw, 72px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .sensory-big em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sensory-description {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: #999;
+      line-height: 1.85;
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .sensory-description strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* Ingredient floating tags */
+    .ingredient-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .ingredient-tag {
+      padding: 8px 16px;
+      border: 0.5px solid var(--border);
+      border-radius: 40px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      transition: all 0.4s;
+      cursor: default;
+    }
+
+    .ingredient-tag:hover {
+      border-color: var(--coral);
+      color: var(--peach);
+      background: rgba(200, 73, 10, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(200, 73, 10, 0.15);
+    }
+
+    .ingredient-tag .tag-emoji {
+      margin-right: 6px;
+    }
+
+    /* ─── SECTIONS SHARED ───────────────────────────────────── */
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--coral);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 0.5px;
+      background: var(--coral);
+    }
+
+    .section-h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .section-h2 em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 20px;
+    }
+
+    /* ─── REVEAL ANIMATIONS ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Parallax text large watermark */
+    .parallax-text {
+      position: absolute;
+      font-family: var(--serif);
+      font-size: clamp(80px, 15vw, 200px);
+      font-weight: 900;
+      color: rgba(200, 73, 10, 0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* ─── EXPERIMENT LOG (MENU) ─────────────────────────────── */
+    #experiments {
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #experiments .parallax-text {
+      top: 60px;
+      left: -5%;
+    }
+
+    .exp-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .exp-card {
+      background: var(--card);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s, transform 0.3s;
+      cursor: default;
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    /* Warm hover glow */
+    .exp-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(200, 73, 10, 0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .exp-card:hover {
+      background: #1E1E1B;
+    }
+
+    .exp-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .exp-card:hover::after {
+      opacity: 1;
+    }
+
+    .exp-code {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--coral);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exp-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 9px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    .status-active {
+      background: rgba(200, 73, 10, 0.15);
+      color: var(--coral);
+    }
+
+    .status-sold {
+      background: rgba(90, 90, 85, 0.2);
+      color: var(--muted);
+    }
+
+    .status-soon {
+      background: rgba(250, 199, 117, 0.12);
+      color: var(--amber);
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    .status-active .status-dot {
+      background: var(--coral);
+    }
+
+    .status-soon .status-dot {
+      background: var(--amber);
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .exp-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .exp-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    /* Craving-inducing flavor note */
+    .exp-flavor-note {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--peach);
+      margin-bottom: 12px;
+      padding: 6px 0;
+      border-top: 0.5px dashed rgba(200, 73, 10, 0.2);
+      opacity: 0.8;
+    }
+
+    .exp-price {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--peach);
+    }
+
+    .exp-price span {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .exp-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-family: var(--mono);
+      font-size: 9px;
+      background: rgba(200, 73, 10, 0.12);
+      color: var(--coral);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 0.5px solid rgba(200, 73, 10, 0.3);
+      letter-spacing: 0.1em;
+      animation: badge-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes badge-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(200, 73, 10, 0);
+      }
+
+      50% {
+        box-shadow: 0 0 12px 2px rgba(200, 73, 10, 0.15);
+      }
+    }
+
+    /* ─── THE MOMENT (Craving-inducer section) ─────────────── */
+    .the-moment {
+      background: var(--black);
+      padding: 120px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .moment-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .moment-text-col {}
+
+    .moment-visual-col {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cinematic cross-section "cookie anatomy" */
+    .cookie-anatomy {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+          #D4893C 0%,
+          #B06B28 25%,
+          #8B4513 45%,
+          #5C2E0B 70%,
+          #3B1F0B 100%);
+      position: relative;
+      box-shadow:
+        0 0 60px rgba(200, 73, 10, 0.2),
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 4px 8px rgba(255, 220, 180, 0.2);
+      animation: cookie-hover 4s ease-in-out infinite;
+    }
+
+    @keyframes cookie-hover {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(1deg);
+      }
+    }
+
+    /* Chocolate chips on cookie */
+    .cookie-chip {
+      position: absolute;
+      border-radius: 40% 45% 50% 42%;
+      background: radial-gradient(circle at 30% 30%, #2D1A0A, #1a0f08);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .cookie-chip:nth-child(1) {
+      width: 28px;
+      height: 24px;
+      top: 22%;
+      left: 30%;
+      transform: rotate(15deg);
+    }
+
+    .cookie-chip:nth-child(2) {
+      width: 22px;
+      height: 20px;
+      top: 35%;
+      left: 58%;
+      transform: rotate(-20deg);
+    }
+
+    .cookie-chip:nth-child(3) {
+      width: 26px;
+      height: 22px;
+      top: 55%;
+      left: 25%;
+      transform: rotate(30deg);
+    }
+
+    .cookie-chip:nth-child(4) {
+      width: 20px;
+      height: 18px;
+      top: 18%;
+      left: 55%;
+      transform: rotate(-10deg);
+    }
+
+    .cookie-chip:nth-child(5) {
+      width: 24px;
+      height: 20px;
+      top: 60%;
+      left: 55%;
+      transform: rotate(5deg);
+    }
+
+    .cookie-chip:nth-child(6) {
+      width: 18px;
+      height: 16px;
+      top: 40%;
+      left: 40%;
+      transform: rotate(-25deg);
+    }
+
+    .cookie-chip:nth-child(7) {
+      width: 20px;
+      height: 18px;
+      top: 75%;
+      left: 42%;
+      transform: rotate(20deg);
+    }
+
+    /* Cookie cracks */
+    .cookie-crack {
+      position: absolute;
+      background: rgba(180, 120, 60, 0.4);
+      border-radius: 50%;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .cookie-crack:nth-child(8) {
+      width: 40px;
+      height: 6px;
+      top: 30%;
+      left: 15%;
+      transform: rotate(-15deg);
+    }
+
+    .cookie-crack:nth-child(9) {
+      width: 30px;
+      height: 5px;
+      top: 50%;
+      left: 65%;
+      transform: rotate(20deg);
+    }
+
+    .cookie-crack:nth-child(10) {
+      width: 35px;
+      height: 5px;
+      top: 68%;
+      left: 30%;
+      transform: rotate(-8deg);
+    }
+
+    /* Sea salt crystals */
+    .salt-crystal {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 1px;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Cookie warm glow ring */
+    .cookie-glow-ring {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 73, 10, 0.1);
+      animation: glow-ring-expand 4s ease-in-out infinite;
+    }
+
+    @keyframes glow-ring-expand {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 0.2;
+      }
+    }
+
+    /* Annotation labels on cookie */
+    .anatomy-label {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--peach);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .anatomy-label::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 0.5px;
+      background: var(--peach);
+      vertical-align: middle;
+      margin-right: 6px;
+      opacity: 0.5;
+    }
+
+    .anatomy-label.right::before {
+      display: none;
+    }
+
+    .anatomy-label.right::after {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 0.5px;
+      background: var(--peach);
+      vertical-align: middle;
+      margin-left: 6px;
+      opacity: 0.5;
+    }
+
+    .moment-bite-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .moment-bite-title em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .moment-bite-text {
+      font-size: 15px;
+      color: #999;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .moment-bite-text strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .moment-bite-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--coral);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s, gap 0.3s;
+    }
+
+    .moment-bite-cta:hover {
+      color: var(--peach);
+      gap: 14px;
+    }
+
+    /* ─── ORIGIN STORY ──────────────────────────────────────── */
+    #story {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #story .parallax-text {
+      bottom: 40px;
+      right: -5%;
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .story-left {}
+
+    .story-p {
+      font-size: 15px;
+      color: #aaa;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .story-p strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .story-callout {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.45;
+      border-left: 2px solid var(--coral);
+      padding-left: 20px;
+      margin: 32px 0;
+      position: relative;
+    }
+
+    .story-callout::before {
+      content: '"';
+      font-family: var(--serif);
+      font-size: 60px;
+      color: var(--coral);
+      position: absolute;
+      left: -8px;
+      top: -20px;
+      opacity: 0.3;
+    }
+
+    .lab-notebook {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .lab-notebook:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .nb-top {
+      background: var(--surface);
+      padding: 14px 20px;
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nb-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .nb-dot-r {
+      background: #FF5F57;
+    }
+
+    .nb-dot-y {
+      background: #FEBC2E;
+    }
+
+    .nb-dot-g {
+      background: #28C840;
+    }
+
+    .nb-title-bar {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .nb-body {
+      padding: 24px 20px;
+    }
+
+    .nb-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 2.2;
+      border-bottom: 0.5px solid var(--border);
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .nb-line .key {
+      color: var(--coral);
+      min-width: 130px;
+    }
+
+    .nb-line .val {
+      color: var(--cream);
+    }
+
+    .nb-line .val.typing {
+      border-right: 2px solid var(--peach);
+      animation: cursor-blink 1s step-end infinite;
+    }
+
+    @keyframes cursor-blink {
+
+      0%,
+      100% {
+        border-color: var(--peach);
+      }
+
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    /* ─── WHY THE LAB ───────────────────────────────────────── */
+    #why {
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+
+    .why-card {
+      padding: 28px 24px;
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 100%, rgba(200, 73, 10, 0.06) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .why-card:hover {
+      border-color: rgba(200, 73, 10, 0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(200, 73, 10, 0.1);
+    }
+
+    .why-card:hover::after {
+      opacity: 1;
+    }
+
+    .why-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .why-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .why-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── PROCESS / HOW IT'S MADE ──────────────────────────── */
+    #process {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-steps {
+      margin-top: 52px;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--coral) 20%, var(--coral) 80%, transparent);
+    }
+
+    .step {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 48px;
+      padding-left: 0;
+      align-items: flex-start;
+    }
+
+    .step-bubble {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--black);
+      border: 1px solid var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--coral);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s;
+    }
+
+    .step:hover .step-bubble {
+      background: var(--coral);
+      color: var(--cream);
+      box-shadow: 0 0 20px rgba(200, 73, 10, 0.3);
+    }
+
+    .step-content {
+      padding-top: 8px;
+    }
+
+    .step-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* Sensory cue on each step */
+    .step-sensory {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--peach);
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+
+    /* ─── SMELL BREAK (mid-page craving trigger) ──────────── */
+    .smell-break {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--black) 50%, var(--surface) 100%);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .smell-break-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .smell-emoji {
+      font-size: 48px;
+      margin-bottom: 16px;
+      animation: smell-float 3s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes smell-float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(5deg);
+      }
+    }
+
+    .smell-text {
+      font-family: var(--serif);
+      font-size: clamp(20px, 3.5vw, 32px);
+      font-style: italic;
+      color: var(--cream);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .smell-text em {
+      color: var(--coral);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .smell-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 16px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── REVIEWS ───────────────────────────────────────────── */
+    #reviews {
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 52px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 22px;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200, 73, 10, 0.2);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .review-quote {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--coral);
+      line-height: 1;
+      margin-bottom: 4px;
+      opacity: 0.5;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: var(--cream);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .review-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .review-role {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .uncle-rating {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      background: rgba(250, 199, 117, 0.1);
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* ─── CRAVING CONFESSION (before order CTA) ──────────── */
+    .craving-confession {
+      background: var(--black);
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .confession-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .confession-question {
+      font-family: var(--serif);
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 32px;
+    }
+
+    .confession-question em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .confession-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .confession-btn {
+      padding: 12px 24px;
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 40px;
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .confession-btn:hover,
+    .confession-btn.selected {
+      background: var(--coral);
+      border-color: var(--coral);
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(200, 73, 10, 0.3);
+    }
+
+    .confession-response {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--peach);
+      min-height: 60px;
+      transition: opacity 0.5s;
+      line-height: 1.6;
+    }
+
+    /* ─── ORDER CTA ─────────────────────────────────────────── */
+    #order {
+      background: var(--black);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Warm radial glow behind order section */
+    .order-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 73, 10, 0.1) 0%, transparent 60%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: warm-breathe 5s ease-in-out infinite;
+    }
+
+    .order-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .order-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .order-title em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .order-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .order-urgency {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
+      margin-bottom: 24px;
+      letter-spacing: 0.06em;
+      animation: urgency-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes urgency-pulse {
+
+      0%,
+      100% {
+        opacity: 0.7;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .order-options {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .order-chip {
+      padding: 10px 20px;
+      border: 0.5px solid var(--border);
+      border-radius: 40px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    .order-chip:hover {
+      border-color: var(--coral);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .order-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: all 0.3s;
+      box-shadow: 0 0 40px rgba(37, 211, 102, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-wa::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      animation: wa-shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes wa-shimmer {
+      0% {
+        left: -100%;
+      }
+
+      50% {
+        left: 100%;
+      }
+
+      100% {
+        left: 100%;
+      }
+    }
+
+    .order-wa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 50px rgba(37, 211, 102, 0.4);
+    }
+
+    .order-wa svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .order-note {
+      margin-top: 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ─── FLOATING ORDER BUTTON ──────────────────────────── */
+    .floating-cta {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 998;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s;
+      pointer-events: none;
+    }
+
+    .floating-cta.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .floating-cta a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: var(--cream);
+      padding: 14px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 30px rgba(200, 73, 10, 0.4);
+      transition: all 0.3s;
+    }
+
+    .floating-cta a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(200, 73, 10, 0.5);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 0.5px solid var(--border);
+      padding: 40px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--cream);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--peach);
+    }
+
+    .footer-cr {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* ─── SCROLL PROGRESS ───────────────────────────────────── */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      z-index: 9999;
+      transition: width 0.1s;
+    }
+
+    /* ─── MOBILE ─────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .story-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .moment-layout {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .cookie-anatomy {
+        width: 240px;
+        height: 240px;
+        margin: 0 auto;
+      }
+
+      .anatomy-label {
+        display: none;
+      }
+
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .floating-cta {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .floating-cta a {
+        padding: 12px 18px;
+        font-size: 11px;
+      }
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .cursor-glow {
+        display: none;
+      }
+    }
+    /* ─── BAKERY CONFETTI ──────────────────────────────────── */
+    .bakery-confetti {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 99999;
+      animation: confetti-explode 1s ease-out forwards;
+    }
+    @keyframes confetti-explode {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+      50% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── PARALLAX BG ──────────────────────────────────────── */
+    .parallax-bg-layer {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" opacity="0.03"><text x="50" y="100" font-size="60">🍪</text><text x="150" y="50" font-size="40">✨</text></svg>');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ─── STORYBOOK MODAL ──────────────────────────────────── */
+    .storybook-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 100000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      perspective: 2000px;
+    }
+    .storybook-modal.active {
+      pointer-events: auto;
+      opacity: 1;
+    }
+    .storybook-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 13, 11, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    .storybook-close {
+      position: absolute;
+      top: 30px; right: 40px;
+      background: none; border: none;
+      color: var(--cream);
+      font-size: 40px;
+      cursor: pointer;
+      z-index: 10;
+      transition: color 0.3s;
+    }
+    .storybook-close:hover { color: var(--coral); }
+    
+    .storybook-container {
+      position: relative;
+      width: 800px;
+      height: 500px;
+      max-width: 90vw;
+      z-index: 5;
+    }
+    
+    .book-base {
+      position: absolute;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: #FFF8F0;
+      border-radius: 2px 10px 10px 2px;
+      box-shadow: inset 4px 0 10px rgba(0,0,0,0.1), 10px 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    .page-cover {
+      position: absolute;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform-origin: left center;
+      transition: transform 1.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+      z-index: 10;
+      cursor: pointer;
+    }
+    
+    .book-open .page-cover {
+      transform: rotateY(-180deg);
+    }
+    
+    .page-front, .page-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 2px 10px 10px 2px;
+      overflow: hidden;
+    }
+    
+    .page-front {
+      background: linear-gradient(135deg, #3B1F0B, #1a0f08);
+      color: #FAC775;
+      box-shadow: inset 4px 0 10px rgba(0,0,0,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 2px solid #C8490A;
+    }
+    
+    .page-back {
+      background: #FFF8F0;
+      color: #3B1F0B;
+      transform: rotateY(180deg);
+      border-radius: 10px 2px 2px 10px;
+      box-shadow: inset -4px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .page-content {
+      padding: 40px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: var(--serif);
+      color: inherit;
+    }
+    .page-content h3, .page-content h4 {
+      color: var(--coral);
+      margin-bottom: 20px;
+    }
+    .page-front .page-content h3 { color: #FAC775; font-size: 32px; text-align: center; }
+    
+    .page-content p {
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .click-to-open {
+      margin-top: auto;
+      font-style: italic;
+      opacity: 0.6;
+      text-align: center;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- SCROLL PROGRESS -->
-<div class="progress-bar" id="progress"></div>
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
 
-<!-- NAV -->
-<nav id="nav">
-  <a href="#hero" class="nav-logo">
-    <span>The Crave</span><span class="flask-dot"> Lab</span>
-  </a>
-  <div class="nav-links">
-    <a href="#experiments">Experiments</a>
-    <a href="#story">Our Story</a>
-    <a href="#why">Why Us</a>
-    <a href="#reviews">Reviews</a>
+  <!-- SCROLL PROGRESS -->
+  <div class="progress-bar" id="progress"></div>
+
+  <!-- FLOATING ORDER CTA -->
+  <div class="floating-cta" id="floatingCta">
+    <a href="#order">🧪 I'm Craving — Order Now</a>
   </div>
-  <a href="#order" class="nav-order">Order Now 🧪</a>
-</nav>
 
-<!-- ░░░ HERO ░░░ -->
-<section id="hero">
-  <div class="hero-bg-grid"></div>
-  <div class="hero-particles" id="particles"></div>
-
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Est. 2024 · Chennai · Experiment-Driven Baking</div>
-
-    <!-- ANIMATED FLASK -->
-    <div class="flask-wrap">
-      <svg class="flask-svg flask-glow" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <clipPath id="flaskClip">
-            <path d="M38 10 L38 68 L8 128 Q4 138 14 145 L106 145 Q116 138 112 128 L82 68 L82 10 Z"/>
-          </clipPath>
-        </defs>
-
-        <!-- Flask outline -->
-        <path d="M38 10 L38 68 L8 128 Q4 138 14 145 L106 145 Q116 138 112 128 L82 68 L82 10"
-              stroke="#333330" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- Neck top -->
-        <rect x="34" y="6" width="52" height="6" rx="3" fill="#222220"/>
-        <!-- Flask top rim -->
-        <line x1="34" y1="10" x2="86" y2="10" stroke="#333330" stroke-width="1.5"/>
-
-        <!-- Liquid fill (animated) -->
-        <g clip-path="url(#flaskClip)">
-          <!-- Liquid body -->
-          <rect x="0" y="90" width="120" height="60" fill="rgba(200,73,10,0.75)" class="flask-liquid" style="transform:translateY(100%); animation: fill-up 3s 1.2s ease-out forwards;"/>
-          <!-- Liquid surface shimmer -->
-          <ellipse cx="60" cy="90" rx="46" ry="5" fill="rgba(240,153,123,0.6)" style="animation: fill-up 3s 1.2s ease-out forwards; transform:translateY(100%);"/>
-
-          <!-- Chocolate chip dots floating -->
-          <ellipse class="chip-dot" cx="38" cy="108" rx="6" ry="5" fill="#1a0f08" opacity="0.9"/>
-          <ellipse class="chip-dot" cx="65" cy="118" rx="5" ry="4" fill="#1a0f08" opacity="0.85"/>
-          <ellipse class="chip-dot" cx="82" cy="105" rx="5" ry="4" fill="#1a0f08" opacity="0.9"/>
-          <ellipse class="chip-dot" cx="50" cy="130" rx="4" ry="3.5" fill="#1a0f08" opacity="0.8"/>
-          <ellipse class="chip-dot" cx="75" cy="132" rx="6" ry="5" fill="#1a0f08" opacity="0.85"/>
-
-          <!-- Bubbles rising -->
-          <circle class="bubble" cx="44" cy="110" r="3.5" fill="rgba(240,153,123,0.5)"/>
-          <circle class="bubble" cx="72" cy="118" r="2.5" fill="rgba(240,153,123,0.4)"/>
-          <circle class="bubble" cx="58" cy="105" r="4"   fill="rgba(240,153,123,0.45)"/>
-        </g>
-
-        <!-- Flask outline on top -->
-        <path d="M38 10 L38 68 L8 128 Q4 138 14 145 L106 145 Q116 138 112 128 L82 68 L82 10"
-              stroke="#C8490A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
-        <!-- Measurement lines -->
-        <line x1="26" y1="100" x2="34" y2="100" stroke="#333330" stroke-width="1"/>
-        <line x1="20" y1="115" x2="34" y2="115" stroke="#333330" stroke-width="1"/>
-        <line x1="16" y1="130" x2="34" y2="130" stroke="#333330" stroke-width="1"/>
-        <text x="10" y="99"  font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">75%</text>
-        <text x="6"  y="114" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">50%</text>
-        <text x="2"  y="129" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">25%</text>
-      </svg>
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">
+      <span>The Crave</span><span class="flask-dot"> Lab</span>
+    </a>
+    <div class="nav-links">
+      <a href="#experiments">Experiments</a>
+      <a href="#story">Our Story</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
     </div>
+    <a href="#order" class="nav-order">Order Now 🧪</a>
+  </nav>
 
-    <h1 class="hero-h1">The Crave<br/><em>Lab</em></h1>
-    <p class="hero-sub">Experiment-driven homemade bakes. No preservatives. No factory. Just a Chennai kitchen, real butter, and a dangerous amount of chocolate chips.</p>
+  <!-- ░░░ HERO ░░░ -->
+  <section id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-warm-glow"></div>
+    <div class="hero-particles" id="particles"></div>
 
-    <div class="hero-cta-row">
-      <a href="#order" class="btn-primary">Order a Batch &rarr;</a>
-      <a href="#experiments" class="btn-ghost">View Experiments</a>
-    </div>
-  </div>
-</section>
+    <!-- Aroma wisps -->
+    <div class="aroma-container" id="aromaContainer"></div>
 
-<!-- ░░░ TICKER ░░░ -->
-<div class="ticker-wrap">
-  <div class="ticker-track">
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Real Butter Only</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Zero Preservatives</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Baked Fresh Daily</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Chennai-Made</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Experiment 001 Available Now</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Experiment 002 Coming Soon</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Bulk & Gifting Orders Welcome</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Marina Beach · College Gates · IT Parks</div>
-    <!-- duplicate for seamless loop -->
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Real Butter Only</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Zero Preservatives</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Baked Fresh Daily</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Chennai-Made</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Experiment 001 Available Now</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Experiment 002 Coming Soon</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Bulk & Gifting Orders Welcome</div>
-    <div class="ticker-item"><span class="ticker-dot">◆</span> Marina Beach · College Gates · IT Parks</div>
-  </div>
-</div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Est. 2024 · Chennai · Experiment-Driven Baking</div>
 
-<!-- ░░░ EXPERIMENT LOG ░░░ -->
-<section id="experiments">
-  <div class="container">
-    <div class="exp-header-row">
-      <div>
-        <div class="section-eyebrow reveal">Experiment Log</div>
-        <h2 class="section-h2 reveal reveal-delay-1">Active <em>Experiments</em></h2>
-      </div>
-      <p class="reveal reveal-delay-2" style="font-size:13px;color:var(--muted);max-width:280px;line-height:1.7;">Every item we make is an experiment. We don't stop until it's dangerous good.</p>
-    </div>
-
-    <div class="exp-grid">
-      <!-- EXP 001 -->
-      <div class="exp-card reveal">
-        <div class="exp-code">
-          EXP–001
-          <span class="exp-status status-active"><span class="status-dot"></span> Live</span>
+      <!-- ANIMATED ROUNDED FLASK -->
+      <div class="flask-wrap">
+        <!-- Steam wisps rising from flask -->
+        <div class="flask-steam">
+          <div class="steam-wisp"></div>
+          <div class="steam-wisp"></div>
+          <div class="steam-wisp"></div>
+          <div class="steam-wisp"></div>
+          <div class="steam-wisp"></div>
         </div>
-        <span class="exp-badge">BESTSELLER</span>
-        <div class="exp-name">Classic Chaos<br/>Choco Chip</div>
-        <div class="exp-desc">The original. Six batches to perfect. Real semi-sweet chips, browned butter, a pinch of sea salt. Crisp edge, soft centre. The one that started everything.</div>
-        <div class="exp-price">₹50 <span>/ 4 cookies</span> &nbsp;&nbsp; ₹80 <span>/ 6 cookies</span></div>
+        <svg class="flask-svg flask-glow" viewBox="0 0 140 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="flaskClip">
+              <!-- Rounded bottom flask: narrow neck, bulbous round bottom -->
+              <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12 Z" />
+            </clipPath>
+            <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C8840A" stop-opacity="0.85" />
+              <stop offset="40%" stop-color="#9B5E0B" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#6B3A08" stop-opacity="0.95" />
+            </linearGradient>
+            <radialGradient id="glassShine" cx="30%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.06)" />
+              <stop offset="100%" stop-color="transparent" />
+            </radialGradient>
+          </defs>
+
+          <!-- Flask outline (rounded bottom) -->
+          <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+            stroke="#333330" stroke-width="2" fill="none" stroke-linecap="round" />
+          <!-- Neck top rim -->
+          <rect x="50" y="6" width="40" height="7" rx="3.5" fill="#222220" />
+          <line x1="50" y1="12" x2="90" y2="12" stroke="#333330" stroke-width="1.5" />
+          <!-- Tiny cork/stopper hint -->
+          <rect x="56" y="2" width="28" height="5" rx="2.5" fill="#3B2B10" opacity="0.5" />
+
+          <!-- Liquid fill (cookie brown, animated) -->
+          <g clip-path="url(#flaskClip)">
+            <!-- Cookie-brown liquid body -->
+            <rect x="0" y="85" width="140" height="90" fill="url(#liquidGrad)" class="flask-liquid"
+              style="transform:translateY(100%); animation: fill-up 3s 1.2s ease-out forwards;" />
+            <!-- Liquid surface wavey shimmer -->
+            <ellipse cx="70" cy="86" rx="54" ry="6" fill="rgba(200, 160, 100, 0.5)"
+              style="animation: fill-up 3s 1.2s ease-out forwards; transform:translateY(100%);" />
+            <!-- Secondary wave -->
+            <ellipse cx="70" cy="88" rx="50" ry="4" fill="rgba(180, 120, 60, 0.3)"
+              style="animation: fill-up 3s 1.4s ease-out forwards; transform:translateY(100%);" />
+
+            <!-- Chocolate chip chunks floating in the liquid -->
+            <rect class="chip-dot" x="30" y="105" width="10" height="8" rx="3" fill="#2D1A0A" opacity="0.9" />
+            <rect class="chip-dot" x="62" y="115" width="9" height="7" rx="2.5" fill="#1a0f08" opacity="0.85" />
+            <rect class="chip-dot" x="95" y="100" width="11" height="8" rx="3" fill="#2D1A0A" opacity="0.9" />
+            <rect class="chip-dot" x="48" y="130" width="8" height="7" rx="2.5" fill="#1a0f08" opacity="0.8" />
+            <rect class="chip-dot" x="80" y="135" width="10" height="8" rx="3" fill="#2D1A0A" opacity="0.85" />
+            <rect class="chip-dot" x="35" y="140" width="7" height="6" rx="2" fill="#1a0f08" opacity="0.75" />
+            <!-- Smaller chip specks -->
+            <circle class="chip-dot" cx="55" cy="148" r="3" fill="#2D1A0A" opacity="0.7" />
+            <circle class="chip-dot" cx="100" cy="145" r="2.5" fill="#1a0f08" opacity="0.65" />
+
+            <!-- Bubbles rising through the cookie liquid -->
+            <circle class="bubble" cx="40" cy="118" r="3.5" fill="rgba(220, 180, 120, 0.5)" />
+            <circle class="bubble" cx="78" cy="125" r="2.5" fill="rgba(220, 180, 120, 0.4)" />
+            <circle class="bubble" cx="55" cy="108" r="4" fill="rgba(220, 180, 120, 0.45)" />
+            <circle class="bubble" cx="90" cy="115" r="2" fill="rgba(220, 180, 120, 0.35)" />
+            <circle class="bubble" cx="65" cy="140" r="3" fill="rgba(220, 180, 120, 0.4)" />
+          </g>
+
+          <!-- Glass shine overlay -->
+          <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+            fill="url(#glassShine)" />
+
+          <!-- Flask outline on top (coral glow) -->
+          <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+            stroke="#C8490A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5" />
+
+          <!-- Measurement lines on the bulb -->
+          <line x1="16" y1="110" x2="28" y2="110" stroke="#333330" stroke-width="1" />
+          <line x1="12" y1="128" x2="28" y2="128" stroke="#333330" stroke-width="1" />
+          <line x1="14" y1="145" x2="28" y2="145" stroke="#333330" stroke-width="1" />
+          <text x="4" y="109" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">75</text>
+          <text x="2" y="127" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">50</text>
+          <text x="3" y="144" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">25</text>
+
+          <!-- Small "cookie lab" text on flask -->
+          <text x="70" y="160" font-family="DM Mono, monospace" font-size="5" fill="rgba(255,248,240,0.2)" text-anchor="middle">TCL</text>
+        </svg>
       </div>
 
-      <!-- EXP 002 -->
-      <div class="exp-card reveal reveal-delay-1">
-        <div class="exp-code">
-          EXP–002
-          <span class="exp-status status-soon"><span class="status-dot"></span> Dropping Soon</span>
-        </div>
-        <div class="exp-name">The Chaotic<br/>Brownie Bite</div>
-        <div class="exp-desc">Dense. Fudgy. The kind that makes you eat three before you realise what happened. Test batch 4 made two people emotional. It's almost ready.</div>
-        <div class="exp-price" style="color:var(--muted);">— Price TBA —</div>
+      <h1 class="hero-h1">The Crave<br /><em>Lab</em></h1>
+      <p class="hero-sensory">Crisp edges. Molten centres. That browned-butter smell that won't leave your head.</p>
+      <p class="hero-sub">Experiment-driven homemade bakes from a Chennai kitchen. Real butter. Zero preservatives. Just
+        a dangerous amount of chocolate chips and an obsession with getting it right.</p>
+
+      <div class="hero-cta-row">
+        <a href="#order" class="btn-primary">Order a Batch &rarr;</a>
+        <a href="#experiments" class="btn-ghost">View Experiments</a>
       </div>
 
-      <!-- EXP 003 -->
-      <div class="exp-card reveal reveal-delay-2">
-        <div class="exp-code">
-          EXP–003
-          <span class="exp-status status-soon"><span class="status-dot"></span> In R&amp;D</span>
-        </div>
-        <div class="exp-name">Chai Masala<br/>Cookie (Wild)</div>
-        <div class="exp-desc">Because someone asked for it and we said "that's insane" and then immediately tried it. Cardamom. Ginger. Chocolate. Chennai told us to.</div>
-        <div class="exp-price" style="color:var(--muted);">— Vote to unlock —</div>
-      </div>
-
-      <!-- EXP 004 -->
-      <div class="exp-card reveal reveal-delay-3">
-        <div class="exp-code">
-          EXP–004
-          <span class="exp-status status-soon"><span class="status-dot"></span> Voted In</span>
-        </div>
-        <div class="exp-name">Nutella-Stuffed<br/>Cookie Bomb</div>
-        <div class="exp-desc">You voted for it. We panicked a little. Then we started testing. The lab cannot be held responsible for what happens when you bite into this.</div>
-        <div class="exp-price" style="color:var(--muted);">— Coming Q2 —</div>
-      </div>
-
-      <!-- GIFTING -->
-      <div class="exp-card reveal">
-        <div class="exp-code">
-          LAB-BOX
-          <span class="exp-status status-active"><span class="status-dot"></span> Available</span>
-        </div>
-        <span class="exp-badge">GIFTING</span>
-        <div class="exp-name">The Lab Kit<br/>Gift Box</div>
-        <div class="exp-desc">Assorted experiments packed in a kraft box with a wax-sealed lab sticker. Perfect for birthdays, office gifts, and apologising to people you love.</div>
-        <div class="exp-price">₹199 <span>/ 12-cookie box</span></div>
-      </div>
-
-      <!-- BULK -->
-      <div class="exp-card reveal reveal-delay-1">
-        <div class="exp-code">
-          BULK-01
-          <span class="exp-status status-active"><span class="status-dot"></span> Available</span>
-        </div>
-        <div class="exp-name">Bulk Lab<br/>Orders</div>
-        <div class="exp-desc">Events. Offices. College fests. We scale the lab. Minimum 50 cookies. Custom packaging and lab sticker branding available. DM to discuss.</div>
-        <div class="exp-price">Custom <span>/ DM for quote</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ░░░ ORIGIN STORY ░░░ -->
-<section id="story">
-  <div class="container">
-    <div class="story-layout">
-      <div class="story-left">
-        <div class="section-eyebrow reveal">Chapter 00</div>
-        <h2 class="section-h2 reveal reveal-delay-1">The lab was never<br/><em>supposed to exist</em></h2>
-
-        <p class="story-p reveal reveal-delay-2">It was <strong>12AM.</strong> There was a craving. No bakery was open. No Zomato could fix it. So the Chief Scientist opened the fridge, pulled out slightly-too-old butter, and made the first batch from scratch.</p>
-
-        <div class="story-callout reveal reveal-delay-2">
-          "They were burnt. Slightly. But batch two? Batch two changed everything."
-        </div>
-
-        <p class="story-p reveal reveal-delay-3">A friend tried batch six and said four words that started it all: <strong>"you should sell these."</strong> The lab was born in a Chennai kitchen — not a factory, not a cloud kitchen. Just obsession, real ingredients, and a whiteboard that keeps filling up with new experiment ideas.</p>
-
-        <p class="story-p reveal reveal-delay-3">First field test: <strong>Marina Beach, 6PM.</strong> A wicker basket. A chalkboard price tag. A 60-year-old uncle who thought it was a vadai, took one bite, said "konjam different" — and came back for three more. The lab calls that a <strong>3-uncle rating.</strong> Which is excellent.</p>
-      </div>
-
-      <div class="story-right reveal reveal-delay-2">
-        <div class="lab-notebook">
-          <div class="nb-top">
-            <div class="nb-dot nb-dot-r"></div>
-            <div class="nb-dot nb-dot-y"></div>
-            <div class="nb-dot nb-dot-g"></div>
-            <div class="nb-title-bar">lab_log_001.txt — The Crave Lab</div>
-          </div>
-          <div class="nb-body">
-            <div class="nb-line"><span class="key">location:</span><span class="val">Chennai, Tamil Nadu</span></div>
-            <div class="nb-line"><span class="key">founded:</span><span class="val">midnight, 2024</span></div>
-            <div class="nb-line"><span class="key">reason:</span><span class="val">12AM craving + zero open bakeries</span></div>
-            <div class="nb-line"><span class="key">batch_001:</span><span class="val">slightly burnt. character.</span></div>
-            <div class="nb-line"><span class="key">batch_006:</span><span class="val">dangerous. we kept it.</span></div>
-            <div class="nb-line"><span class="key">first_sale:</span><span class="val">marina beach uncle, 3 cookies</span></div>
-            <div class="nb-line"><span class="key">uncle_rating:</span><span class="val" style="color:var(--amber);">3/5 uncles ⭑ (very good)</span></div>
-            <div class="nb-line"><span class="key">preservatives:</span><span class="val" style="color:#FF5F57;">none. ever.</span></div>
-            <div class="nb-line"><span class="key">butter:</span><span class="val" style="color:var(--peach);">real. always real.</span></div>
-            <div class="nb-line"><span class="key">exp_count:</span><span class="val">4 active, ∞ planned</span></div>
-            <div class="nb-line"><span class="key">status:</span><span class="val typing">lab is open. always open.</span></div>
-          </div>
+      <!-- Live craving counter -->
+      <div class="craving-counter">
+        <div class="craving-counter-inner">
+          <div class="counter-dot"></div>
+          <div class="counter-text"><strong id="cravingCount">47</strong> people craving right now · <strong>3
+              batches</strong> left today</div>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ░░░ TICKER ░░░ -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Real Butter Only</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Zero Preservatives</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Baked Fresh Daily</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Chennai-Made</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Crisp Edge, Soft Centre</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Experiment 001 Available Now</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Bulk & Gifting Orders Welcome</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Warning: Highly Addictive</div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Real Butter Only</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Zero Preservatives</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Baked Fresh Daily</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Chennai-Made</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Crisp Edge, Soft Centre</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Experiment 001 Available Now</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Bulk & Gifting Orders Welcome</div>
+      <div class="ticker-item"><span class="ticker-dot">◆</span> Warning: Highly Addictive</div>
+    </div>
   </div>
-</section>
 
-<!-- ░░░ WHY THE LAB ░░░ -->
-<section id="why">
-  <div class="container">
-    <div class="section-eyebrow reveal">Why The Lab</div>
-    <h2 class="section-h2 reveal reveal-delay-1">Made different.<br/><em>On purpose.</em></h2>
-
-    <div class="why-grid">
-      <div class="why-card reveal">
-        <span class="why-icon">🧈</span>
-        <div class="why-title">Real Butter. Always.</div>
-        <div class="why-desc">Not vanaspati. Not margarine. Real Amul butter, browned until it smells like a hug. No shortcuts on the fat.</div>
-      </div>
-      <div class="why-card reveal reveal-delay-1">
-        <span class="why-icon">🚫</span>
-        <div class="why-title">Zero Preservatives</div>
-        <div class="why-desc">If your grandmother wouldn't recognise it as food, it doesn't go in. Simple rule. We stick to it.</div>
-      </div>
-      <div class="why-card reveal reveal-delay-2">
-        <span class="why-icon">🔬</span>
-        <div class="why-title">Experiment-Driven</div>
-        <div class="why-desc">Every item is tested until it's right, not until it's convenient. Minimum 4–6 batches before anything goes public.</div>
-      </div>
-      <div class="why-card reveal reveal-delay-3">
-        <span class="why-icon">🌊</span>
-        <div class="why-title">Chennai-Born</div>
-        <div class="why-desc">Made in a Chennai kitchen. Sold at Marina Beach, college gates, IT parks. Local ingredient sourcing where possible.</div>
-      </div>
-      <div class="why-card reveal">
-        <span class="why-icon">📦</span>
-        <div class="why-title">Same-Day Packing</div>
-        <div class="why-desc">Baked and packed the same day. Kraft paper. Lab sticker. No cookie sits on a shelf wondering what its life became.</div>
-      </div>
-      <div class="why-card reveal reveal-delay-1">
-        <span class="why-icon">🧪</span>
-        <div class="why-title">Always Experimenting</div>
-        <div class="why-desc">Cookies today. Brownies next. Chai cookies after that. The lab whiteboard never stops. Neither do we.</div>
+  <!-- ░░░ SENSORY INTERLUDE — "Close Your Eyes" ░░░ -->
+  <div class="sensory-interlude" id="sensoryInterlude">
+    <div class="sensory-bg"></div>
+    <div class="sensory-inner">
+      <div class="section-eyebrow reveal" style="justify-content:center;">Before You Scroll Further</div>
+      <h2 class="sensory-big reveal reveal-delay-1">Close your eyes.<br /><em>Imagine this.</em></h2>
+      <p class="sensory-description reveal reveal-delay-2">
+        The oven door opens. A wave of <strong>browned butter and melting chocolate</strong> hits you. The cookie is
+        golden — <strong>edges crackled, centre still trembling</strong>. You pick it up. It's warm. Heavy with real
+        chocolate chips. You take one bite. The outside <strong>shatters</strong>. The inside <strong>melts</strong>. A
+        tiny flake of <strong>sea salt</strong> finds your tongue. You close your eyes again.<br /><br />
+        <strong>That's what we make. Every single batch.</strong>
+      </p>
+      <div class="ingredient-cloud reveal reveal-delay-3">
+        <span class="ingredient-tag"><span class="tag-emoji">🧈</span> Browned Butter</span>
+        <span class="ingredient-tag"><span class="tag-emoji">🍫</span> Real Chocolate</span>
+        <span class="ingredient-tag"><span class="tag-emoji">🥚</span> Fresh Eggs</span>
+        <span class="ingredient-tag"><span class="tag-emoji">🧂</span> Sea Salt Flake</span>
+        <span class="ingredient-tag"><span class="tag-emoji">🌾</span> Unbleached Flour</span>
+        <span class="ingredient-tag"><span class="tag-emoji">🍯</span> Brown Sugar</span>
+        <span class="ingredient-tag"><span class="tag-emoji">🫠</span> Love (unmeasured)</span>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ░░░ PROCESS ░░░ -->
-<section id="process">
-  <div class="container">
-    <div class="section-eyebrow reveal">Lab Protocol</div>
-    <h2 class="section-h2 reveal reveal-delay-1">How every batch<br/><em>gets made</em></h2>
-    <p class="reveal reveal-delay-2" style="color:var(--muted);font-size:14px;margin-top:8px;max-width:460px;line-height:1.75;">No automation. No machines. Every step is done by hand in a Chennai kitchen with a deadline of "when it's actually ready."</p>
+  <!-- ░░░ EXPERIMENT LOG ░░░ -->
+  <section id="experiments">
+    <div class="parallax-text" data-speed="0.03">EXPERIMENTS</div>
+    <!-- Decorative whisk spinner -->
+    <div class="whisk-spinner" style="top: 40px; right: 60px;">🥄</div>
+    <!-- Dough pulse background -->
+    <div class="dough-pulse-bg" style="width: 400px; height: 400px; top: -100px; right: -100px;"></div>
+    <div class="container">
+      <div class="exp-header-row">
+        <div>
+          <div class="section-eyebrow reveal">Experiment Log</div>
+          <h2 class="section-h2 reveal reveal-delay-1">Active <em>Experiments</em></h2>
+        </div>
+        <p class="reveal reveal-delay-2" style="font-size:13px;color:var(--muted);max-width:280px;line-height:1.7;">
+          Every item we make is an experiment. We don't stop until it's dangerously good. Until people go quiet
+          mid-bite.</p>
+      </div>
 
-    <div class="process-steps" style="margin-top: 60px; max-width: 560px;">
-      <div class="step reveal">
-        <div class="step-bubble">01</div>
-        <div class="step-content">
-          <div class="step-label">R&D Phase</div>
-          <div class="step-title">Concept &amp; Experiment Design</div>
-          <div class="step-desc">A craving, a request, or a 2AM idea. The lab assigns it an experiment code and starts testing. Usually 4–6 batches before it's approved.</div>
+      <div class="exp-grid">
+        <!-- EXP 001 -->
+        <div class="exp-card reveal">
+          <div class="exp-code">
+            EXP–001
+            <span class="exp-status status-active"><span class="status-dot"></span> Live</span>
+          </div>
+          <span class="exp-badge">BESTSELLER</span>
+          <div class="exp-name">Classic Chaos<br />Choco Chip</div>
+          <div class="exp-desc">The original. Six batches to perfect. Real semi-sweet chips, browned butter, a pinch of
+            sea salt. Crisp edge, soft centre. The one that started everything.</div>
+          <div class="exp-flavor-note">"The first bite is crunchy. The second is molten. The third is gone."</div>
+          <div class="exp-price">₹50 <span>/ 4 cookies</span> &nbsp;&nbsp; ₹80 <span>/ 6 cookies</span></div>
         </div>
-      </div>
-      <div class="step reveal reveal-delay-1">
-        <div class="step-bubble">02</div>
-        <div class="step-content">
-          <div class="step-label">Sourcing</div>
-          <div class="step-title">Real Ingredients Only</div>
-          <div class="step-desc">Real butter. Good chocolate. Fresh eggs. No essence. No compound. The ingredient list is embarrassingly short. That's the point.</div>
+
+        <!-- EXP 002 -->
+        <div class="exp-card reveal reveal-delay-1">
+          <div class="exp-code">
+            EXP–002
+            <span class="exp-status status-soon"><span class="status-dot"></span> Dropping Soon</span>
+          </div>
+          <div class="exp-name">The Chaotic<br />Brownie Bite</div>
+          <div class="exp-desc">Dense. Fudgy. The kind that makes you eat three before you realise what happened. Test
+            batch 4 made two people emotional. It's almost ready.</div>
+          <div class="exp-flavor-note">"Somewhere between a brownie and a prayer."</div>
+          <div class="exp-price" style="color:var(--muted);">— Price TBA —</div>
         </div>
-      </div>
-      <div class="step reveal reveal-delay-2">
-        <div class="step-bubble">03</div>
-        <div class="step-content">
-          <div class="step-label">Bake Day</div>
-          <div class="step-title">Hand-Made, Timed by Smell</div>
-          <div class="step-desc">Mixed by hand. Portioned by hand. Pulled from the oven when they smell right — crisp edge, soft centre. The oven timer is a suggestion.</div>
+
+        <!-- EXP 003 -->
+        <div class="exp-card reveal reveal-delay-2">
+          <div class="exp-code">
+            EXP–003
+            <span class="exp-status status-soon"><span class="status-dot"></span> In R&amp;D</span>
+          </div>
+          <div class="exp-name">Chai Masala<br />Cookie (Wild)</div>
+          <div class="exp-desc">Because someone asked for it and we said "that's insane" and then immediately tried it.
+            Cardamom. Ginger. Chocolate. Chennai told us to.</div>
+          <div class="exp-flavor-note">"Tastes like your grandmother's kitchen smells."</div>
+          <div class="exp-price" style="color:var(--muted);">— Vote to unlock —</div>
         </div>
-      </div>
-      <div class="step reveal reveal-delay-3">
-        <div class="step-bubble">04</div>
-        <div class="step-content">
-          <div class="step-label">Quality Control</div>
-          <div class="step-title">The Taste Validator Signs Off</div>
-          <div class="step-desc">The Chief Taste Validator (30+ years of experience, goes by "Amma") takes one. If she asks for a second, it's approved. If she just says "hmm" — back to the lab.</div>
+
+        <!-- EXP 004 -->
+        <div class="exp-card reveal reveal-delay-3">
+          <div class="exp-code">
+            EXP–004
+            <span class="exp-status status-soon"><span class="status-dot"></span> Voted In</span>
+          </div>
+          <div class="exp-name">Nutella-Stuffed<br />Cookie Bomb</div>
+          <div class="exp-desc">You voted for it. We panicked a little. Then we started testing. The lab cannot be held
+            responsible for what happens when you bite into this.</div>
+          <div class="exp-flavor-note">"You'll make a sound. You'll try not to. You will anyway."</div>
+          <div class="exp-price" style="color:var(--muted);">— Coming Q2 —</div>
         </div>
-      </div>
-      <div class="step reveal">
-        <div class="step-bubble">05</div>
-        <div class="step-content">
-          <div class="step-label">Pack &amp; Ship</div>
-          <div class="step-title">Kraft. Sticker. Out the Door.</div>
-          <div class="step-desc">Wrapped in parchment, slipped into a kraft bag, sealed with the lab sticker, labeled with experiment code and best-before date. Done. Fresh. Yours.</div>
+
+        <!-- GIFTING -->
+        <div class="exp-card reveal">
+          <div class="exp-code">
+            LAB-BOX
+            <span class="exp-status status-active"><span class="status-dot"></span> Available</span>
+          </div>
+          <span class="exp-badge">GIFTING</span>
+          <div class="exp-name">The Lab Kit<br />Gift Box</div>
+          <div class="exp-desc">Assorted experiments packed in a kraft box with a wax-sealed lab sticker. Perfect for
+            birthdays, office gifts, and apologising to people you love.</div>
+          <div class="exp-flavor-note">"The box they'll remember longer than the card."</div>
+          <div class="exp-price">₹199 <span>/ 12-cookie box</span></div>
+        </div>
+
+        <!-- BULK -->
+        <div class="exp-card reveal reveal-delay-1">
+          <div class="exp-code">
+            BULK-01
+            <span class="exp-status status-active"><span class="status-dot"></span> Available</span>
+          </div>
+          <div class="exp-name">Bulk Lab<br />Orders</div>
+          <div class="exp-desc">Events. Offices. College fests. We scale the lab. Minimum 50 cookies. Custom packaging
+            and lab sticker branding available. DM to discuss.</div>
+          <div class="exp-flavor-note">"Feed the whole team. Blame us later."</div>
+          <div class="exp-price">Custom <span>/ DM for quote</span></div>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ░░░ THE MOMENT — Cookie anatomy + craving trigger ░░░ -->
+  <div class="the-moment" id="theMoment">
+    <div class="moment-layout">
+      <div class="moment-text-col">
+        <div class="section-eyebrow reveal">The Anatomy of a Craving</div>
+        <h2 class="moment-bite-title reveal reveal-delay-1">One bite is all it takes.<br /><em>Here's what happens.</em>
+        </h2>
+        <p class="moment-bite-text reveal reveal-delay-2">
+          Your teeth hit the <strong>caramelised edge</strong> — it cracks with a sound that hits different. Then the
+          <strong>soft, buttery centre</strong> gives way. <strong>Melted chocolate</strong> pools on your tongue. A
+          tiny <strong>sea salt crystal</strong> dissolves. Your brain releases something it didn't know it was holding
+          back.<br /><br />
+          And then you reach for another one. <strong>Every. Single. Time.</strong>
+        </p>
+        <a href="#order" class="moment-bite-cta reveal reveal-delay-3">I need this now &rarr;</a>
+      </div>
+
+      <div class="moment-visual-col reveal reveal-delay-2">
+        <div class="cookie-anatomy" id="cookieAnatomy">
+          <!-- Chocolate chips -->
+          <div class="cookie-chip"></div>
+          <div class="cookie-chip"></div>
+          <div class="cookie-chip"></div>
+          <div class="cookie-chip"></div>
+          <div class="cookie-chip"></div>
+          <div class="cookie-chip"></div>
+          <div class="cookie-chip"></div>
+          <!-- Cracks -->
+          <div class="cookie-crack"></div>
+          <div class="cookie-crack"></div>
+          <div class="cookie-crack"></div>
+          <!-- Salt crystals (added by JS) -->
+          <!-- Glow ring -->
+          <div class="cookie-glow-ring"></div>
+        </div>
+        <!-- Anatomy labels -->
+        <span class="anatomy-label" style="top: 15%; right: calc(50% + 180px);">Crisp edge</span>
+        <span class="anatomy-label" style="top: 40%; right: calc(50% + 180px);">Real chocolate</span>
+        <span class="anatomy-label right" style="top: 28%; left: calc(50% + 180px);">Sea salt flake</span>
+        <span class="anatomy-label right" style="top: 60%; left: calc(50% + 180px);">Soft centre</span>
+        <span class="anatomy-label" style="top: 72%; right: calc(50% + 180px);">Browned butter</span>
+      </div>
+    </div>
   </div>
-</section>
 
-<!-- ░░░ REVIEWS ░░░ -->
-<section id="reviews">
-  <div class="container">
-    <div class="section-eyebrow reveal">Field Reports</div>
-    <h2 class="section-h2 reveal reveal-delay-1">What the <em>scientists</em><br/>are saying</h2>
+  <!-- ░░░ ORIGIN STORY ░░░ -->
+  <section id="story">
+    <div class="parallax-bg-layer"></div>
+    <div class="parallax-text" data-speed="-0.02" style="top: 80px; left: -10%;">MIDNIGHT</div>
+    <div class="container">
+      <div class="story-layout">
+        <div class="story-left">
+          <div class="section-eyebrow reveal">Chapter 00</div>
+          <h2 class="section-h2 reveal reveal-delay-1">The lab was never<br /><em>supposed to exist</em></h2>
 
-    <div class="reviews-grid">
-      <div class="review-card reveal">
-        <div class="review-quote">"</div>
-        <div class="review-text">bro these are actually insane. i ate all four before reaching the office. i have no regrets. send more.</div>
-        <div class="uncle-rating">★★★★★ 5 uncles</div>
-        <div class="review-author">
-          <div class="review-avatar">🧑‍💻</div>
-          <div>
-            <div class="review-name">Arjun K.</div>
-            <div class="review-role">Software Engineer · Sholinganallur IT Park</div>
+          <p class="story-p reveal reveal-delay-2">It was <strong>12AM.</strong> There was a craving. Not the kind you
+            ignore — the kind that makes you open every food app and close them all in despair. No bakery was open. No
+            Zomato could fix it. So the Chief Scientist opened the fridge, pulled out slightly-too-old butter, and made
+            the first batch from scratch.</p>
+
+          <div class="story-callout reveal reveal-delay-2">
+            They were burnt. Slightly. But batch two? Batch two changed everything.
           </div>
-        </div>
-      </div>
 
-      <div class="review-card reveal reveal-delay-1">
-        <div class="review-quote">"</div>
-        <div class="review-text">got the lab kit as a birthday gift. six of us shared it. nobody said a word for two minutes. that kind of silence is a compliment.</div>
-        <div class="uncle-rating">★★★★★ 5 uncles</div>
-        <div class="review-author">
-          <div class="review-avatar">👩</div>
-          <div>
-            <div class="review-name">Divya R.</div>
-            <div class="review-role">College Student · Anna University</div>
-          </div>
-        </div>
-      </div>
+          <p class="story-p reveal reveal-delay-3">A friend tried batch six and said four words that started it all:
+            <strong>"you should sell these."</strong> The lab was born in a Chennai kitchen — not a factory, not a cloud
+            kitchen. Just obsession, real ingredients, and a whiteboard that keeps filling up with new experiment ideas.
+          </p>
 
-      <div class="review-card reveal reveal-delay-2">
-        <div class="review-quote">"</div>
-        <div class="review-text">konjam different. very good. came back for three more. the boy knows what he is doing. will recommend to the whole colony.</div>
-        <div class="uncle-rating">★★★ 3 uncles (legendary)</div>
-        <div class="review-author">
-          <div class="review-avatar">👴</div>
-          <div>
-            <div class="review-name">The Marina Uncle</div>
-            <div class="review-role">First Customer · The Lab's Origin Story</div>
-          </div>
-        </div>
-      </div>
+          <p class="story-p reveal reveal-delay-3">First field test: <strong>Marina Beach, 6PM.</strong> A wicker
+            basket. A chalkboard price tag. A 60-year-old uncle who thought it was a vadai, took one bite, said "konjam
+            different" — and came back for three more. The lab calls that a <strong>3-uncle rating.</strong> Which is
+            excellent.</p>
 
-      <div class="review-card reveal">
-        <div class="review-quote">"</div>
-        <div class="review-text">ordered 60 for our team offsite. everyone asked where they were from. i said "a lab." they thought i was joking. i was not joking.</div>
-        <div class="uncle-rating">★★★★★ 5 uncles</div>
-        <div class="review-author">
-          <div class="review-avatar">👩‍💼</div>
-          <div>
-            <div class="review-name">Priya M.</div>
-            <div class="review-role">Team Lead · Taramani</div>
-          </div>
+          <button id="openStorybookBtn" class="btn-primary reveal reveal-delay-3" style="margin-top: 30px;">📖 Read Our Magical Story</button>
         </div>
-      </div>
 
-      <div class="review-card reveal reveal-delay-1">
-        <div class="review-quote">"</div>
-        <div class="review-text">my roommate hid the last cookie in her bag and didn't tell me. this has severely damaged our friendship. 10/10 would order again.</div>
-        <div class="uncle-rating">★★★★ 4 uncles</div>
-        <div class="review-author">
-          <div class="review-avatar">😤</div>
-          <div>
-            <div class="review-name">Keerthana S.</div>
-            <div class="review-role">Design Student · Nungambakkam</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="review-card reveal reveal-delay-2">
-        <div class="review-quote">"</div>
-        <div class="review-text">my daughter said "amma this tastes like love." she is 7 and has never said anything that poetic before. the cookies did that.</div>
-        <div class="uncle-rating">★★★★★ 5 uncles</div>
-        <div class="review-author">
-          <div class="review-avatar">👩‍👧</div>
-          <div>
-            <div class="review-name">Meena V.</div>
-            <div class="review-role">Regular Customer · Adyar</div>
+        <div class="story-right reveal reveal-delay-2">
+          <div class="lab-notebook">
+            <div class="nb-top">
+              <div class="nb-dot nb-dot-r"></div>
+              <div class="nb-dot nb-dot-y"></div>
+              <div class="nb-dot nb-dot-g"></div>
+              <div class="nb-title-bar">lab_log_001.txt — The Crave Lab</div>
+            </div>
+            <div class="nb-body">
+              <div class="nb-line"><span class="key">location:</span><span class="val">Chennai, Tamil Nadu</span></div>
+              <div class="nb-line"><span class="key">founded:</span><span class="val">midnight, 2024</span></div>
+              <div class="nb-line"><span class="key">reason:</span><span class="val">12AM craving + zero open
+                  bakeries</span></div>
+              <div class="nb-line"><span class="key">batch_001:</span><span class="val">slightly burnt.
+                  character.</span></div>
+              <div class="nb-line"><span class="key">batch_006:</span><span class="val">dangerous. we kept it.</span>
+              </div>
+              <div class="nb-line"><span class="key">first_sale:</span><span class="val">marina beach uncle, 3
+                  cookies</span></div>
+              <div class="nb-line"><span class="key">uncle_rating:</span><span class="val"
+                  style="color:var(--amber);">3/5 uncles ⭑ (very good)</span></div>
+              <div class="nb-line"><span class="key">preservatives:</span><span class="val" style="color:#FF5F57;">none.
+                  ever.</span></div>
+              <div class="nb-line"><span class="key">butter:</span><span class="val" style="color:var(--peach);">real.
+                  always real.</span></div>
+              <div class="nb-line"><span class="key">exp_count:</span><span class="val">4 active, ∞ planned</span></div>
+              <div class="nb-line"><span class="key">status:</span><span class="val typing">lab is open. always
+                  open.</span></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ░░░ WHY THE LAB ░░░ -->
+  <section id="why">
+    <div class="container">
+      <div class="section-eyebrow reveal">Why The Lab</div>
+      <h2 class="section-h2 reveal reveal-delay-1">Made different.<br /><em>On purpose.</em></h2>
+
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <span class="why-icon">🧈</span>
+          <div class="why-title">Real Butter. Always.</div>
+          <div class="why-desc">Not vanaspati. Not margarine. Real Amul butter, browned until it smells like a hug. No
+            shortcuts on the fat.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">🚫</span>
+          <div class="why-title">Zero Preservatives</div>
+          <div class="why-desc">If your grandmother wouldn't recognise it as food, it doesn't go in. Simple rule. We
+            stick to it.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <span class="why-icon">🔬</span>
+          <div class="why-title">Experiment-Driven</div>
+          <div class="why-desc">Every item is tested until it's right, not until it's convenient. Minimum 4–6 batches
+            before anything goes public.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <span class="why-icon">🌊</span>
+          <div class="why-title">Chennai-Born</div>
+          <div class="why-desc">Made in a Chennai kitchen. Sold at Marina Beach, college gates, IT parks. Local
+            ingredient sourcing where possible.</div>
+        </div>
+        <div class="why-card reveal">
+          <span class="why-icon">📦</span>
+          <div class="why-title">Same-Day Packing</div>
+          <div class="why-desc">Baked and packed the same day. Kraft paper. Lab sticker. No cookie sits on a shelf
+            wondering what its life became.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">🧪</span>
+          <div class="why-title">Always Experimenting</div>
+          <div class="why-desc">Cookies today. Brownies next. Chai cookies after that. The lab whiteboard never stops.
+            Neither do we.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rolling pin divider -->
+  <div class="rolling-pin-divider">
+    <div class="rp-line"></div>
+    <div class="rp-icon">🍪</div>
+    <div class="rp-line"></div>
   </div>
-</section>
 
-<!-- ░░░ ORDER CTA ░░░ -->
-<section id="order">
-  <div class="container">
-    <div class="order-inner">
-      <div class="section-eyebrow reveal" style="justify-content:center;">Start Your Experiment</div>
-      <h2 class="order-title reveal reveal-delay-1">Ready to <em>taste</em><br/>the lab?</h2>
-      <p class="order-sub reveal reveal-delay-2">Fresh batches every week. DM on WhatsApp or Instagram to place an order — we respond fast. Pickup or delivery in Chennai.</p>
+  <!-- ░░░ PROCESS ░░░ -->
+  <section id="process">
+    <!-- Oven glow effect -->
+    <div class="oven-glow"></div>
+    <div class="container">
+      <div class="section-eyebrow reveal">Lab Protocol</div>
+      <h2 class="section-h2 reveal reveal-delay-1">How every batch<br /><em>gets made</em></h2>
+      <p class="reveal reveal-delay-2"
+        style="color:var(--muted);font-size:14px;margin-top:8px;max-width:460px;line-height:1.75;">No automation. No
+        machines. Every step is done by hand in a Chennai kitchen with a deadline of "when it's actually ready."</p>
 
-      <div class="order-options reveal reveal-delay-2">
-        <div class="order-chip">🌊 Marina Beach</div>
-        <div class="order-chip">🎓 College Gates</div>
-        <div class="order-chip">💻 IT Parks</div>
-        <div class="order-chip">📦 Home Delivery</div>
-        <div class="order-chip">🎁 Gifting Orders</div>
+      <div class="process-steps" style="margin-top: 60px; max-width: 560px;">
+        <div class="step reveal">
+          <div class="step-bubble">01</div>
+          <div class="step-content">
+            <div class="step-label">R&D Phase</div>
+            <div class="step-title">Concept &amp; Experiment Design</div>
+            <div class="step-desc">A craving, a request, or a 2AM idea. The lab assigns it an experiment code and starts
+              testing. Usually 4–6 batches before it's approved.</div>
+            <div class="step-sensory">💡 "What if we put Nutella inside a cookie?"</div>
+          </div>
+        </div>
+        <div class="step reveal reveal-delay-1">
+          <div class="step-bubble">02</div>
+          <div class="step-content">
+            <div class="step-label">Sourcing</div>
+            <div class="step-title">Real Ingredients Only</div>
+            <div class="step-desc">Real butter. Good chocolate. Fresh eggs. No essence. No compound. The ingredient list
+              is embarrassingly short. That's the point.</div>
+            <div class="step-sensory">🧈 The butter starts browning. Your kitchen smells incredible.</div>
+          </div>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-bubble">03</div>
+          <div class="step-content">
+            <div class="step-label">Bake Day</div>
+            <div class="step-title">Hand-Made, Timed by Smell</div>
+            <div class="step-desc">Mixed by hand. Portioned by hand. Pulled from the oven when they smell right — crisp
+              edge, soft centre. The oven timer is a suggestion.</div>
+            <div class="step-sensory">🔥 The moment the edges turn golden and the centre still jiggles.</div>
+          </div>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-bubble">04</div>
+          <div class="step-content">
+            <div class="step-label">Quality Control</div>
+            <div class="step-title">The Taste Validator Signs Off</div>
+            <div class="step-desc">The Chief Taste Validator (30+ years of experience, goes by "Amma") takes one. If she
+              asks for a second, it's approved. If she just says "hmm" — back to the lab.</div>
+            <div class="step-sensory">👩‍🔬 Amma's second bite is the only quality certification we need.</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-bubble">05</div>
+          <div class="step-content">
+            <div class="step-label">Pack &amp; Ship</div>
+            <div class="step-title">Kraft. Sticker. Out the Door.</div>
+            <div class="step-desc">Wrapped in parchment, slipped into a kraft bag, sealed with the lab sticker, labeled
+              with experiment code and best-before date. Done. Fresh. Yours.</div>
+            <div class="step-sensory">📦 You open the bag. The smell hits. You already know.</div>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
 
-      <div class="reveal reveal-delay-3">
-        <a href="https://wa.me/919999999999?text=Hi%20The%20Crave%20Lab!%20I%20want%20to%20order%20some%20cookies%20%F0%9F%A7%AA" class="order-wa" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          Order on WhatsApp
-        </a>
-      </div>
+  <!-- Rolling pin divider -->
+  <div class="rolling-pin-divider">
+    <div class="rp-line"></div>
+    <div class="rp-icon">🧁</div>
+    <div class="rp-line"></div>
+  </div>
 
-      <p class="order-note reveal reveal-delay-3" style="margin-top:16px;">or DM us on Instagram · @thecravelab · usually respond within the hour</p>
+  <!-- ░░░ SMELL BREAK ░░░ -->
+  <div class="smell-break">
+    <div class="crumb-trail" id="crumbTrail"></div>
+    <div class="smell-break-inner reveal">
+      <div class="smell-emoji">🍪</div>
+      <p class="smell-text">If you're still reading this and <em>not</em> craving a cookie yet...<br />we haven't done
+        our job.</p>
+      <p class="smell-sub">(but we both know you are. scroll down. order. you deserve it.)</p>
     </div>
   </div>
-</section>
 
-<!-- ░░░ FOOTER ░░░ -->
-<footer>
-  <div class="footer-brand">The Crave <span style="color:var(--coral);">Lab</span></div>
-  <div class="footer-links">
-    <a href="#experiments">Experiments</a>
-    <a href="#story">Our Story</a>
-    <a href="#why">Why Us</a>
-    <a href="#order">Order</a>
-    <a href="https://instagram.com/thecravelab" target="_blank">Instagram</a>
+  <!-- ░░░ REVIEWS ░░░ -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-eyebrow reveal">Field Reports</div>
+      <h2 class="section-h2 reveal reveal-delay-1">What the <em>scientists</em><br />are saying</h2>
+
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-text">bro these are actually insane. i ate all four before reaching the office. i have no
+            regrets. send more.</div>
+          <div class="uncle-rating">★★★★★ 5 uncles</div>
+          <div class="review-author">
+            <div class="review-avatar">🧑‍💻</div>
+            <div>
+              <div class="review-name">Arjun K.</div>
+              <div class="review-role">Software Engineer · Sholinganallur IT Park</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-quote">"</div>
+          <div class="review-text">got the lab kit as a birthday gift. six of us shared it. nobody said a word for two
+            minutes. that kind of silence is a compliment.</div>
+          <div class="uncle-rating">★★★★★ 5 uncles</div>
+          <div class="review-author">
+            <div class="review-avatar">👩</div>
+            <div>
+              <div class="review-name">Divya R.</div>
+              <div class="review-role">College Student · Anna University</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-quote">"</div>
+          <div class="review-text">konjam different. very good. came back for three more. the boy knows what he is
+            doing. will recommend to the whole colony.</div>
+          <div class="uncle-rating">★★★ 3 uncles (legendary)</div>
+          <div class="review-author">
+            <div class="review-avatar">👴</div>
+            <div>
+              <div class="review-name">The Marina Uncle</div>
+              <div class="review-role">First Customer · The Lab's Origin Story</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-text">ordered 60 for our team offsite. everyone asked where they were from. i said "a lab."
+            they thought i was joking. i was not joking.</div>
+          <div class="uncle-rating">★★★★★ 5 uncles</div>
+          <div class="review-author">
+            <div class="review-avatar">👩‍💼</div>
+            <div>
+              <div class="review-name">Priya M.</div>
+              <div class="review-role">Team Lead · Taramani</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-quote">"</div>
+          <div class="review-text">my roommate hid the last cookie in her bag and didn't tell me. this has severely
+            damaged our friendship. 10/10 would order again.</div>
+          <div class="uncle-rating">★★★★ 4 uncles</div>
+          <div class="review-author">
+            <div class="review-avatar">😤</div>
+            <div>
+              <div class="review-name">Keerthana S.</div>
+              <div class="review-role">Design Student · Nungambakkam</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-quote">"</div>
+          <div class="review-text">my daughter said "amma this tastes like love." she is 7 and has never said anything
+            that poetic before. the cookies did that.</div>
+          <div class="uncle-rating">★★★★★ 5 uncles</div>
+          <div class="review-author">
+            <div class="review-avatar">👩‍👧</div>
+            <div>
+              <div class="review-name">Meena V.</div>
+              <div class="review-role">Regular Customer · Adyar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warm transition line -->
+  <div class="section-warm-transition"></div>
+
+  <!-- ░░░ CRAVING CONFESSION ░░░ -->
+  <div class="craving-confession" id="cravingConfession">
+    <div class="dough-pulse-bg" style="width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+    <div class="confession-inner">
+      <div class="section-eyebrow reveal" style="justify-content:center;">Be Honest</div>
+      <h2 class="confession-question reveal reveal-delay-1">Are you <em>craving</em><br />right now?</h2>
+      <div class="confession-options reveal reveal-delay-2">
+        <button class="confession-btn"
+          data-response="We knew it. You've been craving since that first scroll. Don't fight it — just order. Your taste buds will thank you at 3AM.">Yes,
+          badly 🤤</button>
+        <button class="confession-btn"
+          data-response="Interesting. So you're telling us that reading about warm, gooey, chocolate chip cookies with crisp edges and sea salt... did nothing? Sure. We believe you. Order anyway.">No,
+          I'm strong 💪</button>
+        <button class="confession-btn"
+          data-response="We have that effect. The lab specialises in making full people hungry again. It's science. Well, it's cookies. Same thing.">I
+          just ate but... 👀</button>
+        <button class="confession-btn"
+          data-response="Smart. Very smart. Here's the deal — order now, eat later. Future you will call present you a genius.">Send
+          me cookies NOW 🍪</button>
+      </div>
+      <p class="confession-response reveal reveal-delay-3" id="confessionResponse"></p>
+    </div>
   </div>
-  <div class="footer-cr">© 2024 The Crave Lab · Chennai · No preservatives, ever.</div>
-</footer>
 
-<!-- ░░░ JS ░░░ -->
-<script>
-/* ── Scroll progress bar ── */
-const progress = document.getElementById('progress');
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  progress.style.width = pct + '%';
-});
+  <!-- ░░░ ORDER CTA ░░░ -->
+  <section id="order">
+    <div class="order-glow"></div>
+    <div class="container">
+      <div class="order-inner">
+        <div class="section-eyebrow reveal" style="justify-content:center;">Start Your Experiment</div>
+        <h2 class="order-title reveal reveal-delay-1">Ready to <em>taste</em><br />the lab?</h2>
+        <p class="order-sub reveal reveal-delay-2">Fresh batches every week. DM on WhatsApp or Instagram to place an
+          order — we respond fast. Pickup or delivery in Chennai.</p>
 
-/* ── Nav scroll class ── */
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
+        <p class="order-urgency reveal reveal-delay-2">⚡ Limited batches baked daily · Once they're gone, they're gone
+        </p>
 
-/* ── Intersection observer for reveals ── */
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-reveals.forEach(el => observer.observe(el));
+        <div class="order-options reveal reveal-delay-2">
+          <div class="order-chip">🌊 Marina Beach</div>
+          <div class="order-chip">🎓 College Gates</div>
+          <div class="order-chip">💻 IT Parks</div>
+          <div class="order-chip">📦 Home Delivery</div>
+          <div class="order-chip">🎁 Gifting Orders</div>
+        </div>
 
-/* ── Floating particles ── */
-const particleContainer = document.getElementById('particles');
-const colors = ['#C8490A','#F0997B','#FAC775'];
-for (let i = 0; i < 22; i++) {
-  const p = document.createElement('div');
-  p.className = 'particle';
-  const size = Math.random() * 4 + 2;
-  p.style.cssText = `
+        <div class="reveal reveal-delay-3">
+          <a href="https://wa.me/919999999999?text=Hi%20The%20Crave%20Lab!%20I%20want%20to%20order%20some%20cookies%20%F0%9F%A7%AA"
+            class="order-wa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Order on WhatsApp
+          </a>
+        </div>
+
+        <p class="order-note reveal reveal-delay-3" style="margin-top:16px;">or DM us on Instagram · @thecravelab ·
+          usually respond within the hour</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ FOOTER ░░░ -->
+  <footer>
+    <div class="footer-brand">The Crave <span style="color:var(--coral);">Lab</span></div>
+    <div class="footer-links">
+      <a href="#experiments">Experiments</a>
+      <a href="#story">Our Story</a>
+      <a href="#why">Why Us</a>
+      <a href="#order">Order</a>
+      <a href="https://instagram.com/thecravelab" target="_blank">Instagram</a>
+    </div>
+    <div class="footer-cr">© 2024 The Crave Lab · Chennai · No preservatives, ever.</div>
+  </footer>
+
+  <!-- ░░░ STORYBOOK MODAL ░░░ -->
+  <div id="storybookModal" class="storybook-modal">
+    <div class="storybook-overlay" id="closeStorybookOverlay"></div>
+    <button class="storybook-close" id="closeStorybookBtn">&times;</button>
+    <div class="storybook-container" id="storybookContainer">
+      <div class="book-base">
+        <div class="page-content">
+          <h4>Chapter 2: The First Batch</h4>
+          <p>With browned butter that smelled like a warm hug and chocolate chips dark as the night sky, the first batch was forged.</p>
+          <p>It was burnt. But the second batch? It was magic. A perfect harmony of crisp edges and a soft, molten heart. And thus, The Crave Lab was born in a small Chennai kitchen.</p>
+          <p style="margin-top: 30px; font-style: italic;">The end... or just the beginning?</p>
+        </div>
+      </div>
+      <div class="page-cover" id="pageCover">
+        <div class="page-front">
+          <div class="page-content">
+            <h3>The Crave Lab</h3>
+            <p style="text-align:center;">A Magical Tale</p>
+            <p class="click-to-open">(Click to open)</p>
+          </div>
+        </div>
+        <div class="page-back">
+          <div class="page-content">
+            <h4>Chapter 1: The Midnight Craving</h4>
+            <p>It began at the stroke of midnight. A craving so powerful it awoke the Chief Scientist from a deep slumber.</p>
+            <p>The city was asleep, but the ovens... the ovens were hungry. No delivery app could satisfy this primal need for something sweet and dangerous.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ JS ░░░ -->
+  <script>
+    /* ── Scroll progress bar ── */
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progress.style.width = pct + '%';
+    });
+
+    /* ── Nav scroll class ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── Floating CTA visibility ── */
+    const floatingCta = document.getElementById('floatingCta');
+    window.addEventListener('scroll', () => {
+      floatingCta.classList.toggle('visible', window.scrollY > 600);
+    });
+
+    /* ── Intersection observer for reveals ── */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ── Floating particles ── */
+    const particleContainer = document.getElementById('particles');
+    const colors = ['#C8490A', '#F0997B', '#FAC775'];
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 2;
+      p.style.cssText = `
     width: ${size}px;
     height: ${size}px;
     left: ${Math.random() * 100}%;
@@ -1232,19 +3257,240 @@ for (let i = 0; i < 22; i++) {
     animation-duration: ${6 + Math.random() * 10}s;
     animation-delay: ${Math.random() * 8}s;
   `;
-  particleContainer.appendChild(p);
-}
-
-/* ── Smooth anchor scroll ── */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      particleContainer.appendChild(p);
     }
-  });
-});
-</script>
+
+    /* ── Aroma wisps (simulate the smell coming off cookies) ── */
+    const aromaContainer = document.getElementById('aromaContainer');
+    for (let i = 0; i < 6; i++) {
+      const wisp = document.createElement('div');
+      wisp.className = 'aroma-wisp';
+      wisp.style.cssText = `
+    left: ${20 + Math.random() * 60}%;
+    animation-duration: ${3 + Math.random() * 3}s;
+    animation-delay: ${Math.random() * 4}s;
+    height: ${40 + Math.random() * 40}px;
+  `;
+      aromaContainer.appendChild(wisp);
+    }
+
+    /* ── Salt crystals on cookie ── */
+    const cookie = document.getElementById('cookieAnatomy');
+    if (cookie) {
+      for (let i = 0; i < 12; i++) {
+        const salt = document.createElement('div');
+        salt.className = 'salt-crystal';
+        salt.style.cssText = `
+      top: ${15 + Math.random() * 65}%;
+      left: ${15 + Math.random() * 65}%;
+      width: ${2 + Math.random() * 2}px;
+      height: ${2 + Math.random() * 2}px;
+      transform: rotate(${Math.random() * 45}deg);
+    `;
+        cookie.appendChild(salt);
+      }
+    }
+
+    /* ── Cursor glow follower ── */
+    const cursorGlow = document.getElementById('cursorGlow');
+    let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+    function animateGlow() {
+      glowX += (mouseX - glowX) * 0.08;
+      glowY += (mouseY - glowY) * 0.08;
+      cursorGlow.style.left = glowX + 'px';
+      cursorGlow.style.top = glowY + 'px';
+      requestAnimationFrame(animateGlow);
+    }
+    animateGlow();
+
+    /* ── Craving counter animation ── */
+    const cravingCount = document.getElementById('cravingCount');
+    let currentCount = 47;
+    setInterval(() => {
+      const change = Math.random() > 0.5 ? 1 : -1;
+      currentCount = Math.max(23, Math.min(89, currentCount + change));
+      cravingCount.textContent = currentCount;
+    }, 3000);
+
+    /* ── Confession interactive buttons ── */
+    const confessionBtns = document.querySelectorAll('.confession-btn');
+    const confessionResponse = document.getElementById('confessionResponse');
+    confessionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        confessionBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        confessionResponse.style.opacity = '0';
+        setTimeout(() => {
+          confessionResponse.textContent = btn.getAttribute('data-response');
+          confessionResponse.style.opacity = '1';
+        }, 300);
+      });
+    });
+
+    /* ── Parallax text on scroll ── */
+    const parallaxTexts = document.querySelectorAll('.parallax-text');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      parallaxTexts.forEach(el => {
+        const speed = parseFloat(el.getAttribute('data-speed')) || 0.02;
+        const rect = el.parentElement.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.style.transform = `translateX(${scrollY * speed * 20}px)`;
+        }
+      });
+    });
+
+    /* ── Smooth anchor scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    /* ── Typewriter effect for hero sensory line ── */
+    const sensoryEl = document.querySelector('.hero-sensory');
+    if (sensoryEl) {
+      const fullText = sensoryEl.textContent;
+      sensoryEl.textContent = '';
+      sensoryEl.style.opacity = '1';
+      sensoryEl.style.animation = 'none';
+      let charIndex = 0;
+      setTimeout(() => {
+        function typeChar() {
+          if (charIndex < fullText.length) {
+            sensoryEl.textContent += fullText[charIndex];
+            charIndex++;
+            setTimeout(typeChar, 35);
+          }
+        }
+        typeChar();
+      }, 1200);
+    }
+
+    /* ── Floating bakery decorations ── */
+    const bakeryEmojis = ['🍪', '🧁', '🍫', '🥐', '🧈', '🍩', '🎂', '🥮'];
+    function spawnBakeryFloat() {
+      const el = document.createElement('div');
+      el.className = 'bakery-float';
+      el.textContent = bakeryEmojis[Math.floor(Math.random() * bakeryEmojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (16 + Math.random() * 20) + 'px';
+      el.style.animationDuration = (15 + Math.random() * 20) + 's';
+      el.style.animationDelay = '0s';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 35000);
+    }
+    // Spawn initial batch
+    for (let i = 0; i < 5; i++) {
+      setTimeout(spawnBakeryFloat, i * 3000);
+    }
+    // Keep spawning
+    setInterval(spawnBakeryFloat, 5000);
+
+    /* ── Crumb trail in smell break section ── */
+    const crumbTrail = document.getElementById('crumbTrail');
+    if (crumbTrail) {
+      for (let i = 0; i < 20; i++) {
+        const crumb = document.createElement('div');
+        crumb.className = 'crumb';
+        const size = 2 + Math.random() * 4;
+        crumb.style.cssText = `
+          left: ${Math.random() * 100}%;
+          width: ${size}px;
+          height: ${size}px;
+          background: rgba(${140 + Math.random() * 60}, ${80 + Math.random() * 40}, ${30 + Math.random() * 30}, 0.25);
+          animation-duration: ${8 + Math.random() * 12}s;
+          animation-delay: ${Math.random() * 8}s;
+        `;
+        crumbTrail.appendChild(crumb);
+      }
+    }
+
+    /* ── Sprinkle dots on experiment section ── */
+    const expSection = document.getElementById('experiments');
+    if (expSection) {
+      const sprinkleColors = ['#C8490A', '#F0997B', '#FAC775', '#D4893C', '#8B4513'];
+      for (let i = 0; i < 15; i++) {
+        const sprinkle = document.createElement('div');
+        sprinkle.className = 'sprinkle';
+        sprinkle.style.cssText = `
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          width: ${2 + Math.random() * 2}px;
+          height: ${6 + Math.random() * 8}px;
+          background: ${sprinkleColors[Math.floor(Math.random() * sprinkleColors.length)]};
+          transform: rotate(${Math.random() * 360}deg);
+        `;
+        expSection.appendChild(sprinkle);
+      }
+    }
+
+    /* ── Bakery Confetti Trigger ── */
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-primary') || e.target.closest('.flask-wrap') || e.target.closest('.cookie-anatomy')) {
+        triggerBakeryConfetti(e.clientX, e.clientY);
+      }
+    });
+
+    function triggerBakeryConfetti(x, y) {
+      const emojis = ['🍪', '🧁', '🍫', '🥐', '🧈', '🍩', '🎂', '🥮', '✨', '🎉'];
+      for(let i=0; i<30; i++) {
+        const el = document.createElement('div');
+        el.className = 'bakery-confetti';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 50 + Math.random() * 200;
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity - 150; // slight upward bias
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    /* ── Storybook Logic ── */
+    const storybookModal = document.getElementById('storybookModal');
+    const openStorybookBtn = document.getElementById('openStorybookBtn');
+    const closeStorybookBtn = document.getElementById('closeStorybookBtn');
+    const closeStorybookOverlay = document.getElementById('closeStorybookOverlay');
+    const storybookContainer = document.getElementById('storybookContainer');
+    const pageCover = document.getElementById('pageCover');
+
+    function closeStorybook() {
+      storybookModal.classList.remove('active');
+      setTimeout(() => {
+        storybookContainer.classList.remove('book-open');
+      }, 400); // close book after hiding modal
+    }
+
+    if (openStorybookBtn) {
+      openStorybookBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        storybookModal.classList.add('active');
+      });
+    }
+
+    if (closeStorybookBtn) closeStorybookBtn.addEventListener('click', closeStorybook);
+    if (closeStorybookOverlay) closeStorybookOverlay.addEventListener('click', closeStorybook);
+
+    if (pageCover) {
+      pageCover.addEventListener('click', () => {
+        storybookContainer.classList.toggle('book-open');
+        triggerBakeryConfetti(window.innerWidth / 2, window.innerHeight / 2);
+      });
+    }
+  </script>
 </body>
+
 </html>
