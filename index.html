@@ -451,9 +451,19 @@
     }
 
     @keyframes flask-gentle-rock {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(1.5deg); }
-      75% { transform: rotate(-1.5deg); }
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(1.5deg);
+      }
+
+      75% {
+        transform: rotate(-1.5deg);
+      }
     }
 
     /* chip dots floating inside flask */
@@ -495,9 +505,11 @@
       0% {
         transform: translateY(0) rotate(0deg);
       }
+
       50% {
         transform: translateY(-6px) rotate(8deg);
       }
+
       100% {
         transform: translateY(-2px) rotate(-6deg);
       }
@@ -525,24 +537,46 @@
       animation: steam-rise 3s ease-out infinite;
     }
 
-    .steam-wisp:nth-child(1) { left: 20%; animation-delay: 0s; }
-    .steam-wisp:nth-child(2) { left: 45%; animation-delay: 0.8s; }
-    .steam-wisp:nth-child(3) { left: 70%; animation-delay: 1.6s; }
-    .steam-wisp:nth-child(4) { left: 35%; animation-delay: 2.4s; }
-    .steam-wisp:nth-child(5) { left: 60%; animation-delay: 0.4s; }
+    .steam-wisp:nth-child(1) {
+      left: 20%;
+      animation-delay: 0s;
+    }
+
+    .steam-wisp:nth-child(2) {
+      left: 45%;
+      animation-delay: 0.8s;
+    }
+
+    .steam-wisp:nth-child(3) {
+      left: 70%;
+      animation-delay: 1.6s;
+    }
+
+    .steam-wisp:nth-child(4) {
+      left: 35%;
+      animation-delay: 2.4s;
+    }
+
+    .steam-wisp:nth-child(5) {
+      left: 60%;
+      animation-delay: 0.4s;
+    }
 
     @keyframes steam-rise {
       0% {
         transform: translateY(0) scaleX(1) rotate(0deg);
         opacity: 0;
       }
+
       15% {
         opacity: 0.5;
       }
+
       60% {
         transform: translateY(-40px) scaleX(2.5) rotate(8deg);
         opacity: 0.2;
       }
+
       100% {
         transform: translateY(-70px) scaleX(4) rotate(-5deg);
         opacity: 0;
@@ -564,12 +598,15 @@
         transform: translateY(100vh) rotate(0deg);
         opacity: 0;
       }
+
       5% {
         opacity: 0.15;
       }
+
       90% {
         opacity: 0.1;
       }
+
       100% {
         transform: translateY(-100px) rotate(360deg);
         opacity: 0;
@@ -603,9 +640,11 @@
         transform: translateY(-10px) rotate(0deg);
         opacity: 0;
       }
+
       10% {
         opacity: 0.3;
       }
+
       100% {
         transform: translateY(100%) rotate(720deg);
         opacity: 0;
@@ -622,8 +661,13 @@
     }
 
     @keyframes whisk-spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* ─── DOUGH PULSE (bakery section bg effect) ──────────── */
@@ -636,10 +680,13 @@
     }
 
     @keyframes dough-breathe {
-      0%, 100% {
+
+      0%,
+      100% {
         transform: scale(1);
         opacity: 0.4;
       }
+
       50% {
         transform: scale(1.2);
         opacity: 0.8;
@@ -779,8 +826,15 @@
     }
 
     @keyframes warm-line-shimmer {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
     }
 
     /* ─── TICKER ─────────────────────────────────────────────── */
@@ -2305,6 +2359,7 @@
         display: none;
       }
     }
+
     /* ─── BAKERY CONFETTI ──────────────────────────────────── */
     .bakery-confetti {
       position: fixed;
@@ -2313,16 +2368,30 @@
       z-index: 99999;
       animation: confetti-explode 1s ease-out forwards;
     }
+
     @keyframes confetti-explode {
-      0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-      50% { opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5) rotate(720deg); opacity: 0; }
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5) rotate(720deg);
+        opacity: 0;
+      }
     }
 
     /* ─── PARALLAX BG ──────────────────────────────────────── */
     .parallax-bg-layer {
       position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" opacity="0.03"><text x="50" y="100" font-size="60">🍪</text><text x="150" y="50" font-size="40">✨</text></svg>');
       background-attachment: fixed;
       background-position: center;
@@ -2334,7 +2403,10 @@
     /* ─── STORYBOOK MODAL ──────────────────────────────────── */
     .storybook-modal {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 100000;
       display: flex;
       align-items: center;
@@ -2344,28 +2416,36 @@
       transition: opacity 0.4s ease;
       perspective: 2000px;
     }
+
     .storybook-modal.active {
       pointer-events: auto;
       opacity: 1;
     }
+
     .storybook-overlay {
       position: absolute;
       inset: 0;
       background: rgba(13, 13, 11, 0.9);
       backdrop-filter: blur(10px);
     }
+
     .storybook-close {
       position: absolute;
-      top: 30px; right: 40px;
-      background: none; border: none;
+      top: 30px;
+      right: 40px;
+      background: none;
+      border: none;
       color: var(--cream);
       font-size: 40px;
       cursor: pointer;
       z-index: 10;
       transition: color 0.3s;
     }
-    .storybook-close:hover { color: var(--coral); }
-    
+
+    .storybook-close:hover {
+      color: var(--coral);
+    }
+
     .storybook-container {
       position: relative;
       width: 800px;
@@ -2373,7 +2453,7 @@
       max-width: 90vw;
       z-index: 5;
     }
-    
+
     .book-base {
       position: absolute;
       right: 0;
@@ -2381,9 +2461,9 @@
       height: 100%;
       background: #FFF8F0;
       border-radius: 2px 10px 10px 2px;
-      box-shadow: inset 4px 0 10px rgba(0,0,0,0.1), 10px 10px 30px rgba(0,0,0,0.5);
+      box-shadow: inset 4px 0 10px rgba(0, 0, 0, 0.1), 10px 10px 30px rgba(0, 0, 0, 0.5);
     }
-    
+
     .page-cover {
       position: absolute;
       right: 0;
@@ -2395,33 +2475,37 @@
       z-index: 10;
       cursor: pointer;
     }
-    
+
     .book-open .page-cover {
       transform: rotateY(-180deg);
     }
-    
-    .page-front, .page-back {
+
+    .page-front,
+    .page-back {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
       border-radius: 2px 10px 10px 2px;
       overflow: hidden;
     }
-    
+
     .page-front {
       background: linear-gradient(135deg, #3B1F0B, #1a0f08);
       color: #FAC775;
-      box-shadow: inset 4px 0 10px rgba(0,0,0,0.3);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: inset 4px 0 10px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       border: 2px solid #C8490A;
     }
-    
+
     .page-back {
       background: #FFF8F0;
       color: #3B1F0B;
       transform: rotateY(180deg);
       border-radius: 10px 2px 2px 10px;
-      box-shadow: inset -4px 0 10px rgba(0,0,0,0.1);
+      box-shadow: inset -4px 0 10px rgba(0, 0, 0, 0.1);
     }
 
     .page-content {
@@ -2433,18 +2517,26 @@
       font-family: var(--serif);
       color: inherit;
     }
-    .page-content h3, .page-content h4 {
+
+    .page-content h3,
+    .page-content h4 {
       color: var(--coral);
       margin-bottom: 20px;
     }
-    .page-front .page-content h3 { color: #FAC775; font-size: 32px; text-align: center; }
-    
+
+    .page-front .page-content h3 {
+      color: #FAC775;
+      font-size: 32px;
+      text-align: center;
+    }
+
     .page-content p {
       font-family: var(--sans);
       font-size: 14px;
       line-height: 1.6;
       margin-bottom: 15px;
     }
+
     .click-to-open {
       margin-top: auto;
       font-style: italic;
@@ -2507,7 +2599,8 @@
           <defs>
             <clipPath id="flaskClip">
               <!-- Rounded bottom flask: narrow neck, bulbous round bottom -->
-              <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12 Z" />
+              <path
+                d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12 Z" />
             </clipPath>
             <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#C8840A" stop-opacity="0.85" />
@@ -2521,7 +2614,8 @@
           </defs>
 
           <!-- Flask outline (rounded bottom) -->
-          <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+          <path
+            d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
             stroke="#333330" stroke-width="2" fill="none" stroke-linecap="round" />
           <!-- Neck top rim -->
           <rect x="50" y="6" width="40" height="7" rx="3.5" fill="#222220" />
@@ -2561,11 +2655,13 @@
           </g>
 
           <!-- Glass shine overlay -->
-          <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+          <path
+            d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
             fill="url(#glassShine)" />
 
           <!-- Flask outline on top (coral glow) -->
-          <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+          <path
+            d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
             stroke="#C8490A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5" />
 
           <!-- Measurement lines on the bulb -->
@@ -2577,7 +2673,8 @@
           <text x="3" y="144" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">25</text>
 
           <!-- Small "cookie lab" text on flask -->
-          <text x="70" y="160" font-family="DM Mono, monospace" font-size="5" fill="rgba(255,248,240,0.2)" text-anchor="middle">TCL</text>
+          <text x="70" y="160" font-family="DM Mono, monospace" font-size="5" fill="rgba(255,248,240,0.2)"
+            text-anchor="middle">TCL</text>
         </svg>
       </div>
 
@@ -2826,7 +2923,8 @@
             different" — and came back for three more. The lab calls that a <strong>3-uncle rating.</strong> Which is
             excellent.</p>
 
-          <button id="openStorybookBtn" class="btn-primary reveal reveal-delay-3" style="margin-top: 30px;">📖 Read Our Magical Story</button>
+          <button id="openStorybookBtn" class="btn-primary reveal reveal-delay-3" style="margin-top: 30px;">📖 Read Our
+            Magical Story</button>
         </div>
 
         <div class="story-right reveal reveal-delay-2">
@@ -3101,7 +3199,8 @@
 
   <!-- ░░░ CRAVING CONFESSION ░░░ -->
   <div class="craving-confession" id="cravingConfession">
-    <div class="dough-pulse-bg" style="width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+    <div class="dough-pulse-bg"
+      style="width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
     <div class="confession-inner">
       <div class="section-eyebrow reveal" style="justify-content:center;">Be Honest</div>
       <h2 class="confession-question reveal reveal-delay-1">Are you <em>craving</em><br />right now?</h2>
@@ -3145,7 +3244,7 @@
         </div>
 
         <div class="reveal reveal-delay-3">
-          <a href="https://wa.me/919999999999?text=Hi%20The%20Crave%20Lab!%20I%20want%20to%20order%20some%20cookies%20%F0%9F%A7%AA"
+          <a href="https://wa.me/917339124748?text=Hi%20The%20Crave%20Lab!%20I%20want%20to%20order%20some%20cookies%20%F0%9F%A7%AA"
             class="order-wa" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -3182,8 +3281,10 @@
       <div class="book-base">
         <div class="page-content">
           <h4>Chapter 2: The First Batch</h4>
-          <p>With browned butter that smelled like a warm hug and chocolate chips dark as the night sky, the first batch was forged.</p>
-          <p>It was burnt. But the second batch? It was magic. A perfect harmony of crisp edges and a soft, molten heart. And thus, The Crave Lab was born in a small Chennai kitchen.</p>
+          <p>With browned butter that smelled like a warm hug and chocolate chips dark as the night sky, the first batch
+            was forged.</p>
+          <p>It was burnt. But the second batch? It was magic. A perfect harmony of crisp edges and a soft, molten
+            heart. And thus, The Crave Lab was born in a small Chennai kitchen.</p>
           <p style="margin-top: 30px; font-style: italic;">The end... or just the beginning?</p>
         </div>
       </div>
@@ -3198,8 +3299,10 @@
         <div class="page-back">
           <div class="page-content">
             <h4>Chapter 1: The Midnight Craving</h4>
-            <p>It began at the stroke of midnight. A craving so powerful it awoke the Chief Scientist from a deep slumber.</p>
-            <p>The city was asleep, but the ovens... the ovens were hungry. No delivery app could satisfy this primal need for something sweet and dangerous.</p>
+            <p>It began at the stroke of midnight. A craving so powerful it awoke the Chief Scientist from a deep
+              slumber.</p>
+            <p>The city was asleep, but the ovens... the ovens were hungry. No delivery app could satisfy this primal
+              need for something sweet and dangerous.</p>
           </div>
         </div>
       </div>
@@ -3442,7 +3545,7 @@
 
     function triggerBakeryConfetti(x, y) {
       const emojis = ['🍪', '🧁', '🍫', '🥐', '🧈', '🍩', '🎂', '🥮', '✨', '🎉'];
-      for(let i=0; i<30; i++) {
+      for (let i = 0; i < 30; i++) {
         const el = document.createElement('div');
         el.className = 'bakery-confetti';
         el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
