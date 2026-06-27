@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAVE DÔME — Cost Calculator & Profit Analysis | The Crave Lab</title>
+    <meta name="description" content="Detailed cost breakdown, ingredient pricing, and profit analysis for CRAVE DÔME cookie dome cups by The Crave Lab.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --gold-dark: #A67C2E;
+            --chocolate: #3E2723;
+            --chocolate-light: #5D4037;
+            --cream: #FFF8E7;
+            --dark: #1A1210;
+            --dark-card: #231A16;
+            --dark-card-hover: #2C2018;
+            --text-primary: #FFF8E7;
+            --text-secondary: #C4A882;
+            --text-muted: #8B7355;
+            --green: #4CAF50;
+            --green-light: #81C784;
+            --green-dark: #2E7D32;
+            --red: #EF5350;
+            --blue: #42A5F5;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+        /* ==================== NAV ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 3rem;
+            background: rgba(26, 18, 16, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-brand span {
+            font-weight: 400;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            display: block;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-back {
+            text-decoration: none;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            padding: 8px 20px;
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 30px;
+        }
+
+        .nav-back:hover {
+            background: rgba(201, 168, 76, 0.1);
+            border-color: var(--gold);
+        }
+
+        /* ==================== HEADER ==================== */
+        .page-header {
+            padding: 8rem 3rem 4rem;
+            text-align: center;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+        }
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 3rem 4rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* ==================== SUMMARY CARDS ==================== */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .summary-card {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.3));
+            border: 1px solid rgba(201, 168, 76, 0.12);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .summary-card.cost::before { background: linear-gradient(90deg, var(--red), #FF8A80); }
+        .summary-card.price::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+        .summary-card.profit::before { background: linear-gradient(90deg, var(--green), var(--green-light)); }
+        .summary-card.margin::before { background: linear-gradient(90deg, var(--blue), #90CAF9); }
+
+        .summary-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(201, 168, 76, 0.25);
+        }
+
+        .summary-card .card-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .summary-card .card-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .summary-card.cost .card-value { color: #FF8A80; }
+        .summary-card.price .card-value { color: var(--gold-light); }
+        .summary-card.profit .card-value { color: var(--green-light); }
+        .summary-card.margin .card-value { color: #90CAF9; }
+
+        .summary-card .card-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ==================== COST TABLES ==================== */
+        .cost-section {
+            margin-bottom: 4rem;
+        }
+
+        .cost-section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.2), transparent);
+            margin: 0 0 3rem;
+        }
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .cost-table-card {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.2));
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .cost-table-card:hover {
+            border-color: rgba(201, 168, 76, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cost-table-header {
+            background: rgba(201, 168, 76, 0.08);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cost-table-header .header-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .cost-table-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+        }
+
+        .cost-table-header .batch-info {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            padding: 12px 20px;
+            text-align: left;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        thead th:last-child {
+            text-align: right;
+        }
+
+        tbody td {
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.05);
+        }
+
+        tbody td:last-child {
+            text-align: right;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        tbody tr:hover {
+            background: rgba(201, 168, 76, 0.03);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-total {
+            background: rgba(201, 168, 76, 0.06);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .table-total .total-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .table-total .total-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .per-cup-note {
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+            background: rgba(201, 168, 76, 0.03);
+        }
+
+        /* ==================== PER CUP BREAKDOWN ==================== */
+        .per-cup-card {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.3));
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .per-cup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .per-cup-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cost-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cost-bar-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            width: 130px;
+            text-align: right;
+        }
+
+        .cost-bar-track {
+            flex: 1;
+            height: 32px;
+            background: rgba(201, 168, 76, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cost-bar-fill {
+            height: 100%;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            transition: width 1.5s ease-out;
+        }
+
+        .cost-bar-fill.cookies { background: linear-gradient(90deg, #D4764E, #E8956A); }
+        .cost-bar-fill.filling { background: linear-gradient(90deg, #6D4C41, #8D6E63); }
+        .cost-bar-fill.packaging { background: linear-gradient(90deg, #42A5F5, #64B5F6); }
+        .cost-bar-fill.label { background: linear-gradient(90deg, #AB47BC, #CE93D8); }
+
+        .per-cup-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .per-cup-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        .per-cup-item:last-child { border-bottom: none; }
+
+        .per-cup-item .item-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .per-cup-item .item-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .per-cup-item .item-value {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gold);
+        }
+
+        .per-cup-total-row {
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .per-cup-total-row .total-text {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .per-cup-total-row .total-amount {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        /* ==================== PROFIT ANALYSIS ==================== */
+        .profit-analysis {
+            margin-bottom: 4rem;
+        }
+
+        .profit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .profit-scenario {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.2));
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .profit-scenario:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201, 168, 76, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .profit-scenario.recommended {
+            border-color: rgba(76, 175, 80, 0.4);
+            background: linear-gradient(145deg, rgba(76, 175, 80, 0.08), var(--dark-card));
+        }
+
+        .profit-scenario.recommended::before {
+            content: '⭐ RECOMMENDED';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            padding: 4px 16px;
+            border-radius: 20px;
+        }
+
+        .scenario-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .scenario-price .currency {
+            font-size: 1.2rem;
+            vertical-align: super;
+        }
+
+        .scenario-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-details {
+            text-align: left;
+        }
+
+        .scenario-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.06);
+            font-size: 0.85rem;
+        }
+
+        .scenario-row:last-child { border-bottom: none; }
+
+        .scenario-row .row-label { color: var(--text-muted); }
+        .scenario-row .row-value { font-weight: 600; color: var(--text-secondary); }
+        .scenario-row .row-value.positive { color: var(--green-light); }
+        .scenario-row .row-value.highlight { color: var(--gold-light); font-weight: 800; }
+
+        /* ==================== BULK PROJECTION ==================== */
+        .bulk-section {
+            margin-bottom: 4rem;
+        }
+
+        .bulk-table-wrapper {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.2));
+            border: 1px solid rgba(201, 168, 76, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .bulk-table-wrapper table {
+            width: 100%;
+        }
+
+        .bulk-table-wrapper thead {
+            background: rgba(201, 168, 76, 0.06);
+        }
+
+        .bulk-table-wrapper thead th {
+            padding: 16px 20px;
+            text-align: center;
+        }
+
+        .bulk-table-wrapper thead th:first-child {
+            text-align: left;
+        }
+
+        .bulk-table-wrapper tbody td {
+            text-align: center;
+            padding: 14px 20px;
+        }
+
+        .bulk-table-wrapper tbody td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .bulk-table-wrapper tbody td:last-child {
+            text-align: center;
+        }
+
+        .bulk-highlight {
+            background: rgba(76, 175, 80, 0.08) !important;
+        }
+
+        .bulk-highlight td {
+            color: var(--green-light) !important;
+            font-weight: 700 !important;
+        }
+
+        /* ==================== TIPS SECTION ==================== */
+        .tips-section {
+            margin-bottom: 4rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.2));
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* ==================== INGREDIENT SHOP LIST ==================== */
+        .shop-section { margin-bottom: 4rem; }
+
+        .shop-card {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.2));
+            border: 1px solid rgba(201, 168, 76, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .shop-header {
+            background: rgba(201, 168, 76, 0.08);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .shop-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+        }
+
+        .shop-header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .shop-table thead th {
+            text-align: center;
+        }
+
+        .shop-table thead th:first-child { text-align: left; }
+        .shop-table thead th:last-child { text-align: right; }
+
+        .shop-table tbody td {
+            text-align: center;
+        }
+
+        .shop-table tbody td:first-child { text-align: left; font-weight: 500; color: var(--text-primary); }
+
+        .shop-total {
+            background: rgba(76, 175, 80, 0.06);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 2px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .shop-total .label {
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .shop-total .value {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--green-light);
+        }
+
+        /* ==================== INTERACTIVE CALCULATOR ==================== */
+        .calculator-section {
+            margin-bottom: 4rem;
+        }
+
+        .calculator-card {
+            background: linear-gradient(145deg, var(--dark-card), rgba(62, 39, 35, 0.4));
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .calc-inputs h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-field label {
+            display: block;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-field input,
+        .calc-field select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(26, 18, 16, 0.8);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .calc-field input:focus,
+        .calc-field select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+        }
+
+        .calc-field select option {
+            background: var(--dark-card);
+            color: var(--text-primary);
+        }
+
+        .calc-results h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        .calc-result-item:last-child { border-bottom: none; }
+
+        .calc-result-item .result-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .calc-result-item .result-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .result-value.cost-color { color: #FF8A80; }
+        .result-value.revenue-color { color: var(--gold-light); }
+        .result-value.profit-color { color: var(--green-light); }
+        .result-value.margin-color { color: #90CAF9; }
+
+        .calc-big-result {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .calc-big-result .big-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .calc-big-result .big-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--green-light);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: rgba(26, 18, 16, 0.8);
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-copy {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .summary-cards { grid-template-columns: repeat(2, 1fr); }
+            .cost-grid { grid-template-columns: 1fr; }
+            .profit-grid { grid-template-columns: 1fr; }
+            .per-cup-grid { grid-template-columns: 1fr; }
+            .calc-grid { grid-template-columns: 1fr; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 1rem 1.5rem; }
+            .page-header { padding: 7rem 1.5rem 3rem; }
+            .content { padding: 0 1.5rem 3rem; }
+            .summary-cards { grid-template-columns: 1fr 1fr; }
+            .per-cup-card { padding: 1.5rem; }
+            .calculator-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAV ==================== -->
+    <nav>
+        <a href="cravedome.html" class="nav-logo">
+            <img src="images/cravedome_logo.png" alt="Crave Dôme Logo">
+            <div class="nav-brand">
+                CRAVE DÔME
+                <span>Cost Analysis</span>
+            </div>
+        </a>
+        <a href="cravedome.html" class="nav-back">← Back to Product</a>
+    </nav>
+
+    <!-- ==================== HEADER ==================== -->
+    <div class="page-header reveal">
+        <div class="page-badge">📊 Business Intelligence</div>
+        <h1>Cost Calculator & Profit Analysis</h1>
+        <p>Every rupee accounted for. See exactly what it costs to make, what to charge, and how much you'll earn per dome.</p>
+    </div>
+
+    <!-- ==================== CONTENT ==================== -->
+    <div class="content">
+
+        <!-- SUMMARY CARDS -->
+        <div class="summary-cards reveal">
+            <div class="summary-card cost">
+                <div class="card-icon">📦</div>
+                <div class="card-value">₹28-32</div>
+                <div class="card-label">Cost Per Cup</div>
+            </div>
+            <div class="summary-card price">
+                <div class="card-icon">🏷️</div>
+                <div class="card-value">₹79</div>
+                <div class="card-label">Selling Price</div>
+            </div>
+            <div class="summary-card profit">
+                <div class="card-icon">💰</div>
+                <div class="card-value">₹47-51</div>
+                <div class="card-label">Profit Per Cup</div>
+            </div>
+            <div class="summary-card margin">
+                <div class="card-icon">📈</div>
+                <div class="card-value">60-65%</div>
+                <div class="card-label">Profit Margin</div>
+            </div>
+        </div>
+
+        <!-- INGREDIENT COST TABLES -->
+        <div class="cost-section reveal">
+            <div class="section-label">Ingredient Costs</div>
+            <h2 class="section-title">Batch Cost <span style="color: var(--gold);">Breakdown</span></h2>
+            <p class="section-subtitle">Costs calculated per batch. Each batch of filling makes ~12 cups. Cookie batch makes ~48 mini cookies (12 cups × 4 cookies).</p>
+
+            <div class="cost-grid" style="margin-top: 2rem;">
+                <!-- Chocolate Filling Costs -->
+                <div class="cost-table-card">
+                    <div class="cost-table-header">
+                        <div class="header-icon">🍫</div>
+                        <div>
+                            <h3>Chocolate Filling</h3>
+                            <div class="batch-info">Per batch — Makes ~1 kg (12 cups)</div>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th>Quantity</th>
+                                <th style="text-align: right;">Cost (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Roasted Peanuts</td>
+                                <td>200g</td>
+                                <td>₹30</td>
+                            </tr>
+                            <tr>
+                                <td>Cocoa Powder</td>
+                                <td>80g</td>
+                                <td>₹40</td>
+                            </tr>
+                            <tr>
+                                <td>Powdered Sugar</td>
+                                <td>150g</td>
+                                <td>₹12</td>
+                            </tr>
+                            <tr>
+                                <td>Milk Powder</td>
+                                <td>60g</td>
+                                <td>₹30</td>
+                            </tr>
+                            <tr>
+                                <td>Coconut Oil</td>
+                                <td>80ml</td>
+                                <td>₹15</td>
+                            </tr>
+                            <tr>
+                                <td>Dark Choco Chips</td>
+                                <td>100g</td>
+                                <td>₹50</td>
+                            </tr>
+                            <tr>
+                                <td>Vanilla Extract</td>
+                                <td>1 tsp</td>
+                                <td>₹5</td>
+                            </tr>
+                            <tr>
+                                <td>Salt</td>
+                                <td>½ tsp</td>
+                                <td>₹1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="table-total">
+                        <span class="total-label">Batch Total</span>
+                        <span class="total-value">₹183</span>
+                    </div>
+                    <div class="per-cup-note">≈ ₹15.25 per cup (÷ 12 cups)</div>
+                </div>
+
+                <!-- Cookie Costs -->
+                <div class="cost-table-card">
+                    <div class="cost-table-header">
+                        <div class="header-icon">🍪</div>
+                        <div>
+                            <h3>Mini Cookies</h3>
+                            <div class="batch-info">Per batch — Makes ~48 cookies (12 cups × 4)</div>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th>Quantity</th>
+                                <th style="text-align: right;">Cost (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>All-Purpose Flour</td>
+                                <td>250g</td>
+                                <td>₹15</td>
+                            </tr>
+                            <tr>
+                                <td>Butter</td>
+                                <td>120g</td>
+                                <td>₹55</td>
+                            </tr>
+                            <tr>
+                                <td>Brown Sugar</td>
+                                <td>100g</td>
+                                <td>₹15</td>
+                            </tr>
+                            <tr>
+                                <td>White Sugar</td>
+                                <td>50g</td>
+                                <td>₹5</td>
+                            </tr>
+                            <tr>
+                                <td>Egg</td>
+                                <td>1 large</td>
+                                <td>₹8</td>
+                            </tr>
+                            <tr>
+                                <td>Vanilla Extract</td>
+                                <td>1 tsp</td>
+                                <td>₹5</td>
+                            </tr>
+                            <tr>
+                                <td>Baking Soda</td>
+                                <td>½ tsp</td>
+                                <td>₹1</td>
+                            </tr>
+                            <tr>
+                                <td>Salt</td>
+                                <td>½ tsp</td>
+                                <td>₹1</td>
+                            </tr>
+                            <tr>
+                                <td>Dark Choco Chips</td>
+                                <td>100g</td>
+                                <td>₹50</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="table-total">
+                        <span class="total-label">Batch Total</span>
+                        <span class="total-value">₹155</span>
+                    </div>
+                    <div class="per-cup-note">≈ ₹12.92 per cup (÷ 12 cups, 4 cookies each)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PACKAGING COSTS -->
+        <div class="cost-section reveal">
+            <div class="cost-section-divider"></div>
+            <div class="section-label">Packaging</div>
+            <h2 class="section-title">Packaging & Label <span style="color: var(--gold);">Costs</span></h2>
+
+            <div class="cost-grid" style="margin-top: 2rem;">
+                <div class="cost-table-card">
+                    <div class="cost-table-header">
+                        <div class="header-icon">📦</div>
+                        <div>
+                            <h3>Packaging Per Cup</h3>
+                            <div class="batch-info">Retail-ready packaging</div>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Details</th>
+                                <th style="text-align: right;">Cost (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dome Cup with Lid</td>
+                                <td>200ml, food-grade PET</td>
+                                <td>₹5-7</td>
+                            </tr>
+                            <tr>
+                                <td>Branded Sticker / Label</td>
+                                <td>Custom printed</td>
+                                <td>₹2-3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="table-total">
+                        <span class="total-label">Packaging Per Cup</span>
+                        <span class="total-value">₹7-10</span>
+                    </div>
+                    <div class="per-cup-note">💡 Bulk ordering (100+ cups) brings dome cup cost to ₹4-5 each</div>
+                </div>
+
+                <div class="cost-table-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💡</div>
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--gold-light); margin-bottom: 1rem;">Where to Buy Dome Cups?</h3>
+                    <ul style="list-style: none; text-align: left; width: 100%;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(201, 168, 76, 0.08); color: var(--text-secondary); font-size: 0.9rem;">
+                            🛒 <strong style="color: var(--gold);">Amazon / Flipkart</strong> — Search "dessert dome cup 200ml"
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(201, 168, 76, 0.08); color: var(--text-secondary); font-size: 0.9rem;">
+                            🏪 <strong style="color: var(--gold);">IndiaMart</strong> — Best for wholesale (50-100+ pcs)
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(201, 168, 76, 0.08); color: var(--text-secondary); font-size: 0.9rem;">
+                            🏬 <strong style="color: var(--gold);">Local Packaging Stores</strong> — Negotiate in bulk
+                        </li>
+                        <li style="padding: 10px 0; color: var(--text-secondary); font-size: 0.9rem;">
+                            🖨️ <strong style="color: var(--gold);">Sticker Printing</strong> — Vistaprint, Canva Print, local press
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PER CUP BREAKDOWN -->
+        <div class="cost-section reveal">
+            <div class="cost-section-divider"></div>
+            <div class="section-label">Per Cup Analysis</div>
+            <h2 class="section-title">Cost Per <span style="color: var(--gold);">Crave Dôme</span></h2>
+
+            <div class="per-cup-card" style="margin-top: 2rem;">
+                <div class="per-cup-grid">
+                    <div class="per-cup-visual">
+                        <h3 style="font-family: 'Playfair Display', serif; color: var(--gold-light); margin-bottom: 1rem;">Cost Distribution</h3>
+                        <div class="cost-bar">
+                            <div class="cost-bar-label">Cookies</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill cookies" style="width: 42%;">₹12.92</div>
+                            </div>
+                        </div>
+                        <div class="cost-bar">
+                            <div class="cost-bar-label">Choco Filling</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill filling" style="width: 50%;">₹15.25</div>
+                            </div>
+                        </div>
+                        <div class="cost-bar">
+                            <div class="cost-bar-label">Dome Cup</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill packaging" style="width: 20%;">₹6</div>
+                            </div>
+                        </div>
+                        <div class="cost-bar">
+                            <div class="cost-bar-label">Label/Sticker</div>
+                            <div class="cost-bar-track">
+                                <div class="cost-bar-fill label" style="width: 10%;">₹2.50</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="per-cup-summary">
+                        <h3 style="font-family: 'Playfair Display', serif; color: var(--gold-light);">Itemized Cost</h3>
+                        <div class="per-cup-item">
+                            <div class="item-name">
+                                <div class="item-dot" style="background: #D4764E;"></div>
+                                4 Mini Cookies
+                            </div>
+                            <div class="item-value">₹12.92</div>
+                        </div>
+                        <div class="per-cup-item">
+                            <div class="item-name">
+                                <div class="item-dot" style="background: #6D4C41;"></div>
+                                Thick Chocolate Filling (80-100g)
+                            </div>
+                            <div class="item-value">₹15.25</div>
+                        </div>
+                        <div class="per-cup-item">
+                            <div class="item-name">
+                                <div class="item-dot" style="background: #42A5F5;"></div>
+                                Dome Cup with Lid
+                            </div>
+                            <div class="item-value">₹6.00</div>
+                        </div>
+                        <div class="per-cup-item">
+                            <div class="item-name">
+                                <div class="item-dot" style="background: #AB47BC;"></div>
+                                Branded Label/Sticker
+                            </div>
+                            <div class="item-value">₹2.50</div>
+                        </div>
+
+                        <div class="per-cup-total-row">
+                            <div class="total-text">Total Cost Per Cup</div>
+                            <div class="total-amount">₹36.67</div>
+                        </div>
+
+                        <div style="background: rgba(201, 168, 76, 0.06); border-radius: 12px; padding: 1rem; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+                            💡 <strong style="color: var(--gold);">With bulk buying:</strong> Cost drops to ₹28-30 per cup when you buy ingredients and packaging in wholesale quantities.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRICING SCENARIOS -->
+        <div class="profit-analysis reveal">
+            <div class="cost-section-divider"></div>
+            <div class="section-label">Pricing Strategy</div>
+            <h2 class="section-title">Profit <span style="color: var(--gold);">Scenarios</span></h2>
+            <p class="section-subtitle">Three pricing tiers based on your market. We recommend ₹79 for the best balance of volume and profit.</p>
+
+            <div class="profit-grid">
+                <!-- Budget Price -->
+                <div class="profit-scenario">
+                    <div class="scenario-price"><span class="currency">₹</span>59</div>
+                    <div class="scenario-label">Budget Friendly</div>
+                    <div class="scenario-details">
+                        <div class="scenario-row">
+                            <span class="row-label">Cost per cup</span>
+                            <span class="row-value">₹30</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Profit per cup</span>
+                            <span class="row-value positive">₹29</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Margin</span>
+                            <span class="row-value highlight">49.2%</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Daily (20 cups)</span>
+                            <span class="row-value positive">₹580</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Monthly (600 cups)</span>
+                            <span class="row-value positive">₹17,400</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Price -->
+                <div class="profit-scenario recommended">
+                    <div class="scenario-price"><span class="currency">₹</span>79</div>
+                    <div class="scenario-label">Sweet Spot</div>
+                    <div class="scenario-details">
+                        <div class="scenario-row">
+                            <span class="row-label">Cost per cup</span>
+                            <span class="row-value">₹30</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Profit per cup</span>
+                            <span class="row-value positive">₹49</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Margin</span>
+                            <span class="row-value highlight">62%</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Daily (20 cups)</span>
+                            <span class="row-value positive">₹980</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Monthly (600 cups)</span>
+                            <span class="row-value positive">₹29,400</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Price -->
+                <div class="profit-scenario">
+                    <div class="scenario-price"><span class="currency">₹</span>99</div>
+                    <div class="scenario-label">Premium / Events</div>
+                    <div class="scenario-details">
+                        <div class="scenario-row">
+                            <span class="row-label">Cost per cup</span>
+                            <span class="row-value">₹30</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Profit per cup</span>
+                            <span class="row-value positive">₹69</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Margin</span>
+                            <span class="row-value highlight">69.7%</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Daily (20 cups)</span>
+                            <span class="row-value positive">₹1,380</span>
+                        </div>
+                        <div class="scenario-row">
+                            <span class="row-label">Monthly (600 cups)</span>
+                            <span class="row-value positive">₹41,400</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BULK PROJECTION -->
+        <div class="bulk-section reveal">
+            <div class="cost-section-divider"></div>
+            <div class="section-label">Revenue Projections</div>
+            <h2 class="section-title">Scale Your <span style="color: var(--gold);">Earnings</span></h2>
+            <p class="section-subtitle">Monthly revenue projections at ₹79 selling price with ₹30 cost per cup.</p>
+
+            <div class="bulk-table-wrapper" style="margin-top: 2rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Daily Sales</th>
+                            <th>Monthly Cups</th>
+                            <th>Revenue</th>
+                            <th>Total Cost</th>
+                            <th>Monthly Profit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10 cups/day</td>
+                            <td>300</td>
+                            <td>₹23,700</td>
+                            <td>₹9,000</td>
+                            <td style="color: var(--green-light); font-weight: 700;">₹14,700</td>
+                        </tr>
+                        <tr class="bulk-highlight">
+                            <td>20 cups/day</td>
+                            <td>600</td>
+                            <td>₹47,400</td>
+                            <td>₹18,000</td>
+                            <td style="color: var(--green-light); font-weight: 700;">₹29,400</td>
+                        </tr>
+                        <tr>
+                            <td>30 cups/day</td>
+                            <td>900</td>
+                            <td>₹71,100</td>
+                            <td>₹27,000</td>
+                            <td style="color: var(--green-light); font-weight: 700;">₹44,100</td>
+                        </tr>
+                        <tr>
+                            <td>50 cups/day</td>
+                            <td>1,500</td>
+                            <td>₹1,18,500</td>
+                            <td>₹45,000</td>
+                            <td style="color: var(--green-light); font-weight: 700;">₹73,500</td>
+                        </tr>
+                        <tr>
+                            <td>100 cups/day</td>
+                            <td>3,000</td>
+                            <td>₹2,37,000</td>
+                            <td>₹90,000</td>
+                            <td style="color: var(--green-light); font-weight: 700;">₹1,47,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- INITIAL INVESTMENT -->
+        <div class="shop-section reveal">
+            <div class="cost-section-divider"></div>
+            <div class="section-label">Getting Started</div>
+            <h2 class="section-title">Initial <span style="color: var(--gold);">Investment</span></h2>
+            <p class="section-subtitle">Here's your one-time shopping list to start making Crave Dômes. Buy these quantities for your first 50-cup batch.</p>
+
+            <div class="shop-card">
+                <div class="shop-header">
+                    <h3>🛒 First Batch Shopping List (50 Cups)</h3>
+                    <p>Prices based on Indian retail/wholesale markets — June 2026</p>
+                </div>
+                <table class="shop-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty Needed</th>
+                            <th>Pack Size Available</th>
+                            <th style="text-align: right;">Est. Cost (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Roasted Peanuts</td>
+                            <td>800g</td>
+                            <td>1 kg pack</td>
+                            <td>₹120</td>
+                        </tr>
+                        <tr>
+                            <td>Cocoa Powder</td>
+                            <td>350g</td>
+                            <td>500g (Hershey's/Weikfield)</td>
+                            <td>₹250</td>
+                        </tr>
+                        <tr>
+                            <td>Powdered Sugar</td>
+                            <td>650g</td>
+                            <td>1 kg pack</td>
+                            <td>₹60</td>
+                        </tr>
+                        <tr>
+                            <td>Milk Powder</td>
+                            <td>250g</td>
+                            <td>500g (Everyday/Amulya)</td>
+                            <td>₹200</td>
+                        </tr>
+                        <tr>
+                            <td>Coconut Oil (Refined)</td>
+                            <td>350ml</td>
+                            <td>500ml bottle</td>
+                            <td>₹120</td>
+                        </tr>
+                        <tr>
+                            <td>Dark Choco Chips</td>
+                            <td>800g</td>
+                            <td>1 kg (Morde/Callebaut)</td>
+                            <td>₹450</td>
+                        </tr>
+                        <tr>
+                            <td>Vanilla Extract</td>
+                            <td>20ml</td>
+                            <td>50ml bottle</td>
+                            <td>₹80</td>
+                        </tr>
+                        <tr>
+                            <td>All-Purpose Flour</td>
+                            <td>1 kg</td>
+                            <td>1 kg (Maida)</td>
+                            <td>₹45</td>
+                        </tr>
+                        <tr>
+                            <td>Butter (Amul)</td>
+                            <td>500g</td>
+                            <td>500g pack</td>
+                            <td>₹250</td>
+                        </tr>
+                        <tr>
+                            <td>Brown Sugar</td>
+                            <td>400g</td>
+                            <td>500g pack</td>
+                            <td>₹80</td>
+                        </tr>
+                        <tr>
+                            <td>Eggs</td>
+                            <td>6</td>
+                            <td>6-pack tray</td>
+                            <td>₹50</td>
+                        </tr>
+                        <tr>
+                            <td>Baking Soda</td>
+                            <td>50g</td>
+                            <td>100g pack</td>
+                            <td>₹20</td>
+                        </tr>
+                        <tr>
+                            <td>Dome Cups + Lids</td>
+                            <td>50 pcs</td>
+                            <td>50-pack (IndiaMart)</td>
+                            <td>₹300</td>
+                        </tr>
+                        <tr>
+                            <td>Branded Stickers</td>
+                            <td>50 pcs</td>
+                            <td>50-sheet custom print</td>
+                            <td>₹150</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="shop-total">
+                    <span class="label">TOTAL INITIAL INVESTMENT</span>
+                    <span class="value">~₹2,175</span>
+                </div>
+                <div class="per-cup-note" style="background: rgba(76, 175, 80, 0.06);">
+                    💰 <strong>ROI:</strong> 50 cups × ₹79 = ₹3,950 revenue. That's <strong style="color: var(--green-light);">₹1,775 profit from your first batch!</strong> You recover your investment + earn profit in the very first run.
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE CALCULATOR -->
+        <div class="calculator-section reveal">
+            <div class="cost-section-divider"></div>
+            <div class="section-label">Custom Calculator</div>
+            <h2 class="section-title">Calculate Your <span style="color: var(--gold);">Profit</span></h2>
+            <p class="section-subtitle">Adjust the numbers to match your pricing and see real-time profit calculations.</p>
+
+            <div class="calculator-card" style="margin-top: 2rem;">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <h3>⚙️ Your Numbers</h3>
+                        <div class="calc-field">
+                            <label>Selling Price Per Cup (₹)</label>
+                            <input type="number" id="calcPrice" value="79" min="1" oninput="calculate()">
+                        </div>
+                        <div class="calc-field">
+                            <label>Cost Per Cup (₹)</label>
+                            <input type="number" id="calcCost" value="30" min="1" oninput="calculate()">
+                        </div>
+                        <div class="calc-field">
+                            <label>Cups Sold Per Day</label>
+                            <input type="number" id="calcDaily" value="20" min="1" oninput="calculate()">
+                        </div>
+                        <div class="calc-field">
+                            <label>Working Days Per Month</label>
+                            <input type="number" id="calcDays" value="30" min="1" max="31" oninput="calculate()">
+                        </div>
+                    </div>
+
+                    <div class="calc-results">
+                        <h3>📊 Your Results</h3>
+                        <div class="calc-result-item">
+                            <span class="result-label">Profit Per Cup</span>
+                            <span class="result-value profit-color" id="resultProfit">₹49</span>
+                        </div>
+                        <div class="calc-result-item">
+                            <span class="result-label">Profit Margin</span>
+                            <span class="result-value margin-color" id="resultMargin">62.0%</span>
+                        </div>
+                        <div class="calc-result-item">
+                            <span class="result-label">Daily Revenue</span>
+                            <span class="result-value revenue-color" id="resultDailyRev">₹1,580</span>
+                        </div>
+                        <div class="calc-result-item">
+                            <span class="result-label">Daily Cost</span>
+                            <span class="result-value cost-color" id="resultDailyCost">₹600</span>
+                        </div>
+                        <div class="calc-result-item">
+                            <span class="result-label">Daily Profit</span>
+                            <span class="result-value profit-color" id="resultDailyProfit">₹980</span>
+                        </div>
+                        <div class="calc-result-item">
+                            <span class="result-label">Monthly Revenue</span>
+                            <span class="result-value revenue-color" id="resultMonthlyRev">₹47,400</span>
+                        </div>
+
+                        <div class="calc-big-result">
+                            <div class="big-label">Monthly Profit</div>
+                            <div class="big-value" id="resultMonthlyProfit">₹29,400</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COST SAVING TIPS -->
+        <div class="tips-section reveal">
+            <div class="cost-section-divider"></div>
+            <div class="section-label">Smart Savings</div>
+            <h2 class="section-title">Tips to <span style="color: var(--gold);">Maximize Profit</span></h2>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🏪</div>
+                    <h4>Buy Wholesale</h4>
+                    <p>Purchase cocoa powder, choco chips, and dome cups in bulk from IndiaMart or local wholesale markets. Saves 20-30% on costs.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🥜</div>
+                    <h4>Use Peanuts Over Hazelnuts</h4>
+                    <p>Roasted peanuts cost ₹120/kg vs hazelnuts at ₹1,200/kg. The taste difference is minimal when combined with cocoa and chocolate.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🍫</div>
+                    <h4>Compound Chocolate</h4>
+                    <p>Use compound chocolate (Morde) instead of couverture for the filling. It's 60% cheaper and melts without tempering.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📱</div>
+                    <h4>Instagram Marketing</h4>
+                    <p>Free marketing! Post Reels of the dipping experience. The visual appeal of Crave Dôme sells itself. Use trending audio.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📦</div>
+                    <h4>Reuse Leftover Ingredients</h4>
+                    <p>Extra chocolate filling? Sell it separately as a jar spread! Extra cookies? Sell cookie packs. Zero waste, maximum revenue.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎉</div>
+                    <h4>Event Pricing</h4>
+                    <p>At college fests, corporate events, or flea markets, price at ₹99-129. People pay premium for unique desserts at events.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-brand">CRAVE DÔME</div>
+        <p class="footer-tagline">Cost Analysis by The Crave Lab</p>
+        <p class="footer-copy">© 2026 The Crave Lab. All Rights Reserved. Numbers are estimates — actual costs may vary by location.</p>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        revealElements.forEach(el => observer.observe(el));
+
+        // Calculator
+        function calculate() {
+            const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+            const cost = parseFloat(document.getElementById('calcCost').value) || 0;
+            const daily = parseFloat(document.getElementById('calcDaily').value) || 0;
+            const days = parseFloat(document.getElementById('calcDays').value) || 0;
+
+            const profitPerCup = price - cost;
+            const margin = price > 0 ? ((profitPerCup / price) * 100) : 0;
+            const dailyRevenue = price * daily;
+            const dailyCost = cost * daily;
+            const dailyProfit = profitPerCup * daily;
+            const monthlyRevenue = dailyRevenue * days;
+            const monthlyProfit = dailyProfit * days;
+
+            const fmt = (n) => '₹' + n.toLocaleString('en-IN');
+
+            document.getElementById('resultProfit').textContent = fmt(profitPerCup);
+            document.getElementById('resultMargin').textContent = margin.toFixed(1) + '%';
+            document.getElementById('resultDailyRev').textContent = fmt(dailyRevenue);
+            document.getElementById('resultDailyCost').textContent = fmt(dailyCost);
+            document.getElementById('resultDailyProfit').textContent = fmt(dailyProfit);
+            document.getElementById('resultMonthlyRev').textContent = fmt(monthlyRevenue);
+            document.getElementById('resultMonthlyProfit').textContent = fmt(monthlyProfit);
+        }
+
+        // Initial calculation
+        calculate();
+    </script>
+
+</body>
+</html>

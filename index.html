@@ -3079,10 +3079,21 @@
     }
 
     @keyframes cookie-crack {
-      0% { transform: scale(1) rotate(0deg); }
-      30% { transform: scale(1.3) rotate(-10deg); }
-      60% { transform: scale(0.9) rotate(5deg); }
-      100% { transform: scale(1) rotate(0deg); }
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      30% {
+        transform: scale(1.3) rotate(-10deg);
+      }
+
+      60% {
+        transform: scale(0.9) rotate(5deg);
+      }
+
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
     }
 
     .fortune-tap-hint {
@@ -3224,13 +3235,16 @@
         transform: translateY(-60px) rotate(0deg) scale(0.5);
         opacity: 0;
       }
+
       10% {
         opacity: 1;
         transform: translateY(0) rotate(30deg) scale(1);
       }
+
       90% {
         opacity: 0.8;
       }
+
       100% {
         transform: translateY(110vh) rotate(720deg) scale(0.3);
         opacity: 0;
@@ -3455,8 +3469,15 @@
     }
 
     @keyframes colon-blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
     }
 
     .midnight-message {
@@ -3544,6 +3565,454 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+
+    /* ─── CRAVE DÔME — Feature Section ────────────────────── */
+    .cravedome-section {
+      position: relative;
+      padding: 120px 24px;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .cravedome-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(200, 73, 10, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(250, 199, 117, 0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .cravedome-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--coral), transparent);
+      margin-bottom: 80px;
+    }
+
+    .cravedome-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cravedome-hero-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .cravedome-text-col .section-eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .cravedome-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      color: var(--cream);
+    }
+
+    .cravedome-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cravedome-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 440px;
+      margin-bottom: 24px;
+    }
+
+    .cravedome-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--peach);
+      border-left: 2px solid var(--coral);
+      padding-left: 16px;
+      margin-bottom: 28px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .cravedome-price-tag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      background: rgba(200, 73, 10, 0.1);
+      border: 1px solid rgba(200, 73, 10, 0.25);
+      padding: 10px 24px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+
+    .cravedome-price-tag .price-currency {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--coral);
+    }
+
+    .cravedome-price-tag .price-amount {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--peach);
+    }
+
+    .cravedome-price-tag .price-per {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .cravedome-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cravedome-cta {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cravedome-cta-primary {
+      background: var(--coral);
+      color: var(--cream);
+      border: 1px solid var(--coral);
+    }
+
+    .cravedome-cta-primary:hover {
+      background: var(--coral-bright);
+      box-shadow: 0 0 30px rgba(200, 73, 10, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .cravedome-cta-ghost {
+      background: transparent;
+      color: var(--peach);
+      border: 1px solid rgba(200, 73, 10, 0.3);
+    }
+
+    .cravedome-cta-ghost:hover {
+      background: rgba(200, 73, 10, 0.08);
+      border-color: var(--coral);
+      transform: translateY(-2px);
+    }
+
+    /* Image column */
+    .cravedome-image-col {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cravedome-image-frame {
+      position: relative;
+      width: 420px;
+      height: 420px;
+    }
+
+    .cravedome-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .cravedome-image-glow {
+      position: absolute;
+      inset: -30px;
+      border-radius: 40px;
+      background: radial-gradient(ellipse, rgba(200, 73, 10, 0.1) 0%, transparent 65%);
+      z-index: -1;
+      animation: dome-pulse 5s ease-in-out infinite;
+    }
+
+    @keyframes dome-pulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.8;
+        transform: scale(1.04);
+      }
+    }
+
+    .cravedome-float-badge {
+      position: absolute;
+      background: rgba(13, 13, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 73, 10, 0.2);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--peach);
+      animation: dome-float 5s ease-in-out infinite;
+    }
+
+    .cravedome-float-badge:nth-child(3) {
+      top: 8%;
+      right: -12%;
+      animation-delay: 0s;
+    }
+
+    .cravedome-float-badge:nth-child(4) {
+      bottom: 12%;
+      left: -12%;
+      animation-delay: 1.6s;
+    }
+
+    .cravedome-float-badge:nth-child(5) {
+      top: 55%;
+      right: -15%;
+      animation-delay: 3.2s;
+    }
+
+    @keyframes dome-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Story row */
+    .cravedome-story-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .cravedome-story-image {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .cravedome-story-image img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .cravedome-story-image:hover img {
+      transform: scale(1.04);
+    }
+
+    .cravedome-story-text p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .cravedome-story-text strong {
+      color: var(--peach);
+    }
+
+    .cravedome-story-text .story-signature {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--coral);
+      margin-top: 16px;
+    }
+
+    /* Features grid */
+    .cravedome-features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 80px;
+    }
+
+    .cravedome-feat {
+      background: var(--card);
+      padding: 28px 24px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .cravedome-feat:hover {
+      background: #1E1E1B;
+    }
+
+    .cravedome-feat-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .cravedome-feat-value {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--peach);
+      margin-bottom: 4px;
+    }
+
+    .cravedome-feat-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* Dipping experience row */
+    .cravedome-dip-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .cravedome-dip-image {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .cravedome-dip-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .cravedome-dip-image:hover img {
+      transform: scale(1.04);
+    }
+
+    .cravedome-ritual-list {
+      list-style: none;
+    }
+
+    .cravedome-ritual-list li {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+
+    .ritual-num {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .ritual-content h4 {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--cream);
+      margin-bottom: 2px;
+    }
+
+    .ritual-content p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .cravedome-hero-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .cravedome-text-col .section-eyebrow {
+        justify-content: center;
+      }
+
+      .cravedome-subtitle {
+        margin: 0 auto 24px;
+      }
+
+      .cravedome-quote {
+        text-align: left;
+      }
+
+      .cravedome-actions {
+        justify-content: center;
+      }
+
+      .cravedome-image-col {
+        order: -1;
+      }
+
+      .cravedome-image-frame {
+        width: 300px;
+        height: 300px;
+      }
+
+      .cravedome-float-badge {
+        display: none;
+      }
+
+      .cravedome-story-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cravedome-features {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cravedome-dip-row {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -3567,6 +4036,7 @@
     </a>
     <div class="nav-links">
       <a href="#experiments">Experiments</a>
+      <a href="#craveDome">Crave Dôme</a>
       <a href="#story">Our Story</a>
       <a href="#why">Why Us</a>
       <a href="#reviews">Reviews</a>
@@ -3820,6 +4290,22 @@
           <div class="exp-price" style="color:var(--muted);">— Coming Q2 —</div>
         </div>
 
+        <!-- CRAVE DÔME — NEW -->
+        <div class="exp-card reveal" style="background: linear-gradient(145deg, var(--card), rgba(200, 73, 10, 0.04));">
+          <div class="exp-code">
+            DÔME–001
+            <span class="exp-status status-active"><span class="status-dot"></span> Live</span>
+          </div>
+          <span class="exp-badge">NEW LAUNCH</span>
+          <div class="exp-name">Crave Dôme<br />Cookie Cup</div>
+          <div class="exp-desc">Mini cookies sitting atop a thick, velvety homemade chocolate filling — all inside a
+            crystal-clear dome cup. Pop the dome. Dip. Lose yourself. The lab's most ambitious experiment yet.</div>
+          <div class="exp-flavor-note">"The 3-minute escape you didn't know you needed."</div>
+          <div class="exp-price">₹99 <span>/ dome cup</span> &nbsp;&nbsp; <a href="#craveDome"
+              style="color:var(--coral);font-family:var(--mono);font-size:10px;letter-spacing:0.1em;">EXPLORE →</a>
+          </div>
+        </div>
+
         <!-- GIFTING -->
         <div class="exp-card reveal">
           <div class="exp-code">
@@ -3849,6 +4335,144 @@
       </div>
     </div>
   </section>
+
+  <!-- ░░░ CRAVE DÔME — Premium Cookie Dome Feature ░░░ -->
+  <div class="cravedome-section" id="craveDome">
+    <div class="cravedome-layout">
+
+      <div class="cravedome-divider"></div>
+
+      <!-- Hero Row -->
+      <div class="cravedome-hero-row">
+        <div class="cravedome-text-col">
+          <div class="section-eyebrow reveal">Experiment Dôme-001</div>
+          <h2 class="cravedome-title reveal reveal-delay-1">
+            Introducing<br /><em>Crave Dôme</em>
+          </h2>
+          <p class="cravedome-subtitle reveal reveal-delay-2">
+            Mini cookies you've loved — but reimagined. Nestled inside a crystal-clear dome cup, sitting atop a bed of
+            our secret-recipe <strong style="color:var(--peach)">thick, velvety chocolate filling</strong>. Pop the
+            dome. Dip the cookie. Lose yourself.
+          </p>
+          <div class="cravedome-quote reveal reveal-delay-2">
+            "We didn't just put cookies in a cup. We built a 3-minute escape from reality."
+          </div>
+
+          <div class="cravedome-price-tag reveal reveal-delay-3">
+            <span class="price-currency">₹</span>
+            <span class="price-amount">99</span>
+            <span class="price-per">/ per dome cup</span>
+          </div>
+
+          <div class="cravedome-actions reveal reveal-delay-3">
+            <!-- <a href="cravedome.html" class="cravedome-cta cravedome-cta-primary">Explore the Dôme →</a> -->
+            <a href="#order" class="cravedome-cta cravedome-cta-ghost">Order Now 🧪</a>
+          </div>
+        </div>
+
+        <div class="cravedome-image-col reveal reveal-delay-2">
+          <div class="cravedome-image-frame">
+            <div class="cravedome-image-glow"></div>
+            <img src="images/cravedome_hero.png"
+              alt="Crave Dôme — Mini cookies with thick chocolate filling in a dome cup">
+            <div class="cravedome-float-badge">🍫 DIP. CRUNCH. REPEAT.</div>
+            <div class="cravedome-float-badge">🔥 DANGEROUSLY GOOD</div>
+            <div class="cravedome-float-badge">✨ HANDCRAFTED</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Row -->
+      <div class="cravedome-story-row">
+        <div class="cravedome-story-image reveal">
+          <img src="images/cravedome_flatlay.png" alt="Multiple Crave Dôme cups arranged on marble surface">
+        </div>
+        <div class="cravedome-story-text reveal reveal-delay-1">
+          <div class="section-eyebrow">The Dôme Origin</div>
+          <h3 style="font-family:var(--serif);font-size:24px;margin-bottom:16px;color:var(--cream);">Born from
+            a<br /><em style="color:var(--peach)">2 AM Craving</em></h3>
+          <p>
+            It was one of those nights. The lab was supposed to be closed. But someone said,
+            <strong>"What if we didn't just sell cookies — what if we sold a moment?"</strong>
+          </p>
+          <p>
+            We wanted something you could dip, scoop, and savour. Something that felt like
+            a <strong>₹500 dessert</strong> but cost less than a chai-and-biscuit combo.
+            Every chocolate spread on the market was either <strong>too thin, too sweet, or too fake</strong>.
+          </p>
+          <p>
+            So we made our own. <strong>Roasted peanuts. Real cocoa. Dark chocolate.</strong>
+            Ground, melted, and blended until it was thick enough to hold a cookie —
+            but smooth enough to make you close your eyes on the first taste.
+          </p>
+          <p>
+            We sealed it in a dome because <strong>something this good deserves to be showcased</strong>.
+            The clear cup lets you see exactly what you're about to devour. No hiding.
+            No gimmicks. Just honest, handcrafted indulgence.
+          </p>
+          <div class="story-signature">— The Crave Lab, Experiment Dôme-001</div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="cravedome-features reveal">
+        <div class="cravedome-feat">
+          <div class="cravedome-feat-icon">🍪</div>
+          <div class="cravedome-feat-value">Loaded</div>
+          <div class="cravedome-feat-label">Mini Cookies</div>
+        </div>
+        <div class="cravedome-feat">
+          <div class="cravedome-feat-icon">🍫</div>
+          <div class="cravedome-feat-value">Thick</div>
+          <div class="cravedome-feat-label">Homemade Choco Fill</div>
+        </div>
+        <div class="cravedome-feat">
+          <div class="cravedome-feat-icon">🚫</div>
+          <div class="cravedome-feat-value">Zero</div>
+          <div class="cravedome-feat-label">Preservatives</div>
+        </div>
+        <div class="cravedome-feat">
+          <div class="cravedome-feat-icon">🔥</div>
+          <div class="cravedome-feat-value">₹99</div>
+          <div class="cravedome-feat-label">Per Dome Cup</div>
+        </div>
+      </div>
+
+      <!-- The Messy Finish — Full Width Dipping Hero -->
+      <div class="cravedome-finale reveal" style="position:relative;margin-top:20px;">
+        <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;">Get Your Hands Dirty</div>
+        <h3
+          style="font-family:var(--serif);font-size:clamp(24px,4vw,36px);text-align:center;margin-bottom:8px;color:var(--cream);">
+          This is how it's <em style="color:var(--peach)">meant to be eaten.</em>
+        </h3>
+        <p
+          style="text-align:center;font-size:13px;color:var(--muted);max-width:500px;margin:0 auto 32px;line-height:1.8;">
+          No forks. No napkins. Just your hands, the chocolate, and zero regrets.<br />
+          <strong style="color:var(--peach)">The mess is the experience.</strong>
+        </p>
+        <div
+          style="border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,0.5);position:relative;">
+          <img src="images/cravedome_dipping.png"
+            alt="Dipping a cookie into thick chocolate — the messy, beautiful experience"
+            style="width:100%;height:480px;object-fit:cover;display:block;transition:transform 0.6s;">
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(to top, rgba(13,13,11,0.7) 0%, transparent 40%);pointer-events:none;">
+          </div>
+          <div style="position:absolute;bottom:32px;left:0;right:0;text-align:center;z-index:2;">
+            <div
+              style="font-family:var(--serif);font-style:italic;font-size:clamp(16px,3vw,22px);color:var(--cream);opacity:0.95;text-shadow:0 2px 20px rgba(0,0,0,0.6);">
+              "Dip it. Bite it. Close your eyes. That's all the instructions you need."
+            </div>
+            <a href="#order"
+              style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:14px 32px;border-radius:50px;background:var(--coral);color:var(--cream);border:1px solid var(--coral);transition:all 0.3s;">
+              I Need This Now →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
   <!-- ░░░ THE MOMENT — Cookie anatomy + craving trigger ░░░ -->
   <div class="the-moment" id="theMoment">
@@ -4451,7 +5075,8 @@
               <p class="chapter-text">First field test: <strong>Marina Beach, golden hour.</strong> A wicker basket. A
                 stack of cookies wrapped in brown paper. And a heart full of nervous hope.</p>
               <p class="chapter-text">The first stranger took a bite. Then closed their eyes. Then came back for
-                <strong>three more.</strong></p>
+                <strong>three more.</strong>
+              </p>
               <p class="chapter-text">That evening, the basket was empty. The dream was full.</p>
               <div class="chapter-emoji-scene">🏖️ 🧺 🍪</div>
               <div class="chapter-quote">"Every cookie we bake carries the spirit of that first sunset. Real butter.
@@ -5092,7 +5717,7 @@
           document.addEventListener('click', function requestMotion() {
             DeviceMotionEvent.requestPermission().then(state => {
               if (state === 'granted') startMotionListener();
-            }).catch(() => {});
+            }).catch(() => { });
             document.removeEventListener('click', requestMotion);
           }, { once: true });
         } else {
