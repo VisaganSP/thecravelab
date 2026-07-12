@@ -7,6 +7,24 @@
     <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#C8490A" flood-opacity="0.25"/>
     </filter>
+    
+    <clipPath id="flaskClipLogo">
+      <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12 Z"/>
+    </clipPath>
+    <linearGradient id="liquidGradLogo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8840A" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#9B5E0B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#6B3A08" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="glassShineLogo" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.06)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <path id="bottomTextPath" d="M 45,300 A 255,255 0 0,0 555,300" fill="none" />
+    <path id="topTextPath" d="M 50,300 A 250,250 0 0,1 550,300" fill="none" />
+    <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#E2DDD6" />
+    </pattern>
   </defs>
 
   <!-- Outer dark ring -->
@@ -15,25 +33,80 @@
   <!-- Coral accent ring -->
   <circle cx="300" cy="300" r="282" fill="none" stroke="#C8490A" stroke-width="3"/>
 
-  <!-- Inner cream background -->
+  <!-- Inner cream background with subtle lab dot grid -->
   <circle cx="300" cy="300" r="276" fill="#FFF8F0" clip-path="url(#circleClip)"/>
+  <circle cx="300" cy="300" r="276" fill="url(#dotGrid)" opacity="0.6" clip-path="url(#circleClip)"/>
 
   <!-- Dotted inner ring -->
   <circle cx="300" cy="300" r="268" fill="none" stroke="#E2DDD6" stroke-width="1" stroke-dasharray="4 5"/>
 
+  <!-- Top curved badges -->
+  <text font-family="monospace" font-size="10" font-weight="bold" fill="#888780" letter-spacing="4">
+    <textPath href="#topTextPath" startOffset="18%" text-anchor="middle">EST. 2024</textPath>
+    <textPath href="#topTextPath" startOffset="82%" text-anchor="middle">BATCH ____</textPath>
+  </text>
+
   <!-- TOP: Brand name area -->
   <!-- Flask icon at top -->
-  <g transform="translate(270, 52)">
-    <!-- Flask body -->
-    <rect x="10" y="0" width="40" height="30" rx="4" fill="none" stroke="#C8490A" stroke-width="2"/>
-    <!-- Flask neck -->
-    <rect x="18" y="-10" width="24" height="12" rx="3" fill="#1A1A18" stroke="#C8490A" stroke-width="1.5"/>
-    <!-- Liquid fill -->
-    <rect x="10" y="18" width="40" height="12" rx="0 0 4 4" fill="#C8490A" opacity="0.7"/>
-    <!-- Chip dot -->
-    <ellipse cx="22" cy="22" rx="4" ry="3" fill="#1A1A18"/>
-    <ellipse cx="34" cy="24" rx="3.5" ry="2.5" fill="#1A1A18"/>
-    <ellipse cx="44" cy="21" rx="3" ry="2.5" fill="#1A1A18"/>
+  <g transform="translate(275.5, 40) scale(0.35)">
+    <!-- Flask outline (rounded bottom) -->
+    <path
+      d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+      stroke="#333330" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Neck top rim -->
+    <rect x="50" y="6" width="40" height="7" rx="3.5" fill="#222220"/>
+    <line x1="50" y1="12" x2="90" y2="12" stroke="#333330" stroke-width="1.5"/>
+    <!-- Cork stopper -->
+    <rect x="56" y="2" width="28" height="5" rx="2.5" fill="#3B2B10" opacity="0.5"/>
+
+    <!-- Liquid fill (cookie brown, static for logo) -->
+    <g clip-path="url(#flaskClipLogo)">
+      <!-- Cookie-brown liquid body -->
+      <rect x="0" y="85" width="140" height="90" fill="url(#liquidGradLogo)"/>
+      <!-- Liquid surface shimmer -->
+      <ellipse cx="70" cy="86" rx="54" ry="6" fill="rgba(200, 160, 100, 0.5)"/>
+      <!-- Secondary wave -->
+      <ellipse cx="70" cy="88" rx="50" ry="4" fill="rgba(180, 120, 60, 0.3)"/>
+
+      <!-- Chocolate chip chunks floating in the liquid -->
+      <rect x="30" y="105" width="10" height="8" rx="3" fill="#2D1A0A" opacity="0.9"/>
+      <rect x="62" y="115" width="9" height="7" rx="2.5" fill="#1a0f08" opacity="0.85"/>
+      <rect x="95" y="100" width="11" height="8" rx="3" fill="#2D1A0A" opacity="0.9"/>
+      <rect x="48" y="130" width="8" height="7" rx="2.5" fill="#1a0f08" opacity="0.8"/>
+      <rect x="80" y="135" width="10" height="8" rx="3" fill="#2D1A0A" opacity="0.85"/>
+      <rect x="35" y="140" width="7" height="6" rx="2" fill="#1a0f08" opacity="0.75"/>
+      <!-- Smaller chip specks -->
+      <circle cx="55" cy="148" r="3" fill="#2D1A0A" opacity="0.7"/>
+      <circle cx="100" cy="145" r="2.5" fill="#1a0f08" opacity="0.65"/>
+
+      <!-- Bubbles in the liquid -->
+      <circle cx="40" cy="118" r="3.5" fill="rgba(220, 180, 120, 0.5)"/>
+      <circle cx="78" cy="125" r="2.5" fill="rgba(220, 180, 120, 0.4)"/>
+      <circle cx="55" cy="108" r="4" fill="rgba(220, 180, 120, 0.45)"/>
+      <circle cx="90" cy="115" r="2" fill="rgba(220, 180, 120, 0.35)"/>
+      <circle cx="65" cy="140" r="3" fill="rgba(220, 180, 120, 0.4)"/>
+    </g>
+
+    <!-- Glass shine overlay -->
+    <path
+      d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+      fill="url(#glassShineLogo)"/>
+
+    <!-- Flask outline on top (coral glow) -->
+    <path
+      d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12"
+      stroke="#C8490A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Measurement lines on the bulb -->
+    <line x1="16" y1="110" x2="28" y2="110" stroke="#333330" stroke-width="1"/>
+    <line x1="12" y1="128" x2="28" y2="128" stroke="#333330" stroke-width="1"/>
+    <line x1="14" y1="145" x2="28" y2="145" stroke="#333330" stroke-width="1"/>
+    <text x="4" y="109" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">75</text>
+    <text x="2" y="127" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">50</text>
+    <text x="3" y="144" font-family="DM Mono, monospace" font-size="5" fill="#5A5A55">25</text>
+
+    <!-- TCL text on flask -->
+    <text x="70" y="160" font-family="DM Mono, monospace" font-size="5" fill="rgba(255,248,240,0.2)" text-anchor="middle">TCL</text>
   </g>
 
   <!-- "THE" small text -->
@@ -51,11 +124,19 @@
         font-family="Georgia, serif" font-size="22" font-weight="400" font-style="italic"
         fill="#C8490A" letter-spacing="10">LAB</text>
 
-  <!-- Thin divider line above QR -->
-  <line x1="148" y1="202" x2="452" y2="202" stroke="#E2DDD6" stroke-width="0.8"/>
+  <!-- Diamond divider above QR -->
+  <path d="M 148 202 L 290 202 M 310 202 L 452 202" stroke="#E2DDD6" stroke-width="1"/>
+  <rect x="296" y="198" width="8" height="8" transform="rotate(45 300 202)" fill="#C8490A"/>
 
-  <!-- QR CODE BLOCK — white background square -->
-  <rect x="143" y="207" width="314" height="290" rx="8" fill="white"/>
+  <!-- QR CODE BLOCK — styled container with corners -->
+  <g filter="url(#softShadow)">
+    <rect x="143" y="207" width="314" height="290" rx="16" fill="white" stroke="#E2DDD6" stroke-width="2"/>
+    <!-- Lab corner brackets -->
+    <path d="M 153 227 L 153 217 Q 153 215 155 215 L 165 215" fill="none" stroke="#C8490A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 447 227 L 447 217 Q 447 215 445 215 L 435 215" fill="none" stroke="#C8490A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 153 477 L 153 487 Q 153 489 155 489 L 165 489" fill="none" stroke="#C8490A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 447 477 L 447 487 Q 447 489 445 489 L 435 489" fill="none" stroke="#C8490A" stroke-width="3" stroke-linecap="round"/>
+  </g>
 
   <!-- QR rects (41x41 matrix, cell=7, offset 150,210) -->
   <rect x="164" y="224" width="7" height="7" fill="#1A1A18"/>
@@ -750,22 +831,25 @@
 <rect x="395" y="476" width="7" height="7" fill="#1A1A18"/>
 <rect x="416" y="476" width="7" height="7" fill="#1A1A18"/>
 
-  <!-- Thin divider line below QR -->
-  <line x1="148" y1="500" x2="452" y2="500" stroke="#E2DDD6" stroke-width="0.8"/>
+  <!-- Center Logo Over QR Code -->
+  <circle cx="300" cy="352" r="24" fill="white"/>
+  <circle cx="300" cy="352" r="20" fill="none" stroke="#C8490A" stroke-width="2"/>
+  <text x="300" y="356" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#C8490A">TCL</text>
+
+  <!-- Diamond divider below QR -->
+  <path d="M 148 500 L 290 500 M 310 500 L 452 500" stroke="#E2DDD6" stroke-width="1"/>
+  <rect x="296" y="496" width="8" height="8" transform="rotate(45 300 500)" fill="#C8490A"/>
 
   <!-- BOTTOM text -->
-  <text x="300" y="522" text-anchor="middle"
+  <text x="300" y="525" text-anchor="middle"
         font-family="monospace" font-size="10" fill="#888780" letter-spacing="3">SCAN TO ORDER</text>
 
-  <text x="300" y="542" text-anchor="middle"
-        font-family="monospace" font-size="9" fill="#C8490A" letter-spacing="1.5">visagansp.github.io/thecravelab</text>
+  <!-- Bottom tagline arc -->
+  <text font-family="Georgia, serif" font-size="11" font-style="italic" fill="#888780" letter-spacing="2">
+    <textPath href="#bottomTextPath" startOffset="50%" text-anchor="middle">
+      <tspan fill="#C8490A">✦</tspan> homemade · no preservatives · chennai <tspan fill="#C8490A">✦</tspan>
+    </textPath>
+  </text>
 
-  <!-- Bottom tagline arc-ish -->
-  <text x="300" y="567" text-anchor="middle"
-        font-family="Georgia, serif" font-size="11" font-style="italic" fill="#888780" letter-spacing="2">homemade · no preservatives · chennai</text>
-
-  <!-- Small coral dots decoration -->
-  <circle cx="180" cy="567" r="2.5" fill="#C8490A" opacity="0.5"/>
-  <circle cx="420" cy="567" r="2.5" fill="#C8490A" opacity="0.5"/>
 
 </svg>

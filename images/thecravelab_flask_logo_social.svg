@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" width="1080" height="1080">
+  <!-- Dark background for social media -->
+  <rect width="400" height="400" fill="#0D0D0B" rx="0"/>
+  
+  <!-- Subtle radial glow behind flask -->
+  <circle cx="200" cy="190" r="120" fill="url(#bgGlow)"/>
+  
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8490A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#C8490A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="flaskClip2">
+      <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12 Z"/>
+    </clipPath>
+    <linearGradient id="liquidGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8840A" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#9B5E0B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#6B3A08" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="glassShine2" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.06)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Center the flask -->
+  <g transform="translate(130, 100)">
+    <!-- Flask outline -->
+    <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12" stroke="#333330" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect x="50" y="6" width="40" height="7" rx="3.5" fill="#222220"/>
+    <line x1="50" y1="12" x2="90" y2="12" stroke="#333330" stroke-width="1.5"/>
+    <rect x="56" y="2" width="28" height="5" rx="2.5" fill="#3B2B10" opacity="0.5"/>
+
+    <!-- Liquid fill -->
+    <g clip-path="url(#flaskClip2)">
+      <rect x="0" y="85" width="140" height="90" fill="url(#liquidGrad2)"/>
+      <ellipse cx="70" cy="86" rx="54" ry="6" fill="rgba(200, 160, 100, 0.5)"/>
+      <ellipse cx="70" cy="88" rx="50" ry="4" fill="rgba(180, 120, 60, 0.3)"/>
+      <rect x="30" y="105" width="10" height="8" rx="3" fill="#2D1A0A" opacity="0.9"/>
+      <rect x="62" y="115" width="9" height="7" rx="2.5" fill="#1a0f08" opacity="0.85"/>
+      <rect x="95" y="100" width="11" height="8" rx="3" fill="#2D1A0A" opacity="0.9"/>
+      <rect x="48" y="130" width="8" height="7" rx="2.5" fill="#1a0f08" opacity="0.8"/>
+      <rect x="80" y="135" width="10" height="8" rx="3" fill="#2D1A0A" opacity="0.85"/>
+      <rect x="35" y="140" width="7" height="6" rx="2" fill="#1a0f08" opacity="0.75"/>
+      <circle cx="55" cy="148" r="3" fill="#2D1A0A" opacity="0.7"/>
+      <circle cx="100" cy="145" r="2.5" fill="#1a0f08" opacity="0.65"/>
+      <circle cx="40" cy="118" r="3.5" fill="rgba(220, 180, 120, 0.5)"/>
+      <circle cx="78" cy="125" r="2.5" fill="rgba(220, 180, 120, 0.4)"/>
+      <circle cx="55" cy="108" r="4" fill="rgba(220, 180, 120, 0.45)"/>
+      <circle cx="90" cy="115" r="2" fill="rgba(220, 180, 120, 0.35)"/>
+      <circle cx="65" cy="140" r="3" fill="rgba(220, 180, 120, 0.4)"/>
+    </g>
+
+    <!-- Glass shine -->
+    <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12" fill="url(#glassShine2)"/>
+    <!-- Coral glow outline -->
+    <path d="M55 12 L55 55 Q55 65 45 75 Q10 100 10 128 Q10 165 70 168 Q130 165 130 128 Q130 100 95 75 Q85 65 85 55 L85 12" stroke="#C8490A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <!-- Measurement lines -->
+    <line x1="16" y1="110" x2="28" y2="110" stroke="#333330" stroke-width="1"/>
+    <line x1="12" y1="128" x2="28" y2="128" stroke="#333330" stroke-width="1"/>
+    <line x1="14" y1="145" x2="28" y2="145" stroke="#333330" stroke-width="1"/>
+    <text x="4" y="109" font-family="monospace" font-size="5" fill="#5A5A55">75</text>
+    <text x="2" y="127" font-family="monospace" font-size="5" fill="#5A5A55">50</text>
+    <text x="3" y="144" font-family="monospace" font-size="5" fill="#5A5A55">25</text>
+    <text x="70" y="160" font-family="monospace" font-size="5" fill="rgba(255,248,240,0.2)" text-anchor="middle">TCL</text>
+  </g>
+
+  <!-- Brand text below flask -->
+  <text x="200" y="325" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="900" fill="#FFF8F0">The Crave <tspan fill="#C8490A">Lab</tspan></text>
+  <text x="200" y="348" text-anchor="middle" font-family="monospace" font-size="8" fill="#5A5A55" letter-spacing="3">EXPERIMENT-DRIVEN BAKING · CHENNAI</text>
+</svg>

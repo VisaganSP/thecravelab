@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Crave Lab — Choco Dome · Product Dossier</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#0D0D0B;
+  --surface:#131311;
+  --card:#1A1A17;
+  --coral:#C8490A;
+  --peach:#F0997B;
+  --amber:#FAC775;
+  --cream:#FFF8F0;
+  --muted:#5A5A55;
+  --border:#252520;
+  --green:#2D6A4F;
+  --green-light:#52B788;
+  --peanut:#8B5E1A;
+  --peanut-light:#C4882A;
+  --white-sauce:#F5EDD4;
+  --cocoa:#3D1C08;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden;}
+::selection{background:var(--coral);color:var(--cream);}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--coral);border-radius:2px;}
+
+/* ── PROGRESS ── */
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--coral),var(--peanut-light));z-index:9999;transition:width .1s;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:998;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(13,13,11,0.96);border-bottom:0.5px solid var(--border);backdrop-filter:blur(16px);}
+.nav-logo{font-family:var(--serif);font-size:18px;color:var(--cream);text-decoration:none;}
+.nav-logo span{color:var(--coral);}
+.nav-links{display:flex;gap:22px;}
+.nav-links a{font-family:var(--mono);font-size:10px;color:var(--muted);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--peach);}
+@media(max-width:640px){.nav-links{display:none;}nav{padding:14px 20px;}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:44px 44px;opacity:.28;mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 30%,transparent 100%);}
+.hero-inner{position:relative;z-index:2;max-width:800px;}
+.eyebrow{font-family:var(--mono);font-size:10px;color:var(--coral);letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px;animation:fu .7s .1s both;}
+.hero-h1{font-family:var(--serif);font-size:clamp(46px,8vw,86px);line-height:1.05;font-weight:900;margin-bottom:16px;animation:fu .8s .25s both;}
+.hero-h1 em{font-style:italic;color:var(--coral);}
+.hero-sub{font-size:15px;color:var(--muted);max-width:440px;margin:0 auto 44px;line-height:1.75;animation:fu .8s .4s both;}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* DOME DIAGRAM */
+.dome-anim{animation:fu 1s .3s both;margin:32px auto 44px;display:flex;justify-content:center;}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:11px 0;background:var(--surface);}
+.t-track{display:flex;width:max-content;animation:tick 24s linear infinite;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.t-item{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:8px;}
+.t-dot{color:var(--coral);}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ── SECTION ── */
+section{padding:80px 24px;}
+.wrap{max-width:1020px;margin:0 auto;}
+.sec-eye{font-family:var(--mono);font-size:10px;color:var(--coral);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.sec-eye::before{content:'';width:18px;height:.5px;background:var(--coral);}
+.sec-h2{font-family:var(--serif);font-size:clamp(28px,4.5vw,46px);line-height:1.1;margin-bottom:10px;}
+.sec-h2 em{font-style:italic;color:var(--coral);}
+.sec-desc{color:var(--muted);font-size:14px;line-height:1.8;max-width:520px;margin-bottom:36px;}
+
+/* ── CONCEPT CARDS ── */
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+.cp{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--card);border:0.5px solid var(--border);border-radius:12px;transition:border-color .2s,transform .15s;}
+.cp:hover{transform:translateY(-2px);}
+.cp.good{border-left:2px solid var(--green-light);}
+.cp.warn{border-left:2px solid var(--amber);}
+.cp-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.cp-title{font-size:13px;font-weight:500;margin-bottom:3px;}
+.cp-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ── TWO-SAUCE HERO BOX ── */
+.sauce-hero{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:0.5px solid var(--border);margin:40px 0;}
+.sauce-side{padding:28px 24px;}
+.sauce-side.dark{background:#1a0e05;}
+.sauce-side.light{background:#1a1810;}
+.sauce-tag{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.sauce-tag .dot{width:8px;height:8px;border-radius:50%;}
+.sauce-name{font-family:var(--serif);font-size:22px;margin-bottom:6px;line-height:1.2;}
+.sauce-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.sauce-cost{font-family:var(--mono);font-size:13px;}
+@media(max-width:580px){.sauce-hero{grid-template-columns:1fr;}}
+
+/* ── RECIPE BOX ── */
+.recipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:700px){.recipe-grid{grid-template-columns:1fr;}}
+.rbox{background:var(--card);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;}
+.rbox-head{background:var(--surface);padding:13px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:8px;}
+.rdot{width:9px;height:9px;border-radius:50%;}
+.rbox-title{font-family:var(--mono);font-size:11px;color:var(--muted);flex:1;text-align:center;}
+.rbox-body{padding:18px;}
+.ing{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:0.5px solid var(--border);gap:8px;}
+.ing:last-child{border-bottom:none;}
+.ing-name{font-size:13px;color:var(--cream);flex:1;}
+.ing-qty{font-family:var(--mono);font-size:12px;color:var(--peach);white-space:nowrap;}
+.ing-cost{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;min-width:40px;text-align:right;}
+.ing.total-ing{background:rgba(200,73,10,.06);margin:0 -18px -18px;padding:12px 18px;border-top:0.5px solid var(--coral);}
+.ing.total-ing .ing-name{color:var(--green-light);font-weight:500;}
+.ing.total-ing .ing-qty{color:var(--green-light);}
+
+.step-box{margin-top:16px;}
+.step-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:0.5px solid var(--border);}
+.step-row:last-child{border-bottom:none;}
+.snum{width:26px;height:26px;border-radius:50%;border:1px solid var(--coral);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--coral);flex-shrink:0;margin-top:1px;}
+.step-txt{font-size:13px;color:#bbb;line-height:1.65;}
+.step-txt strong{color:var(--cream);}
+
+.tip-callout{background:#1a1508;border:0.5px solid rgba(250,199,117,.25);border-radius:10px;padding:14px 16px;margin-top:14px;}
+.tip-callout p{font-size:12px;color:var(--amber);line-height:1.7;}
+.tip-callout p strong{font-size:13px;display:block;margin-bottom:4px;color:var(--amber);}
+.tip-callout.white-tip{background:#181810;border-color:rgba(245,237,212,.15);}
+.tip-callout.white-tip p{color:#c8c090;}
+
+/* ── ASSEMBLY ── */
+.asm-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:8px;}
+.asm-card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:18px 16px;position:relative;}
+.asm-num{font-family:var(--mono);font-size:28px;font-weight:400;color:rgba(200,73,10,.25);position:absolute;top:10px;right:14px;}
+.asm-icon{font-size:22px;margin-bottom:8px;}
+.asm-title{font-size:13px;font-weight:500;margin-bottom:4px;}
+.asm-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ── COST TABLE ── */
+.ctable{width:100%;border-collapse:collapse;}
+.ctable th{font-family:var(--mono);font-size:10px;color:var(--coral);letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);}
+.ctable td{padding:12px 14px;border-bottom:0.5px solid var(--border);font-size:13px;vertical-align:top;}
+.ctable tr:last-child td{border-bottom:none;}
+.ctable tr:hover td{background:rgba(255,255,255,.02);}
+.num{font-family:var(--mono);text-align:right;}
+.crow-total td{background:rgba(200,73,10,.08);font-weight:500;border-top:1px solid var(--coral);}
+.crow-total .num{color:var(--coral);font-size:15px;}
+.crow-safe td{background:rgba(250,199,117,.04);}
+.crow-safe .num{color:var(--amber);}
+.cost-note{font-size:11px;color:var(--muted);margin-top:8px;font-family:var(--mono);line-height:1.7;}
+
+/* ── PRICING ── */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+.tier{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:22px 18px;position:relative;transition:transform .2s;}
+.tier:hover{transform:translateY(-4px);}
+.tier.best{border:2px solid var(--coral);background:#1a0e07;}
+.tier-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--coral);color:var(--cream);font-family:var(--mono);font-size:9px;padding:3px 12px;border-radius:20px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.tier-venue{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.tier-price{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1;}
+.tier-price sup{font-size:16px;color:var(--coral);}
+.tier-desc{font-size:13px;color:var(--muted);margin:10px 0 14px;line-height:1.6;}
+.mrow{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;}
+.mlabel{color:var(--muted);}
+.mval{font-family:var(--mono);}
+.mval.profit{color:var(--green-light);font-weight:500;}
+.mval.cost-c{color:var(--peach);}
+.tier-divider{margin:12px 0;border:none;border-top:0.5px solid var(--border);}
+
+/* ── CALCULATOR ── */
+.calc-box{background:var(--card);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;}
+.calc-top{background:var(--surface);padding:14px 22px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.calc-top-title{font-family:var(--mono);font-size:11px;color:var(--muted);}
+.calc-body{padding:26px 22px;}
+.calc-inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:24px;}
+@media(max-width:580px){.calc-inputs{grid-template-columns:1fr;gap:14px;}}
+.cinput-group label{font-family:var(--mono);font-size:10px;color:var(--coral);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:7px;}
+.cinput{width:100%;background:var(--surface);border:0.5px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--cream);font-family:var(--mono);font-size:16px;outline:none;transition:border-color .2s;}
+.cinput:focus{border-color:var(--coral);}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}
+.cresult{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:14px 12px;text-align:center;}
+.cr-label{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.cr-val{font-family:var(--serif);font-size:24px;font-weight:700;}
+.g{color:var(--green-light)}.c{color:var(--coral)}.a{color:var(--amber)}.w{color:var(--cream)}
+.calc-bar-wrap{margin-top:20px;}
+.calc-bar-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:5px;}
+.calc-bar-track{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.calc-bar-fill{height:100%;background:linear-gradient(90deg,var(--peach),var(--green-light));border-radius:4px;transition:width .4s ease;}
+.calc-scenario{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px;line-height:1.7;}
+
+/* ── TIPS ── */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px;}
+.tip-card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:18px 16px;transition:border-color .2s,transform .15s;}
+.tip-card:hover{border-color:rgba(200,73,10,.3);transform:translateY(-3px);}
+.tip-icon{font-size:22px;margin-bottom:10px;}
+.tip-title{font-size:14px;font-weight:500;margin-bottom:5px;}
+.tip-text{font-size:12px;color:var(--muted);line-height:1.7;}
+
+/* ── BADGE ── */
+.exp-badge{display:inline-block;background:var(--coral);color:var(--cream);font-family:var(--serif);font-size:clamp(20px,3.5vw,32px);font-style:italic;padding:8px 28px;border-radius:50px;margin-bottom:12px;}
+.exp-sub{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px;}
+
+footer{background:var(--surface);border-top:0.5px solid var(--border);padding:28px 36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+footer p{font-family:var(--mono);font-size:10px;color:var(--muted);}
+footer span{color:var(--coral);}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav>
+  <a href="#" class="nav-logo">The Crave <span>Lab</span></a>
+  <div class="nav-links">
+    <a href="#concept">Concept</a>
+    <a href="#sauces">Sauces</a>
+    <a href="#recipe">Recipes</a>
+    <a href="#assembly">Assembly</a>
+    <a href="#costs">Costs</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#calc">Calculator</a>
+  </div>
+</nav>
+
+<!-- ░░ HERO ░░ -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Experiment 002 · Product Dossier · Updated Build</div>
+
+    <!-- DOME DIAGRAM: cup of cookies + dome lid with 2 sauces -->
+    <div class="dome-anim">
+      <svg width="300" height="260" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cupGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a2a25"/>
+            <stop offset="100%" stop-color="#1a1a17"/>
+          </linearGradient>
+          <linearGradient id="cocoaGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#4a2008"/>
+            <stop offset="100%" stop-color="#6b3510"/>
+          </linearGradient>
+          <linearGradient id="whiteGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e8ddb8"/>
+            <stop offset="100%" stop-color="#f5edd4"/>
+          </linearGradient>
+          <linearGradient id="domeGlassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a2a25" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#1a1a17" stop-opacity="0.85"/>
+          </linearGradient>
+          <clipPath id="leftDome">
+            <path d="M100 80 Q100 20 150 20 L150 80 Z"/>
+          </clipPath>
+          <clipPath id="rightDome">
+            <path d="M150 80 L150 20 Q200 20 200 80 Z"/>
+          </clipPath>
+          <clipPath id="cupClip">
+            <path d="M90 145 L100 240 Q100 248 150 248 Q200 248 200 240 L210 145 Z"/>
+          </clipPath>
+          <style>
+            .la { animation: la .5s ease both; opacity:0; }
+            .la1{animation-delay:.3s}.la2{animation-delay:.7s}.la3{animation-delay:1.1s}
+            .la4{animation-delay:1.5s}.la5{animation-delay:1.9s}.la6{animation-delay:2.3s}
+            @keyframes la{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+            .fill-anim{animation:fill-rise .8s ease both;transform-origin:bottom;}
+            .fa1{animation-delay:.5s}.fa2{animation-delay:.9s}
+            @keyframes fill-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+          </style>
+        </defs>
+
+        <!-- === DOME LID (top) === -->
+        <g class="la la1">
+          <!-- dome glass shape -->
+          <path d="M100 82 Q100 18 150 18 Q200 18 200 82" fill="url(#domeGlassGrad)" stroke="#333330" stroke-width="1.5"/>
+          <!-- LEFT half = cocoa groundnut sauce -->
+          <path class="fill-anim fa1" d="M100 82 Q100 18 150 18 L150 82 Z" fill="url(#cocoaGrad)" opacity="0.88"/>
+          <!-- RIGHT half = white sauce -->
+          <path class="fill-anim fa2" d="M150 82 L150 18 Q200 18 200 82 Z" fill="url(#whiteGrad)" opacity="0.88"/>
+          <!-- dome outline on top -->
+          <path d="M100 82 Q100 18 150 18 Q200 18 200 82" fill="none" stroke="#444440" stroke-width="1.5"/>
+          <!-- divider line between sauces -->
+          <line x1="150" y1="20" x2="150" y2="82" stroke="#1a1a17" stroke-width="1.5" opacity="0.6"/>
+          <!-- sauce labels in dome -->
+          <text x="125" y="60" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#c8a060" opacity="0.9">COCOA</text>
+          <text x="125" y="70" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#c8a060" opacity="0.9">+NUT</text>
+          <text x="175" y="60" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#4a3a10" opacity="0.9">WHITE</text>
+          <text x="175" y="70" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#4a3a10" opacity="0.9">SAUCE</text>
+          <!-- dome rim -->
+          <ellipse cx="150" cy="82" rx="50" ry="8" fill="#1f1f1c" stroke="#333330" stroke-width="1.2"/>
+        </g>
+
+        <!-- === CUP body === -->
+        <g class="la la2">
+          <!-- cup walls -->
+          <path d="M90 145 L100 240 Q100 248 150 248 Q200 248 200 240 L210 145 Z" fill="url(#cupGrad)" stroke="#2a2a25" stroke-width="1.2"/>
+          <!-- cup rim (where dome sits) -->
+          <ellipse cx="150" cy="145" rx="60" ry="10" fill="#1f1f1c" stroke="#333330" stroke-width="1.2"/>
+
+          <!-- MINI COOKIES filling the cup (visible through clear cup) -->
+          <!-- Row 1 top -->
+          <ellipse cx="132" cy="158" rx="12" ry="9" fill="#7a4e2a" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="128" cy="156" rx="3" ry="2" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="135" cy="159" rx="2.5" ry="1.8" fill="#2a1508" opacity=".75"/>
+
+          <ellipse cx="154" cy="155" rx="11" ry="8.5" fill="#8a5830" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="150" cy="153" rx="2.5" ry="1.8" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="157" cy="156" rx="2" ry="1.5" fill="#2a1508" opacity=".7"/>
+
+          <ellipse cx="170" cy="160" rx="11" ry="8" fill="#7a4e2a" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="167" cy="158" rx="2.5" ry="2" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="173" cy="161" rx="2" ry="1.5" fill="#2a1508" opacity=".7"/>
+
+          <!-- Row 2 -->
+          <ellipse cx="122" cy="176" rx="12" ry="9" fill="#6a4020" stroke="#4a2c10" stroke-width=".8"/>
+          <ellipse cx="119" cy="174" rx="3" ry="2" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="126" cy="177" rx="2.5" ry="1.8" fill="#2a1508" opacity=".75"/>
+
+          <ellipse cx="144" cy="172" rx="13" ry="9.5" fill="#7a4e2a" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="140" cy="170" rx="3" ry="2" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="148" cy="173" rx="2.5" ry="1.8" fill="#2a1508" opacity=".7"/>
+
+          <ellipse cx="168" cy="175" rx="12" ry="9" fill="#8a5830" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="165" cy="173" rx="2.5" ry="1.8" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="171" cy="176" rx="2" ry="1.5" fill="#2a1508" opacity=".7"/>
+
+          <!-- Row 3 -->
+          <ellipse cx="130" cy="193" rx="12" ry="9" fill="#6a4020" stroke="#4a2c10" stroke-width=".8"/>
+          <ellipse cx="127" cy="191" rx="3" ry="2" fill="#2a1508" opacity=".8"/>
+
+          <ellipse cx="153" cy="190" rx="13" ry="9.5" fill="#7a4e2a" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="149" cy="188" rx="3" ry="2" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="157" cy="191" rx="2.5" ry="1.8" fill="#2a1508" opacity=".7"/>
+
+          <ellipse cx="175" cy="194" rx="11" ry="8" fill="#6a4020" stroke="#4a2c10" stroke-width=".8"/>
+          <ellipse cx="172" cy="192" rx="2.5" ry="2" fill="#2a1508" opacity=".8"/>
+
+          <!-- Row 4 -->
+          <ellipse cx="138" cy="210" rx="14" ry="10" fill="#7a4e2a" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="134" cy="208" rx="3" ry="2" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="142" cy="211" rx="2.5" ry="1.8" fill="#2a1508" opacity=".7"/>
+
+          <ellipse cx="163" cy="208" rx="13" ry="9.5" fill="#8a5830" stroke="#5a3418" stroke-width=".8"/>
+          <ellipse cx="159" cy="206" rx="3" ry="2" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="167" cy="209" rx="2.5" ry="1.8" fill="#2a1508" opacity=".7"/>
+
+          <!-- Row 5 bottom -->
+          <ellipse cx="148" cy="228" rx="15" ry="10" fill="#6a4020" stroke="#4a2c10" stroke-width=".8"/>
+          <ellipse cx="144" cy="226" rx="3.5" ry="2.5" fill="#2a1508" opacity=".8"/>
+          <ellipse cx="153" cy="229" rx="3" ry="2" fill="#2a1508" opacity=".7"/>
+
+          <!-- cup bottom -->
+          <ellipse cx="150" cy="242" rx="50" ry="7" fill="#141412" stroke="#222220" stroke-width=".8"/>
+        </g>
+
+        <!-- LABELS -->
+        <g font-family="DM Mono,monospace" font-size="8.5" fill="#5A5A55">
+          <line class="la la3" x1="200" y1="50" x2="228" y2="40" stroke="#333" stroke-width=".8"/>
+          <text class="la la3" x="230" y="38" fill="#C8490A">Cocoa-Nut</text>
+          <text class="la la3" x="230" y="48" fill="#C8490A">sauce</text>
+
+          <line class="la la4" x1="200" y1="65" x2="228" y2="75" stroke="#333" stroke-width=".8"/>
+          <text class="la la4" x="230" y="73" fill="#c8c080">White</text>
+          <text class="la la4" x="230" y="83" fill="#c8c080">sauce</text>
+
+          <line class="la la5" x1="210" y1="155" x2="236" y2="148" stroke="#333" stroke-width=".8"/>
+          <text class="la la5" x="238" y="146" fill="#8B5E3C">Mini cookies</text>
+          <text class="la la5" x="238" y="156" fill="#8B5E3C">(cup full)</text>
+
+          <line class="la la6" x1="92" y1="82" x2="58" y2="74" stroke="#333" stroke-width=".8"/>
+          <text class="la la6" x="14" y="72" fill="#444">Dome lid</text>
+          <text class="la la6" x="8" y="82" fill="#444">with sauce</text>
+        </g>
+
+        <!-- EXP tag -->
+        <g class="la la1">
+          <rect x="4" y="4" width="62" height="16" rx="8" fill="rgba(200,73,10,.15)" stroke="#C8490A" stroke-width=".8"/>
+          <text x="35" y="15" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#C8490A" letter-spacing="1">EXP–002</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="exp-badge" style="animation:fu .8s .2s both">Choco Dome 🧪</div>
+    <div class="exp-sub" style="animation:fu .8s .35s both">The Crave Lab · Experiment 002</div>
+    <p class="hero-sub">Cup packed full of mini choco chip cookies. Dome lid filled with two thick dipping sauces — dark cocoa-groundnut on one side, creamy white on the other. Dip. Bite. Repeat.</p>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="t-track">
+    <div class="t-item"><span class="t-dot">◆</span>Cup Full of Mini Cookies</div>
+    <div class="t-item"><span class="t-dot">◆</span>Cocoa + Groundnut Sauce</div>
+    <div class="t-item"><span class="t-dot">◆</span>Budget White Sauce (No White Choco)</div>
+    <div class="t-item"><span class="t-dot">◆</span>Dome Lid = Your Dipping Bowl</div>
+    <div class="t-item"><span class="t-dot">◆</span>No Preservatives</div>
+    <div class="t-item"><span class="t-dot">◆</span>Highly Instagrammable</div>
+    <div class="t-item"><span class="t-dot">◆</span>₹18–20 to Make · Sell ₹59–79</div>
+    <div class="t-item"><span class="t-dot">◆</span>Beach · College · IT Park</div>
+    <div class="t-item"><span class="t-dot">◆</span>Cup Full of Mini Cookies</div>
+    <div class="t-item"><span class="t-dot">◆</span>Cocoa + Groundnut Sauce</div>
+    <div class="t-item"><span class="t-dot">◆</span>Budget White Sauce (No White Choco)</div>
+    <div class="t-item"><span class="t-dot">◆</span>Dome Lid = Your Dipping Bowl</div>
+    <div class="t-item"><span class="t-dot">◆</span>No Preservatives</div>
+    <div class="t-item"><span class="t-dot">◆</span>Highly Instagrammable</div>
+    <div class="t-item"><span class="t-dot">◆</span>₹18–20 to Make · Sell ₹59–79</div>
+    <div class="t-item"><span class="t-dot">◆</span>Beach · College · IT Park</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="concept" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="sec-eye rv">How It Works</div>
+    <h2 class="sec-h2 rv d1">The <em>Dome Cup</em> Experience</h2>
+    <p class="sec-desc rv d2">This isn't just a cookie. It's a ritual. Flip the dome lid, see two sauces waiting, pick a cookie, dip, eat. Repeat until gone. That's the product.</p>
+    <div class="cp-grid">
+      <div class="cp good rv"><span class="cp-icon">🍪</span><div><div class="cp-title">Cup = Full of Mini Cookies</div><div class="cp-desc">Entire cup packed with freshly baked mini choco chip cookies. Lid closes and seals them in. Nothing in the cup except cookies.</div></div></div>
+      <div class="cp good rv d1"><span class="cp-icon">🍫</span><div><div class="cp-title">Dome Lid = Dipping Bowl</div><div class="cp-desc">The dome lid does double duty — it's the sauce container. When you flip/remove it, it becomes your dipping plate with two sauces already inside.</div></div></div>
+      <div class="cp good rv d2"><span class="cp-icon">🥜</span><div><div class="cp-title">Left Half: Cocoa-Groundnut</div><div class="cp-desc">Dark, nutty, rich. Roasted groundnut paste + cocoa powder + jaggery. Thick like a nut butter sauce. No Nutella needed.</div></div></div>
+      <div class="cp good rv d3"><span class="cp-icon">🤍</span><div><div class="cp-title">Right Half: Budget White Sauce</div><div class="cp-desc">Creamy, sweet, vanilla. Made from condensed milk + butter + cornstarch. No white chocolate — same taste, 1/5th the cost.</div></div></div>
+      <div class="cp good rv"><span class="cp-icon">📸</span><div><div class="cp-title">Built for Instagram</div><div class="cp-desc">The moment the dome is opened showing two sauces is the shot. Shoot it. Post it. Every customer becomes a content creator.</div></div></div>
+      <div class="cp warn rv d1"><span class="cp-icon">❄️</span><div><div class="cp-title">Chennai Heat: Carry Cool</div><div class="cp-desc">Both sauces are stable at room temp for 2–3 hours but soften in direct heat. Use a small cooler bag when selling outdoors.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO SAUCES -->
+<section id="sauces" style="background:var(--black);">
+  <div class="wrap">
+    <div class="sec-eye rv">Dual Sauce System</div>
+    <h2 class="sec-h2 rv d1">Two sauces. One dome.<br/><em>Zero compromise.</em></h2>
+    <p class="sec-desc rv d2">Both sauces are thick, bold, and made entirely from budget ingredients. No white chocolate. No Nutella. All flavour, low cost.</p>
+
+    <div class="sauce-hero rv d2">
+      <div class="sauce-side dark">
+        <div class="sauce-tag"><div class="dot" style="background:#8B5E1A;"></div><span style="color:var(--peanut-light)">Left Half · Dark Side</span></div>
+        <div class="sauce-name">Cocoa-Groundnut<br/>Sauce</div>
+        <div class="sauce-desc">Roasted groundnuts blended into a smooth paste, mixed with cocoa powder, jaggery, and a touch of butter. Thick like chocolate peanut butter — without the brand price tag.</div>
+        <div class="sauce-cost" style="color:var(--peanut-light)">~₹3.50 per dome portion</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;background:rgba(139,94,26,.2);color:var(--peanut-light);padding:3px 10px;border-radius:20px;font-family:var(--mono);">nutty</span>
+          <span style="font-size:11px;background:rgba(139,94,26,.2);color:var(--peanut-light);padding:3px 10px;border-radius:20px;font-family:var(--mono);">dark</span>
+          <span style="font-size:11px;background:rgba(139,94,26,.2);color:var(--peanut-light);padding:3px 10px;border-radius:20px;font-family:var(--mono);">thick</span>
+          <span style="font-size:11px;background:rgba(139,94,26,.2);color:var(--peanut-light);padding:3px 10px;border-radius:20px;font-family:var(--mono);">no nutella needed</span>
+        </div>
+      </div>
+      <div class="sauce-side light" style="border-left:0.5px solid var(--border);">
+        <div class="sauce-tag"><div class="dot" style="background:#c8b860;"></div><span style="color:#c8c080">Right Half · Light Side</span></div>
+        <div class="sauce-name" style="color:#e8ddb8;">Budget White<br/>Sauce</div>
+        <div class="sauce-desc" style="color:#888870;">Condensed milk + unsalted butter + cornstarch + vanilla. Tastes creamy, sweet and rich — identical experience to white chocolate sauce at a fraction of the price. The secret is the cornstarch ratio.</div>
+        <div class="sauce-cost" style="color:#c8c080;">~₹3.20 per dome portion</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;background:rgba(200,192,128,.1);color:#c8c080;padding:3px 10px;border-radius:20px;font-family:var(--mono);">creamy</span>
+          <span style="font-size:11px;background:rgba(200,192,128,.1);color:#c8c080;padding:3px 10px;border-radius:20px;font-family:var(--mono);">vanilla</span>
+          <span style="font-size:11px;background:rgba(200,192,128,.1);color:#c8c080;padding:3px 10px;border-radius:20px;font-family:var(--mono);">thick</span>
+          <span style="font-size:11px;background:rgba(200,192,128,.1);color:#c8c080;padding:3px 10px;border-radius:20px;font-family:var(--mono);">no white choco</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipe" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="sec-eye rv">Lab Protocols · Recipes</div>
+    <h2 class="sec-h2 rv d1">All three recipes —<br/><em>full detail</em></h2>
+    <p class="sec-desc rv d2">Mini cookies, cocoa-groundnut sauce, and budget white sauce. Everything from ingredient list to step-by-step. No guessing.</p>
+
+    <!-- SAUCE RECIPES -->
+    <div class="recipe-grid" style="margin-bottom:32px;">
+
+      <!-- COCOA GROUNDNUT -->
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--peanut-light);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;" class="rv">🥜 Cocoa-Groundnut Sauce · Makes ~25 dome portions</div>
+        <div class="rbox rv d1">
+          <div class="rbox-head">
+            <div class="rdot" style="background:#FF5F57"></div><div class="rdot" style="background:#FEBC2E"></div><div class="rdot" style="background:#28C840"></div>
+            <div class="rbox-title">cocoa_groundnut_sauce.txt</div>
+          </div>
+          <div class="rbox-body">
+            <div class="ing"><span class="ing-name">Raw groundnuts (peanuts)</span><span class="ing-qty">200g</span><span class="ing-cost">~₹16</span></div>
+            <div class="ing"><span class="ing-name">Cocoa powder (unsweetened)</span><span class="ing-qty">3 tbsp</span><span class="ing-cost">~₹12</span></div>
+            <div class="ing"><span class="ing-name">Jaggery powder (or brown sugar)</span><span class="ing-qty">4 tbsp</span><span class="ing-cost">~₹6</span></div>
+            <div class="ing"><span class="ing-name">Butter (unsalted)</span><span class="ing-qty">2 tbsp</span><span class="ing-cost">~₹8</span></div>
+            <div class="ing"><span class="ing-name">Coconut oil (or neutral oil)</span><span class="ing-qty">1 tbsp</span><span class="ing-cost">~₹3</span></div>
+            <div class="ing"><span class="ing-name">Salt</span><span class="ing-qty">pinch</span><span class="ing-cost">~₹0</span></div>
+            <div class="ing"><span class="ing-name">Warm water (to adjust thick)</span><span class="ing-qty">2–3 tbsp</span><span class="ing-cost">~₹0</span></div>
+            <div class="ing total-ing"><span class="ing-name">Total sauce cost</span><span class="ing-qty">~₹45</span><span class="ing-cost">÷25 = ₹1.80</span></div>
+          </div>
+        </div>
+        <div class="tip-callout rv d2">
+          <p><strong>🥜 The Secret to Thick Texture</strong> Dry-roast groundnuts until golden. Blend HOT — the oils release better when warm. Add oil only if it won't blend smooth. Don't add too much water — add 1 tbsp at a time. Target consistency: thick peanut butter that falls slowly off a spoon, not runny.</p>
+        </div>
+        <div class="step-box rbox rv d2" style="margin-top:16px;">
+          <div class="rbox-body">
+            <div class="step-row"><div class="snum">01</div><div class="step-txt"><strong>Dry-roast groundnuts</strong> in a kadai on medium flame, stirring constantly, until skins turn dark and nuts smell nutty — about 8–10 minutes. Don't burn.</div></div>
+            <div class="step-row"><div class="snum">02</div><div class="step-txt"><strong>Cool 5 minutes, then rub off skins</strong> between your palms. Blow away the skins. Skinless = smoother sauce.</div></div>
+            <div class="step-row"><div class="snum">03</div><div class="step-txt"><strong>Blend roasted nuts while still warm</strong> in a mixie — first it becomes crumbly, then a paste, then smooth butter. This takes 3–5 minutes. Scrape sides every minute.</div></div>
+            <div class="step-row"><div class="snum">04</div><div class="step-txt"><strong>Add cocoa powder, jaggery, salt</strong> into the mixie and blend again until fully combined and dark brown. Taste — add more jaggery if needed.</div></div>
+            <div class="step-row"><div class="snum">05</div><div class="step-txt"><strong>Transfer to a saucepan, add butter</strong> on low heat. Stir until butter melts in and sauce turns glossy. Add 1–2 tbsp warm water only if too thick to pour.</div></div>
+            <div class="step-row"><div class="snum">06</div><div class="step-txt"><strong>Cool to room temp.</strong> It will thicken more as it cools — this is correct. Final texture should be thick, scoopable, holds shape in dome. Refrigerate overnight = perfect thickness.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUDGET WHITE SAUCE -->
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:#c8c080;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;" class="rv">🤍 Budget White Sauce · Makes ~25 dome portions · NO white chocolate</div>
+        <div class="rbox rv d1">
+          <div class="rbox-head">
+            <div class="rdot" style="background:#FF5F57"></div><div class="rdot" style="background:#FEBC2E"></div><div class="rdot" style="background:#28C840"></div>
+            <div class="rbox-title">white_sauce_budget.txt</div>
+          </div>
+          <div class="rbox-body">
+            <div class="ing"><span class="ing-name">Condensed milk (Milkmaid)</span><span class="ing-qty">200ml (½ tin)</span><span class="ing-cost">~₹28</span></div>
+            <div class="ing"><span class="ing-name">Butter (unsalted)</span><span class="ing-qty">40g</span><span class="ing-cost">~₹12</span></div>
+            <div class="ing"><span class="ing-name">Cornstarch (cornflour)</span><span class="ing-qty">1.5 tbsp</span><span class="ing-cost">~₹2</span></div>
+            <div class="ing"><span class="ing-name">Fresh cream (Amul)</span><span class="ing-qty">2 tbsp</span><span class="ing-cost">~₹6</span></div>
+            <div class="ing"><span class="ing-name">Vanilla essence</span><span class="ing-qty">½ tsp</span><span class="ing-cost">~₹1</span></div>
+            <div class="ing"><span class="ing-name">Pinch of salt</span><span class="ing-qty">tiny</span><span class="ing-cost">~₹0</span></div>
+            <div class="ing total-ing"><span class="ing-name">Total white sauce cost</span><span class="ing-qty">~₹49</span><span class="ing-cost">÷25 = ₹1.96</span></div>
+          </div>
+        </div>
+        <div class="tip-callout white-tip rv d2">
+          <p><strong>🤍 Why No White Chocolate?</strong> Milkmaid already has the sweetness, creaminess and vanilla notes of white chocolate. The butter adds richness. Cornstarch thickens it so it holds shape in the dome dome without setting solid. Total cost: ₹49 vs white chocolate sauce which costs ₹120+ for same quantity. 60% cheaper, same experience.</p>
+        </div>
+        <div class="step-box rbox rv d2" style="margin-top:16px;">
+          <div class="rbox-body">
+            <div class="step-row"><div class="snum">01</div><div class="step-txt"><strong>Mix cornstarch with 2 tbsp cold water</strong> in a small bowl until no lumps. This is your slurry — never add dry cornstarch to hot liquid or it clumps.</div></div>
+            <div class="step-row"><div class="snum">02</div><div class="step-txt"><strong>In a saucepan on low heat,</strong> add condensed milk and butter together. Stir continuously until butter melts fully and mixture is smooth and warm — don't boil.</div></div>
+            <div class="step-row"><div class="snum">03</div><div class="step-txt"><strong>Pour in the cornstarch slurry</strong> while stirring. Immediately you'll feel the sauce thickening. Keep stirring on low heat for 2–3 minutes until it coats the back of a spoon thickly.</div></div>
+            <div class="step-row"><div class="snum">04</div><div class="step-txt"><strong>Add cream and vanilla,</strong> stir 1 more minute. Remove from heat. The sauce will be pourable now but thickens to a spreadable, scoopable consistency as it cools.</div></div>
+            <div class="step-row"><div class="snum">05</div><div class="step-txt"><strong>Cool 20 min at room temp,</strong> then refrigerate 1 hour. Final texture: thick, creamy, holds shape like a soft ganache. If too thick after fridge, 30 seconds at room temp fixes it.</div></div>
+            <div class="step-row"><div class="snum">06</div><div class="step-txt"><strong>Taste test:</strong> Should be sweet, creamy, vanilla-forward. If too sweet, add a tiny pinch of salt. If too pale in colour, add ½ tsp coconut oil for extra sheen.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINI COOKIES RECIPE -->
+    <div style="margin-top:16px;">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--coral);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;" class="rv">🍪 Mini Choco Chip Cookies · Makes 80–100 mini cookies (fills ~20 cups)</div>
+      <div class="recipe-grid">
+        <div class="rbox rv">
+          <div class="rbox-head">
+            <div class="rdot" style="background:#FF5F57"></div><div class="rdot" style="background:#FEBC2E"></div><div class="rdot" style="background:#28C840"></div>
+            <div class="rbox-title">mini_cookies.txt — ingredients</div>
+          </div>
+          <div class="rbox-body">
+            <div class="ing"><span class="ing-name">All-purpose flour (maida)</span><span class="ing-qty">200g</span><span class="ing-cost">~₹8</span></div>
+            <div class="ing"><span class="ing-name">Butter (unsalted, room temp)</span><span class="ing-qty">120g</span><span class="ing-cost">~₹36</span></div>
+            <div class="ing"><span class="ing-name">Powdered sugar</span><span class="ing-qty">80g</span><span class="ing-cost">~₹5</span></div>
+            <div class="ing"><span class="ing-name">Brown sugar</span><span class="ing-qty">60g</span><span class="ing-cost">~₹6</span></div>
+            <div class="ing"><span class="ing-name">Egg (1 whole)</span><span class="ing-qty">1</span><span class="ing-cost">~₹7</span></div>
+            <div class="ing"><span class="ing-name">Vanilla essence</span><span class="ing-qty">1 tsp</span><span class="ing-cost">~₹2</span></div>
+            <div class="ing"><span class="ing-name">Baking soda</span><span class="ing-qty">¼ tsp</span><span class="ing-cost">~₹0.50</span></div>
+            <div class="ing"><span class="ing-name">Salt</span><span class="ing-qty">pinch</span><span class="ing-cost">~₹0</span></div>
+            <div class="ing"><span class="ing-name">Mini choco chips</span><span class="ing-qty">80g</span><span class="ing-cost">~₹28</span></div>
+            <div class="ing total-ing"><span class="ing-name">Total cookie batch cost</span><span class="ing-qty">~₹92.50</span><span class="ing-cost">÷90 = ₹1.03</span></div>
+          </div>
+        </div>
+        <div class="rbox rv d1">
+          <div class="rbox-head">
+            <div class="rdot" style="background:#FF5F57"></div><div class="rdot" style="background:#FEBC2E"></div><div class="rdot" style="background:#28C840"></div>
+            <div class="rbox-title">mini_cookies.txt — method</div>
+          </div>
+          <div class="rbox-body">
+            <div class="step-row"><div class="snum">01</div><div class="step-txt"><strong>Cream butter + both sugars</strong> 3–4 mins until pale and fluffy. This air = soft cookie centre even at mini size.</div></div>
+            <div class="step-row"><div class="snum">02</div><div class="step-txt"><strong>Add egg + vanilla,</strong> beat until just combined. Don't overmix.</div></div>
+            <div class="step-row"><div class="snum">03</div><div class="step-txt"><strong>Sift in flour + baking soda + salt.</strong> Fold gently — stop when no dry flour visible.</div></div>
+            <div class="step-row"><div class="snum">04</div><div class="step-txt"><strong>Fold in mini choco chips. Chill dough 30 mins</strong> — prevents spreading, gives better texture.</div></div>
+            <div class="step-row"><div class="snum">05</div><div class="step-txt"><strong>Scoop ½ tsp (tiny!) portions</strong> — these need to be small enough to fit many in the cup. Aim for 3–4cm diameter. Flatten slightly.</div></div>
+            <div class="step-row"><div class="snum">06</div><div class="step-txt"><strong>Bake 155°C for 8–9 min only.</strong> Pull out when they look barely done. They firm up perfectly as they cool. Pack into cups once fully cooled.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tip-callout rv d2" style="margin-top:14px;">
+        <p><strong>🍪 Mini Cookie Key Points</strong> Mini size = ½ tsp dough each, not 1 tbsp. You need 4–6 cookies per cup minimum for it to feel full. Chill the dough — unchilled dough at mini size will spread into flat discs. The cookies should be slightly thick and soft, not crispy wafers. They're the vehicle for the sauce, not the star.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSEMBLY -->
+<section id="assembly" style="background:var(--black);">
+  <div class="wrap">
+    <div class="sec-eye rv">Assembly Protocol</div>
+    <h2 class="sec-h2 rv d1">Building the<br/><em>Choco Dome</em></h2>
+    <p class="sec-desc rv d2">Exact order matters. Do this wrong and the dome leaks or the cookies go soft. Follow the protocol.</p>
+    <div class="asm-steps">
+      <div class="asm-card rv">
+        <div class="asm-num">01</div>
+        <div class="asm-icon">🧪</div>
+        <div class="asm-title">Fill dome lid first</div>
+        <div class="asm-desc">Spoon cocoa-groundnut sauce into left half of dome, white sauce into right half. A divider strip (folded parchment) helps keep them separated cleanly while setting. Remove divider before closing.</div>
+      </div>
+      <div class="asm-card rv d1">
+        <div class="asm-num">02</div>
+        <div class="asm-icon">❄️</div>
+        <div class="asm-title">Chill dome lids</div>
+        <div class="asm-desc">Place filled dome lids (face up) in fridge for 20–30 mins so sauces firm up and hold their half-and-half shape. This is the step most people skip and regret.</div>
+      </div>
+      <div class="asm-card rv d2">
+        <div class="asm-num">03</div>
+        <div class="asm-icon">🍪</div>
+        <div class="asm-title">Fill cup with cookies</div>
+        <div class="asm-desc">Pack cooled mini cookies into the cup — fill it fully. Shake gently to settle. Aim for 5–8 cookies depending on size. The cup should feel heavy and full.</div>
+      </div>
+      <div class="asm-card rv d3">
+        <div class="asm-num">04</div>
+        <div class="asm-icon">🔒</div>
+        <div class="asm-title">Seal dome lid onto cup</div>
+        <div class="asm-desc">Snap the chilled sauce-filled dome lid onto the cup — sauce side facing inward (away from cookies). The dome keeps sauce away from cookies until the customer opens it.</div>
+      </div>
+      <div class="asm-card rv">
+        <div class="asm-num">05</div>
+        <div class="asm-icon">🏷️</div>
+        <div class="asm-title">Sticker on dome top</div>
+        <div class="asm-desc">Stick Crave Lab round sticker on the top of the dome. This is the seal and the branding. The customer peels it off = unboxing moment = Instagram content.</div>
+      </div>
+      <div class="asm-card rv d1">
+        <div class="asm-num">06</div>
+        <div class="asm-icon">🌊</div>
+        <div class="asm-title">Carry in cooler bag</div>
+        <div class="asm-desc">Place assembled domes in a cooler bag. Keep upright. Sell within 3 hours of assembly. After opening, customer removes dome lid, sets it down as their dipping plate. Done.</div>
+      </div>
+    </div>
+    <div class="tip-callout rv" style="margin-top:20px;background:#0d1a10;border-color:rgba(82,183,136,.2);">
+      <p style="color:var(--green-light);"><strong style="color:var(--green-light);">✅ The Customer Experience Flow</strong> Customer receives sealed dome → peels sticker → lifts off dome lid → sees two sauces side by side → sets lid down as dipping plate → grabs cookie → dips into preferred sauce → eats. This whole reveal moment is the product. It needs to look as good as it tastes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COST TABLE -->
+<section id="costs" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="sec-eye rv">Cost Analysis</div>
+    <h2 class="sec-h2 rv d1">Full cost per<br/><em>Choco Dome cup</em></h2>
+    <p class="sec-desc rv d2">Every single rupee. Including packaging, sticker, gas, and a 5% wastage buffer. This is your real cost.</p>
+
+    <div class="rv d2" style="overflow-x:auto;">
+    <table class="ctable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Detail</th>
+          <th class="num">Per Cup ₹</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mini choco chip cookies</strong></td><td style="color:var(--muted);font-size:12px;">5–8 cookies filling the cup (½ tsp each from batch)</td><td class="num">₹5.15</td></tr>
+        <tr><td><strong>Cocoa-groundnut sauce</strong></td><td style="color:var(--muted);font-size:12px;">~1.5 tbsp in half the dome lid</td><td class="num">₹1.80</td></tr>
+        <tr><td><strong>Budget white sauce</strong></td><td style="color:var(--muted);font-size:12px;">~1.5 tbsp in other half of dome lid</td><td class="num">₹1.96</td></tr>
+        <tr><td><strong>Dome cup + lid</strong></td><td style="color:var(--muted);font-size:12px;">Clear dome cup with snap dome lid, 150–200ml</td><td class="num">₹5.00</td></tr>
+        <tr><td><strong>Round sticker label</strong></td><td style="color:var(--muted);font-size:12px;">Crave Lab branded sticker seal on dome</td><td class="num">₹1.50</td></tr>
+        <tr><td><strong>Gas / electricity</strong></td><td style="color:var(--muted);font-size:12px;">Proportional per batch (cookie baking + sauce cooking)</td><td class="num">₹1.00</td></tr>
+        <tr><td><strong>Wastage buffer (5%)</strong></td><td style="color:var(--muted);font-size:12px;">Crumbled cookies, spilled sauce, bad domes</td><td class="num">₹0.77</td></tr>
+        <tr class="crow-total"><td colspan="2"><strong>Total Cost Per Choco Dome</strong></td><td class="num">₹17.18</td></tr>
+        <tr class="crow-safe"><td colspan="2" style="color:var(--muted);">Safe working estimate (round up)</td><td class="num">~₹18–20</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cost-note rv d3">* Dome cups (150–200ml with dome lid) from Parry's Corner or wholesale packaging shops · Groundnuts from local kirana ₹80–90/kg · Milkmaid condensed milk ₹60/400ml tin · Costs ±15% with market fluctuation</p>
+
+    <!-- BATCH VOLUMES -->
+    <div style="margin-top:40px;">
+      <div class="sec-eye rv">Batch Volume Planning</div>
+      <div class="rv d1" style="overflow-x:auto;margin-top:12px;">
+      <table class="ctable">
+        <thead>
+          <tr><th>Batch</th><th>Cookies Cost</th><th>Sauce Cost</th><th>Packaging</th><th class="num">Total</th><th class="num">Per Cup</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>20 cups</strong> <span style="font-size:11px;color:var(--muted);">starter</span></td><td style="font-family:var(--mono);font-size:12px;">₹103</td><td style="font-family:var(--mono);font-size:12px;">₹75.20</td><td style="font-family:var(--mono);font-size:12px;">₹130</td><td class="num">₹308.20</td><td class="num" style="color:var(--amber);">₹15.41</td></tr>
+          <tr><td><strong>50 cups</strong> <span style="font-size:11px;color:var(--muted);">weekly target</span></td><td style="font-family:var(--mono);font-size:12px;">₹257.50</td><td style="font-family:var(--mono);font-size:12px;">₹188</td><td style="font-family:var(--mono);font-size:12px;">₹300</td><td class="num">₹745.50</td><td class="num" style="color:var(--peach);">₹14.91</td></tr>
+          <tr><td><strong>100 cups</strong> <span style="font-size:11px;color:var(--muted);">bulk order</span></td><td style="font-family:var(--mono);font-size:12px;">₹515</td><td style="font-family:var(--mono);font-size:12px;">₹376</td><td style="font-family:var(--mono);font-size:12px;">₹550</td><td class="num">₹1,441</td><td class="num" style="color:var(--green-light);">₹14.41</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="cost-note rv d2">* Sauce costs drop significantly in bulk — groundnuts and condensed milk are far cheaper per unit when bought in 500g+ quantities</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--black);">
+  <div class="wrap">
+    <div class="sec-eye rv">Selling Price · By Venue</div>
+    <h2 class="sec-h2 rv d1">What to charge<br/><em>and where</em></h2>
+    <p class="sec-desc rv d2">The dome cup looks far more premium than its ₹18 cost. Price accordingly. Different crowds, different price tolerance.</p>
+    <div class="tiers rv d2">
+      <div class="tier">
+        <div class="tier-venue">🌊 Marina Beach</div>
+        <div class="tier-price"><sup>₹</sup>49</div>
+        <div class="tier-desc">Impulse buy territory. Under the ₹50 barrier. Move volume. 30+ cups in a 2-hour beach session is very realistic at this price.</div>
+        <hr class="tier-divider"/>
+        <div class="mrow"><span class="mlabel">Selling price</span><span class="mval">₹49</span></div>
+        <div class="mrow"><span class="mlabel">Cost per cup</span><span class="mval cost-c">₹18</span></div>
+        <div class="mrow"><span class="mlabel">Profit per cup</span><span class="mval profit">₹31</span></div>
+        <div class="mrow"><span class="mlabel">Margin</span><span class="mval profit">63.3%</span></div>
+        <div class="mrow"><span class="mlabel">Break even at</span><span class="mval">10 cups</span></div>
+        <div class="mrow"><span class="mlabel">30 cups profit</span><span class="mval profit">₹930/session</span></div>
+      </div>
+      <div class="tier best">
+        <div class="tier-badge">★ Sweet Spot</div>
+        <div class="tier-venue">🎓 College Gates</div>
+        <div class="tier-price"><sup>₹</sup>59</div>
+        <div class="tier-desc">Students will stretch ₹60 for something that looks this good. Best volume + margin balance. Two-sauce dome is unique enough to justify ₹59 easily.</div>
+        <hr class="tier-divider"/>
+        <div class="mrow"><span class="mlabel">Selling price</span><span class="mval">₹59</span></div>
+        <div class="mrow"><span class="mlabel">Cost per cup</span><span class="mval cost-c">₹18</span></div>
+        <div class="mrow"><span class="mlabel">Profit per cup</span><span class="mval profit">₹41</span></div>
+        <div class="mrow"><span class="mlabel">Margin</span><span class="mval profit">69.5%</span></div>
+        <div class="mrow"><span class="mlabel">Break even at</span><span class="mval">9 cups</span></div>
+        <div class="mrow"><span class="mlabel">30 cups profit</span><span class="mval profit">₹1,230/session</span></div>
+      </div>
+      <div class="tier">
+        <div class="tier-venue">💻 IT Parks</div>
+        <div class="tier-price"><sup>₹</sup>79</div>
+        <div class="tier-desc">Working adults pay for novelty and presentation. Sealed dome, two sauces, branded sticker = café-product feel. ₹79 is well within their casual snack budget.</div>
+        <hr class="tier-divider"/>
+        <div class="mrow"><span class="mlabel">Selling price</span><span class="mval">₹79</span></div>
+        <div class="mrow"><span class="mlabel">Cost per cup</span><span class="mval cost-c">₹18</span></div>
+        <div class="mrow"><span class="mlabel">Profit per cup</span><span class="mval profit">₹61</span></div>
+        <div class="mrow"><span class="mlabel">Margin</span><span class="mval profit">77.2%</span></div>
+        <div class="mrow"><span class="mlabel">Break even at</span><span class="mval">7 cups</span></div>
+        <div class="mrow"><span class="mlabel">30 cups profit</span><span class="mval profit">₹1,830/session</span></div>
+      </div>
+      <div class="tier">
+        <div class="tier-venue">🎁 Gift 3-Pack Box</div>
+        <div class="tier-price"><sup>₹</sup>199</div>
+        <div class="tier-desc">3 Choco Domes in a kraft box with tissue and a wax sticker seal. Birthday, office gifting, festive hamper. Add ₹20 for box + tissue = ₹74 total cost.</div>
+        <hr class="tier-divider"/>
+        <div class="mrow"><span class="mlabel">Selling price</span><span class="mval">₹199</span></div>
+        <div class="mrow"><span class="mlabel">Cost (3 cups+box)</span><span class="mval cost-c">₹74</span></div>
+        <div class="mrow"><span class="mlabel">Profit per box</span><span class="mval profit">₹125</span></div>
+        <div class="mrow"><span class="mlabel">Margin</span><span class="mval profit">62.8%</span></div>
+        <div class="mrow"><span class="mlabel">Break even at</span><span class="mval">1 box</span></div>
+        <div class="mrow"><span class="mlabel">10 boxes profit</span><span class="mval profit">₹1,250</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="sec-eye rv">Live Profit Calculator</div>
+    <h2 class="sec-h2 rv d1">How much will<br/><em>you make?</em></h2>
+    <p class="sec-desc rv d2">Type your batch size and price. See revenue, profit, margin and monthly projection instantly.</p>
+    <div class="calc-box rv d2">
+      <div class="calc-top">
+        <span class="calc-top-title">profit_calculator.js — Choco Dome · The Crave Lab</span>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--green-light);">● live</span>
+      </div>
+      <div class="calc-body">
+        <div class="calc-inputs">
+          <div class="cinput-group"><label>Cups to sell</label><input class="cinput" type="number" id="cups" value="30" min="1" oninput="calc()"/></div>
+          <div class="cinput-group"><label>Selling price (₹)</label><input class="cinput" type="number" id="price" value="59" min="1" oninput="calc()"/></div>
+          <div class="cinput-group"><label>Cost per cup (₹)</label><input class="cinput" type="number" id="cost" value="18" min="1" oninput="calc()"/></div>
+        </div>
+        <div class="calc-results">
+          <div class="cresult"><div class="cr-label">Revenue</div><div class="cr-val c" id="r-rev">₹1,770</div></div>
+          <div class="cresult"><div class="cr-label">Total Cost</div><div class="cr-val a" id="r-cost">₹540</div></div>
+          <div class="cresult"><div class="cr-label">Net Profit</div><div class="cr-val g" id="r-profit">₹1,230</div></div>
+          <div class="cresult"><div class="cr-label">Per Cup</div><div class="cr-val w" id="r-ppc">₹41</div></div>
+          <div class="cresult"><div class="cr-label">Margin %</div><div class="cr-val g" id="r-margin">69.5%</div></div>
+          <div class="cresult"><div class="cr-label">Break Even</div><div class="cr-val a" id="r-be">9 cups</div></div>
+        </div>
+        <div class="calc-bar-wrap">
+          <div class="calc-bar-labels"><span>Cost</span><span>Profit margin</span></div>
+          <div class="calc-bar-track"><div class="calc-bar-fill" id="r-bar" style="width:69.5%"></div></div>
+          <div class="calc-scenario" id="r-scene"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section style="background:var(--black);">
+  <div class="wrap">
+    <div class="sec-eye rv">Lab Notes</div>
+    <h2 class="sec-h2 rv d1">Tips to sell<br/><em>every single cup</em></h2>
+    <div class="tips-grid">
+      <div class="tip-card rv"><div class="tip-icon">🎬</div><div class="tip-title">Film the reveal every time</div><div class="tip-text">The dome lid opening to reveal two sauces is your most shareable moment. Film it from above, 15 seconds, post to stories daily. This visual alone will drive more orders than any caption.</div></div>
+      <div class="tip-card rv d1"><div class="tip-icon">🔀</div><div class="tip-title">Name the two sauces</div><div class="tip-text">"Dark Side" (cocoa-nut) and "Light Side" (white). Ask customers which side they dip first. This tiny interaction creates conversation and builds your brand voice.</div></div>
+      <div class="tip-card rv d2"><div class="tip-icon">🌡️</div><div class="tip-title">Cooler bag is non-negotiable</div><div class="tip-text">Chennai heat above 32°C will soften the white sauce fast. Small insulated bag (₹150 at T. Nagar). Tell customers "best eaten within 2 hours of opening" — creates urgency.</div></div>
+      <div class="tip-card rv d3"><div class="tip-icon">📐</div><div class="tip-title">The parchment divider trick</div><div class="tip-text">When filling the dome with two sauces, fold a small strip of parchment paper and wedge it at the centre of the dome as a temporary divider. Pour both sauces. Chill. Remove divider once sauces are firm.</div></div>
+      <div class="tip-card rv"><div class="tip-icon">🎁</div><div class="tip-title">Push the 3-pack for gifting</div><div class="tip-text">One Choco Dome is a snack. Three in a kraft box is a gift. At IT parks, say "great for a colleague's birthday" — you'll convert single sales to ₹199 box sales regularly.</div></div>
+      <div class="tip-card rv d1"><div class="tip-icon">🍓</div><div class="tip-title">Future sauce experiments</div><div class="tip-text">Strawberry jam + dark sauce. Biscoff spread + white. Peanut butter only (no cocoa). Each new combo is "Experiment 003, 004..." — automatic Instagram content with zero extra effort.</div></div>
+      <div class="tip-card rv d2"><div class="tip-icon">💬</div><div class="tip-title">The selling script</div><div class="tip-text">Don't say "want cookies?" Say: "This is our Choco Dome — cup full of homemade cookies with dark cocoa-peanut sauce and white cream sauce. Made this morning. Open it and see." The description sells.</div></div>
+      <div class="tip-card rv d3"><div class="tip-icon">📦</div><div class="tip-title">Always make 15% extra</div><div class="tip-text">If you plan to sell 30, make 35. The last 5 get sold after you've already broken even — pure profit. Never pack up with unsold stock if you can avoid it.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>The Crave Lab · <span>Experiment 002</span> · Choco Dome</p>
+  <p>Cost: ~₹18 · Sell ₹49–₹79 · Margin: 63–77%</p>
+  <p><span>visagansp.github.io/thecravelab</span></p>
+</footer>
+
+<script>
+// Progress bar
+const progEl = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  progEl.style.width = pct + '%';
+});
+
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+// Profit calculator
+function calc() {
+  const cups  = parseFloat(document.getElementById('cups').value)  || 0;
+  const price = parseFloat(document.getElementById('price').value) || 0;
+  const cost  = parseFloat(document.getElementById('cost').value)  || 0;
+  const rev   = cups * price;
+  const tc    = cups * cost;
+  const profit= rev - tc;
+  const ppc   = price - cost;
+  const margin= price > 0 ? (ppc / price * 100) : 0;
+  const be    = ppc > 0 ? Math.ceil(tc / ppc) : 0;
+  const fmt   = n => '₹' + n.toLocaleString('en-IN');
+  document.getElementById('r-rev').textContent    = fmt(rev);
+  document.getElementById('r-cost').textContent   = fmt(tc);
+  document.getElementById('r-profit').textContent = fmt(profit);
+  document.getElementById('r-ppc').textContent    = fmt(ppc);
+  document.getElementById('r-margin').textContent = margin.toFixed(1) + '%';
+  document.getElementById('r-be').textContent     = be + ' cups';
+  document.getElementById('r-bar').style.width    = Math.min(Math.max(margin, 0), 100) + '%';
+  document.getElementById('r-scene').textContent  =
+    `Selling ${cups} cups at ₹${price} → ${fmt(profit)} profit per session. ` +
+    `Weekly (5 sessions): ${fmt(profit * 5)} · Monthly (20 sessions): ${fmt(profit * 20)}.`;
+}
+calc();
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
